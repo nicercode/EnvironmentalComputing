@@ -46,7 +46,7 @@ library(dismo)
 
 Now we're ready to go, but firstly, what is a raster? Well, simply, it is a grid of coordinates for which we can define certain values across, and we display the corresponding grid elements according to those values. The raster data is essentially a matrix, but a raster is special in that we define what shape and how big each grid element is, and usually where the grid should sit in some known space (i.e. a geographic projected coordinate system).
 
-![ ](images/teaser_plot.png){fig-alt="Raster map titled 'Modelled shark abundance' covering Australia and the surrounding oceans, with abundance highest (red) in the tropics and declining (yellow to green) towards the south"}
+![](images/teaser_plot.png){fig-alt="Raster map titled 'Modelled shark abundance' covering Australia and the surrounding oceans, with abundance highest (red) in the tropics and declining (yellow to green) towards the south"}
 
 ### Understanding Raster Data
 
@@ -106,9 +106,9 @@ yres(dummy_raster) # just pixel height
 
 #### Excercises
 
-* make a raster with a smiley face (tip: make a blank raster, then use indexing to change values sequentially)
-* extract some vector and matrix data from the raster (tip: use indexing or things like ```?as.matrix```)
-* subset the raster into a smaller chunk (tricker - see ```?crop```)
+-   make a raster with a smiley face (tip: make a blank raster, then use indexing to change values sequentially)
+-   extract some vector and matrix data from the raster (tip: use indexing or things like `?as.matrix`)
+-   subset the raster into a smaller chunk (tricker - see `?crop`)
 
 ### Working with real raster data
 
@@ -158,7 +158,7 @@ plot(buf_mangrove, col = "peachpuff")
 plot(mangrove, col = "mediumseagreen", add = T) # note add= argument
 ```
 
-Note at this point, we could mess around with the margins if we cared about that, e.g. ```par(mar = c(2,1,2,1), oma = c(2,1,2,1))```.
+Note at this point, we could mess around with the margins if we cared about that, e.g. `par(mar = c(2,1,2,1), oma = c(2,1,2,1))`.
 
 Convert raster to point data, and then import point data as raster
 
@@ -189,7 +189,7 @@ KML(agg_mangrove, "agg_mangrove.kml", overwrite = TRUE)
 writeRaster(agg_mangrove, "agg_mangrove.tif", format = "GTiff")
 ```
 
-Now, what about multiband rasters? The raster package handles them in the same way, just the ```nbands()``` attribute is >1 - think about an array instead of a matrix
+Now, what about multiband rasters? The raster package handles them in the same way, just the `nbands()` attribute is \>1 - think about an array instead of a matrix
 
 ```{r}
 #| label: basic-raster-14
@@ -257,7 +257,7 @@ Some handy analysis functions
 ?sampleStratified
 ```
 
-We won't go into detail on coordinate and projection systems today, but *very* briefly, ```CRS()``` and ```crs()``` are they key functions/objects
+We won't go into detail on coordinate and projection systems today, but *very* briefly, `CRS()` and `crs()` are they key functions/objects
 
 ```{r}
 #| label: basic-raster-19
@@ -292,10 +292,10 @@ tir <- crop(tir_orig, new_ext)
 writeRaster(x = tir, filename = "Landsat_TIR.tif", format = "GTiff")
 ```
 
-* import the raster "Landsat_TIR.tif" - it's a TIR (thermal infrared) image from the Landsat 8 satellite captured over a cropping area
-* suppose we modelled the TIR values via linear regression to calculate the real on ground temperature, and beta0 was 0.5 and beta1 was 0.1 (i.e. y = 0.1x + 0.5) - make a map of temperature (hint: ```?calc```, and you'll need to write a function)
-* give the plot a title and axis labels, and colours that make sense for temperature
-* make a matching raster (in extent and number of pixels, for the easiest solution) with zone codes (for each pixel), then calulate the mean/sd temperature in those zones (hint: ```?values``` and ```?zonal```)
+-   import the raster "Landsat_TIR.tif" - it's a TIR (thermal infrared) image from the Landsat 8 satellite captured over a cropping area
+-   suppose we modelled the TIR values via linear regression to calculate the real on ground temperature, and beta0 was 0.5 and beta1 was 0.1 (i.e. y = 0.1x + 0.5) - make a map of temperature (hint: `?calc`, and you'll need to write a function)
+-   give the plot a title and axis labels, and colours that make sense for temperature
+-   make a matching raster (in extent and number of pixels, for the easiest solution) with zone codes (for each pixel), then calulate the mean/sd temperature in those zones (hint: `?values` and `?zonal`)
 
 ```{r}
 #| label: basic-raster-21
@@ -422,7 +422,7 @@ points(xy)
 extract(sst_feb, xy)
 ```
 
-Try out ```?getValues``` too. OK, re-capping writing back to disk
+Try out `?getValues` too. OK, re-capping writing back to disk
 
 ```{r}
 #| label: basic-raster-31
@@ -434,7 +434,7 @@ save(sst_anomaly, file = "sst_anomaly_feb.RData")
 save(sst_feb_mn, file = "sst_feb_mn.RData") # check the file size, huh?
 ```
 
-What's going on with those last two ```save()``` commands? Something else to understand about the way the ```raster``` package handles raster files is that for larger rasters, the whole file is not stored in memory, rather it is just a pointer to the file. You can test whether or not it is
+What's going on with those last two `save()` commands? Something else to understand about the way the `raster` package handles raster files is that for larger rasters, the whole file is not stored in memory, rather it is just a pointer to the file. You can test whether or not it is
 
 ```{r}
 #| label: basic-raster-32
@@ -443,7 +443,7 @@ inMemory(sst_feb_mn) # R will only access file  when needed.
 inMemory(sst_anomaly) # it's in memory.
 ```
 
-We saw ```stack()``` earlier, and we can use it for multi-band imagery, but also to stack up different information sources. ```brick()``` works in the same way, except that ```RasterBrick``` objects are designed for smaller data, and a ```RasterBrick``` can only point to one file, opposed to a ```RasterStack``` objects, which can point to multiple files.
+We saw `stack()` earlier, and we can use it for multi-band imagery, but also to stack up different information sources. `brick()` works in the same way, except that `RasterBrick` objects are designed for smaller data, and a `RasterBrick` can only point to one file, opposed to a `RasterStack` objects, which can point to multiple files.
 
 ```{r}
 #| label: basic-raster-33
@@ -459,7 +459,7 @@ So we can see why that might be useful for various remote sensing and modelling 
 
 ### Modelling and interpolation
 
-Now let's look at quick example of what we can do with rasters in context of species distribution modelling and spatial modelling. First lets extract some random points - make sure you've run ```library(dismo)```
+Now let's look at quick example of what we can do with rasters in context of species distribution modelling and spatial modelling. First lets extract some random points - make sure you've run `library(dismo)`
 
 ```{r}
 #| label: basic-raster-34
@@ -490,7 +490,7 @@ shark_glm <- glm(shark_abund ~ SST_feb_2013 + SST_anomaly,
 summary(shark_glm)
 ```
 
-We would usually use ```predict()``` on a model fit object, and we can use it similarly for predicting out to raster data
+We would usually use `predict()` on a model fit object, and we can use it similarly for predicting out to raster data
 
 ```{r}
 #| label: basic-raster-36
@@ -546,10 +546,10 @@ This is a quick and silly example. If we were less lazy, we might create a new i
 
 #### Excercises
 
-* try generating some stats (values or plots) for SST anomaly for different regions, either across the globe or across Australia
-* try some band math, or some conditional statements using multiple rasters or a RasterStack
-* create another SDM scenario - either using downloaded data, or totally simulated data
-* if we just had the physical data at some points, and wanted to make those into a geographically weighted or interpolated SST map? You could sample some of the points then use ```library(gstat)``` to try an IDW (inverse distance weighted) interpolation. Do some interpolations, varying the number of points used, and see how that effects your interpollated product
+-   try generating some stats (values or plots) for SST anomaly for different regions, either across the globe or across Australia
+-   try some band math, or some conditional statements using multiple rasters or a RasterStack
+-   create another SDM scenario - either using downloaded data, or totally simulated data
+-   if we just had the physical data at some points, and wanted to make those into a geographically weighted or interpolated SST map? You could sample some of the points then use `library(gstat)` to try an IDW (inverse distance weighted) interpolation. Do some interpolations, varying the number of points used, and see how that effects your interpollated product
 
 ```{r}
 #| label: basic-raster-39
@@ -604,7 +604,7 @@ library(mapproj)
 library(rgeos) # watch proprietory stuff here
 ```
 
-You could also try getting bioclim climate data using the ```getData()``` function from the ```raster``` package, or getting various types of maps using the ```gmap()``` function from the ```dismo``` package or the ```map``` function from the ```maps``` package. If you go to the github page for this tutorial, you'll find some answers to the excercies, plus some extra goodies realting to the above suggestions too.
+You could also try getting bioclim climate data using the `getData()` function from the `raster` package, or getting various types of maps using the `gmap()` function from the `dismo` package or the `map` function from the `maps` package. If you go to the github page for this tutorial, you'll find some answers to the excercies, plus some extra goodies realting to the above suggestions too.
 
 ```{r}
 #| label: basic-raster-42

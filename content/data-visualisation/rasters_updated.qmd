@@ -1,0 +1,531 @@
+---
+title: "15 Raster Basics with `terra`"
+author: "Toby Jin"
+---
+
+```{r}
+#| include: false
+set.seed(2026)
+```
+
+This page details some basic skills on working with rasters in R. By the end of this page, you should be able to know what rasters are, some basic processes that are common in workflows relating to rasters, and how to perform them using the R spatial package `terra`. This page only focuses on spatial rasters.
+
+## 15.1 Getting Started
+
+What is a raster? A raster a form of data that contains a series of evenly spaced tiles, each storing a value of the data. In spatial rasters, each tile has a unique coordinate that allows the data to be mapped out in coordinate space.
+
+The two common file formats are .tif, and .nc for raster files. When you are given data with these file extensions, you know you are most likely working with raster data. The R package `terra` (which is built using C++) is the gold standard for working with spatial data, including rasters.
+
+As `terra` is an R package on CRAN, it can be directly installed using the function `install.packages()`. (For more information on alternative installation methods, consult the `terra` github page: <https://github.com/rspatial/terra>)
+
+```{r}
+#| label: installing terra
+#| eval: false
+#install terra
+
+install.packages("terra")
+```
+
+All of the examples in this page will only go over some basic operations using `terra`. For a comprehensive list of all functions provided by this package, refer to the manual for `terra` here: <https://cloud.r-project.org/web/packages/terra/terra.pdf>
+
+Once `terra` is installed, it is libraried like any other R package.
+
+```{r}
+#| label: librarying terra
+#library terra
+
+library("terra")
+```
+
+To read in a raster, use `terra::rast()`, which creates a pointer to the file in your working directory, but doesn't load all of it into memory. This is important because high resolution datasets with substantial coverage are large files, often a few gigabytes in size. We begin this page by loading in a single layer raster that is stored as a .tif file.
+
+(Change relative paths at the end (relative path doesn't seeem to work?))
+
+```{r}
+#| label: loading in raster
+#load in data
+
+sand <- rast(
+  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/sand_005_015_trimmed.tif"
+)
+```
+
+## 15.2 Single Layer Raster Essentials
+
+This section will detail basic operations with single layer rasters such as checking its data, reprojecting, and cropping.
+
+### 15.2.1 Checking Raster Information
+
+The first thing to do when loading in a raster is to see what it contains. This is easily done by calling on the loaded in object.
+
+```{r}
+#| label: loading in raster
+#call object
+
+sand
+```
+
+The output is rather self-explanatory but I will summarise what each output means:
+
+-   `class` states the `S4` class of the object.
+
+-   `size` informs the dimensions of the raster. The first value represents the number of rows in the data, the second value represents the number of columns in the data, and the third value represents the number of layers included.
+
+-   `resolution` the resolution of each cell given in the units of the coordinate reference system (often degrees).
+
+-   `extent` the range of x and y values of the coordinate reference system the dataset spans.
+
+-   `coord. ref.` the coordinate reference system contained in the data.
+
+-   `source` the name of the file.
+
+-   `name` the name of the variable in the raster.
+
+-   `min value` the minimum value of the variable.
+
+-   `max value` the maximum value of the variable.
+
+Out of the 9 outputs above, the coordinate reference system (CRS) may not always be provided. If this is the case for a raster you are give, you will need to check the metadata of the dataset, and manually add the CRS yourself. In `terra`, the crs is recorded as its EPSG code. Suppose this dataset was missing the CRS, but we know it uses the WGS 84 CRS. The code below adds the following information in (note: writing `epsg` or `EPSG` is both accepted by `terra`). You should only add a CRS this way if it is missing.
+
+```{r}
+#| label: adding missing CRS
+
+crs(sand) <- "EPSG:4326"
+```
+
+After checking the properties of the raster, it is also a good idea to plot it directly using R's native `plot()` function to see what the raster looks like.
+
+```{r}
+#| label: plotting using plot
+
+plot(sand)
+```
+
+### 15.2.2 Reprojecting Rasters
+
+Using the `crs()` function only sets the CRS of a raster. If we want to change the CRS of a raster that already contains an existing CRS, it needs to be reprojected. You may want to change the CRS of a raster for several reasons. For example, if ensuring area is preserved for your map is an important feature, then you may want to change the CRS from one that uses latitude and longitude to one that uses northings and eastings.
+
+Reprojecting rasters using `terra` requires the `project()` function. There are 2 ways to do this. The first way is to directly reproject the data. In the example below, I will change the CRS of the data from WGS84, which uses latitude and longitude to GDA94 Australian Albers, which uses northings and eastings.
+
+```{r}
+#| label: reprojecting 1
+
+sand_reproject <- project(
+  x = sand, #data to project
+  y = "epsg:3577", #CRS to project into
+  method = "bilinear" #choose the appropriate method for your data
+  )
+
+plot(sand) #original
+
+plot(sand_reproject) #reprojected
+```
+
+One issue with this is that coordinates do not translate directly to distance. The original data had a resolution of 0.005 degrees, which is roughly 500m. When we reprojected normally, the resolution becomes 532.1327m
+
+```{r}
+#| label: check reprojected object
+
+#check object
+
+sand_reproject
+```
+
+If we really wanted our data to be at exactly 500m resolution, we need to create a blank raster to project on:
+
+```{r}
+#| label: creating blank raster
+
+#step 1 reproject extent
+
+new_extent <- project(
+  x = ext(sand),
+  from = "epsg:4326",
+  to = "epsg:3577"
+)
+
+empty_raster <- rast(
+  extent = new_extent,
+  resolution = 500,
+  crs = "epsg:3577"
+)
+
+empty_raster
+```
+
+Here we can see that this is an empty raster with no values. Now to reproject onto that raster, we do the following:
+
+```{r}
+#| label: reprojecting 2
+
+sand_reproject_2 <- project(
+  x = sand, #data to project
+  y = empty_raster, #template raster to project onto
+  method = "bilinear" #choose the method appropriate for your data
+  )
+
+plot(sand) #original
+
+plot(sand_reproject_2) #reprojected
+
+sand_reproject_2
+```
+
+### 15.2.3 Cropping
+
+Often, rasters may come with continental or global coverage, but you're only interested in a small portion of the landscape (i.e. your study site). To remove the cells you are not interested in, you will need to crop a raster. Cropping a raster is often done with a shape file that outlines your study site. First I load in the shape file that I will use to crop
+
+```{r}
+#| label: loading in shape file
+
+IBRA_7_bioregions <- vect(
+    "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp"
+)
+
+IBRA_7_bioregions #CRS is GDA94
+
+plot(IBRA_7_bioregions)
+```
+
+When cropping a raster with a shapefile, both objects must have the same CRS. This is another reason as to why you need to reproject objects. Depending on the context, you may wish to reproject either the shape file, or the raster. For the purpose of this exercise, I will be reprojecting the raster, although it is much easier to reproject a polygon.
+
+```{r}
+#| label: reprojecting 2
+
+sand_GDA94 <- project(
+  x = sand, #data to project
+  y = "epsg:4283", #CRS to project into
+  method = "bilinear" 
+)
+```
+
+To crop an object, we use `terra::crop()`. It is important to set the argument `mask = TRUE`, or else it will only crop the raster based on the extent of the shape file, not the outline of the shape.
+
+```{r}
+#| label: cropping
+
+#create Sydney Basin object
+
+SYB <- IBRA_7_bioregions[
+  IBRA_7_bioregions$REG_CODE_7 == "SYB"
+]
+
+sand_SYB <- crop(
+  sand_GDA94, #object to crop
+  y = SYB, #object to crop to
+  mask = TRUE #mask to ensure it crops to outline.
+)
+
+plot(sand_SYB)
+```
+
+Reprojecting and cropping rasters are 2 common steps in the workflow of working with rasters. Let's now move on to multi-layer rasters.
+
+## 15.3 Multi-layer Raster Essentials
+
+This section will focus on how to generate multi-layer rasters, and basic element wise (cell wise) operations.
+
+Often, NetCDF files (.nc files) will contain multiple raster layers in a single file as there may be a temporal component to the data. For example, in this section, we will be working with monthly rainfall data, where each layer represents the total rainfall of a month in a given year. To read in these multi-layer rasters, use the same function `terra::rast()`.
+
+```{r}
+#| label: load in AGCD raster
+
+AGCD_2023 <- rast(
+  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2023.nc"
+)
+
+AGCD_2023
+```
+
+Now we can see that this raster is no longer a single layer raster, but contains 12 layers. We can also see that the names of each layer is different. Note that even though the dataset states "Daily precipitation", this dataset contains monthly precipitation as it was originally downloaded from the monthly catalogue of the AGCD: <https://thredds.nci.org.au/thredds/catalog/zv2/agcd/v1-0-4/precip/total/r005/01month/catalog.html>)
+
+If you want to check the information of a single layer, simply call it using its index using double brackets `[[]]`.
+
+```{r}
+#| label: AGCD check first layer
+
+AGCD_2023[[1]]
+
+```
+
+Before moving on to the next section, I will also load in the 2024 and 2025 version of this dataset.
+
+```{r}
+#| label: load in AGCD rasters
+
+AGCD_2024 <- rast(
+  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2024.nc"
+)
+
+AGCD_2025 <- rast(
+  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2025.nc"
+)
+```
+
+### 15.3.1 Stacking Rasters
+
+To stack rasters, they must have the same CRS, extent, and resolution. If they do not match, R will throw out an error. To stack rasters, use the `c()` function. In this example, I stack all of the rainfall data for January into a single SpatRaster object with 3 layers.
+
+```{r}
+#| label: AGCD January
+
+AGCD_Jan <- c(AGCD_2023[[1]], AGCD_2024[[1]], AGCD_2025[[1]])
+
+AGCD_Jan
+```
+
+We now have 3 raster stacked together into a single object. One small issue that you would've notice is that all layers have the same names. This won't error out, but becomes a problem when you want to extract values out of these rasters.
+
+(Mention do.call somewhere?).
+
+### 15.3.2 Renaming Variable Names
+
+Renaming variable names for rasters is very simple. To rename the variables in a SpatRaster object, use the `names()` function and supply a vector with the new names for each layer in the order they appear in the stack.
+
+```{r}
+#| label: Rename
+#renaming
+
+names(AGCD_Jan) <- c("P_Jan_2023", "P_Jan_2024", "P_Jan_2025")
+
+AGCD_Jan
+```
+
+This will also work for single layer rasters, but instead of supplying a vector of names, supply a single name instead.
+
+### 15.3.3 Simple Calculations
+
+Simple calculations can be performed on stacked rasters. Operations such as `mean()`, `sum()` `min()`, etc, are calculated at each cell to reduce a multi-layer raster into a single layer raster with the same extent and resolution.
+
+For example, we can calculate the mean monthly rainfall in January across Australia and plot it on a map.
+
+```{r}
+#| label: Mean rainfall January
+
+mean_Jan_rainfall <- mean(AGCD_Jan)
+
+plot(mean_Jan_rainfall)
+```
+
+We can also calculate the total rainfall in 2025.
+
+```{r}
+#| label: Total rainfall in 2026
+
+total_rainfall_2025 <- sum(AGCD_2025)
+
+plot(total_rainfall_2025)
+```
+
+Or the lowest amount of monthly rainfall received between 2023 and 2026
+
+```{r}
+#| label: Lowest Rainfall
+
+AGCD_stacked <- c(AGCD_2023, AGCD_2024, AGCD_2025)
+
+
+lowest_rainfall <- min(AGCD_stacked)
+
+plot(lowest_rainfall)
+```
+
+Apart from summary statistics, you can also do basic calculations. For example, if I want to see the difference in mean annual rainfall going from 2024 to 2025, you can subtract the means using the minus operator. The operator operates over each cell, taking the difference between layers. When using operations such as addition, subtraction, multiplication, division, etc., you do not need to stack the rasters with `c()`, but rasters still need to have the same CRS, extent, and resolution.
+
+```{r}
+#| label: difference in total rainfall
+
+total_rainfall_2024 <- sum(AGCD_2024)
+
+total_rainfall_2025 <- sum(AGCD_2025)
+
+rainfall_difference <- total_rainfall_2025 - total_rainfall_2024
+
+plot(rainfall_difference)
+```
+
+## 15.4 Visualising Rasters
+
+So far, we have only been using Rs native plot function to visualise our rasters. The advantage of the native plot function is its speed. It can quickly plot large rasters without eating up all of your memory. When you want to make nicer maps, it is preferable to use `ggplot2`, just like how you would make other figures in R. Keep in mind that `ggplot2` should only be used on rasters with a low number of cells. If the cell count is too high, `ggplot2` slows down very quickly and can take a long time to plot a map.
+
+For the examples in this section, I will use the cropped sand map we have generated earlier.
+
+```{r}
+#| label: library tidyverse
+
+library("tidyverse")
+```
+
+Before we can plot a raster in `ggplot2`, we need to do some preparation.
+
+### 15.4.1 Turning a raster into a dataframe
+
+The first step is to turn the SpatRaster into a dataframe. This can be done using `as.data.frame()` with the argument `xy = TRUE`. What this does is it turns a single layer raster into a dataframe with 3 columns.
+
+```{r}
+#| label: create dataframe
+
+sand_SYB_df <- as.data.frame(
+  x = sand_SYB,
+  xy = TRUE
+)
+
+str(sand_SYB_df)
+```
+
+The column that contains the data in this example is `sand_005_015`, where as the columns `x` and `y` represent the longitude and latitude of each cell respectively. Once the data is in this stage, ggplotting becomes trivial.
+
+### 15.4.2 ggplotting
+
+Now that we have the data in a dataframe, the raster data can be plotted using `ggplot2::geom_raster()` by ensuring that the `aes()` call is mapped correctly
+
+```{r}
+#| label: ggplotting
+
+sand_SYB_ggplot <- ggplot(sand_SYB_df) +
+  geom_raster(
+    aes(
+      x = x, #longitude
+      y = y, #latitude
+      fill = sand_005_015 #the data to plot
+    )
+  ) +
+  labs(
+    x = "decimal longitude",
+    y = "decimal latitude",
+    fill = "sand content (%)"
+  ) +
+  theme_bw() +
+  scale_fill_gradient(
+    high = "lightyellow",
+    low = "brown"
+  ) +
+  coord_equal()
+
+sand_SYB_ggplot
+```
+
+Once you have the raster as a ggplot object, you can add layers just like normal ggplotting. For example, if I want to add 10 random points on this map, I can do so by first generating a dataframe of their coordiantes and then using `geom_point()` to plot their locations. As a rule of thumb, the raster layer should be plotted first so everything else is plotted above it, not below it.
+
+```{r}
+#| label: ggplotting with extra layers
+
+#generate points
+
+random_points <- tibble(
+  x = runif(10, min = 150.25, max = 151.25),
+  y = runif(10, min = -34, max = -33),
+  values = c(rep("a", 5), rep("b", 5))
+)
+
+#ggplot
+
+sand_SYB_ggplot <- ggplot(sand_SYB_df) +
+  geom_raster(
+    aes(
+      x = x, #longitude
+      y = y, #latitude
+      fill = sand_005_015 #the data to plot
+    )
+  ) +
+  geom_point(
+    data = random_points,
+    aes(
+      x = x,
+      y = y,
+      col = values
+    ),
+    size = 1
+  ) +
+  labs(
+    x = "decimal longitude",
+    y = "decimal latitude",
+    fill = "sand content (%)"
+  ) +
+  theme_bw() +
+  scale_colour_manual(
+    values = c(
+      "a" = "darkblue",
+      "b" = "darkorange"
+    )
+  ) +
+  scale_fill_gradient(
+    high = "lightyellow",
+    low = "brown"
+  ) +
+  coord_equal()
+
+sand_SYB_ggplot
+```
+
+As you can see, with ggplot, you can further customise your map by adding points, or other features and saving it as a single object in the R evnvironment. This is a much better way of visualising data when compared to R's native plot function, but again, it should only be reserved for small amounts of data.
+
+### 15.4.3 Bonus: adding shape files
+
+If I also want to add shape files into a ggplot object, the `sf` package is required. More details about the `sf` package will be available in the section on working with vector data.
+
+```{r}
+#| label: ggplotting with shape files
+#library sf
+
+library("sf")
+
+#turn SYB data into sf
+
+SYB_sf <- st_as_sf(SYB)
+
+#generate points
+
+random_points <- tibble(
+  x = runif(10, min = 150.25, max = 151.25),
+  y = runif(10, min = -34, max = -33),
+  values = c(rep("a", 5), rep("b", 5))
+)
+
+#ggplot
+
+sand_SYB_ggplot <- ggplot(sand_SYB_df) +
+  geom_raster(
+    aes(
+      x = x, #longitude
+      y = y, #latitude
+      fill = sand_005_015 #the data to plot
+    )
+  ) +
+  geom_point(
+    data = random_points,
+    aes(
+      x = x,
+      y = y,
+      col = values
+    ),
+    size = 1
+  ) +
+  geom_sf(
+    data = SYB_sf,
+    fill = NA,
+    linewidth = 1,
+    col = "black"
+  ) +
+  coord_sf(
+    #you must have coord_sf to plot shapes
+  ) + 
+  labs(
+    x = "decimal longitude",
+    y = "decimal latitude",
+    fill = "sand content (%)"
+  ) +
+  theme_bw() +
+  scale_colour_manual(
+    values = c(
+      "a" = "darkblue",
+      "b" = "darkorange"
+    )
+  ) +
+  scale_fill_gradient(
+    high = "lightyellow",
+    low = "brown"
+  ) 
+
+sand_SYB_ggplot
+```

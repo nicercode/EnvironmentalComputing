@@ -476,7 +476,7 @@ When we libraried `tidyverse`, there were conflicts between some of its function
 
 Before we can plot a raster in `ggplot2`, we need to turn it into a dataframe.
 
-### 15.4.1 Turning a raster into a dataframe
+### 15.4.1 Turning a Raster into a Dataframe
 
 The first step is to turn the `SpatRaster` into a dataframe. This can be done using `terra::as.data.frame()` with the argument `xy = TRUE`, which converts a `SpatRaster` into a dataframe. If you omit the argument `xy = TRUE`, then information about the coordinates of each cell is lost and you only get information about the cell's value.
 
@@ -569,7 +569,7 @@ sand_SYB_ggplot
 
 As you can see, with ggplot, you can further customise your map by adding points, or other features and saving it as a single object in the R evnvironment. This is a much better way of visualising data when compared to R's native plot function, but again, it should only be reserved for small amounts of data. As with other plots, you can `ggplot2::ggsave()` the object once you're happy with it.
 
-### 15.4.3 Bonus: adding shape files
+### 15.4.3 Bonus: Adding Shape Files
 
 If I also want to add shape files into a ggplot object, the `sf` package is required. More details about the `sf` package will be available in the section on working with vector data. The code below shows the full process of creating a map with raster data, a polygon outline, and some points.
 
@@ -636,7 +636,7 @@ The following section talks about how to extract values out of rasters so they c
 
 Whenever you want to get a value, or a set of values out of a raster, use `terra::extract()`. The function `terra::extract()` will extract the values from a raster and return it as a dataframe of values (unless the argument `bind = TRUE` is used. See section 15.5.2). This function works on single layer rasters and multi-layer rasters.
 
-### 15.5.1 Extracting Using `terra::extract()` for a single location
+### 15.5.1 Extracting Using `terra::extract()` for a Single Location
 
 First let's begin with extracting a single point. Consider the following coordinates (-33.9176, 151.2358), which approximately represent the location of the UNSW Kensington Campus. Assume these coordinates are for the WGS84 CRS. The only pre-processing of that point data we need for this is to turn it into a `SpatVector` with a CRS so it can be treated by `terra` as a single location. This can be done in one step using `terra::vect()`. Because I have named my coordinate columns `"lat"` and `"lon"`, `terra::vect()` can automatically find them and map them correctly. To see what other column names are accepted, see `?terra::vect`.
 
@@ -690,7 +690,7 @@ terra::extract(
 
 Similarly, a dataframe is produced, except its dimensions are now 1 by 13. The first column is still `ID` whereas the remaining 12 columns have headers and values corresponding to each one of the layers in the raster stack.
 
-### 15.5.2 Extracting Using `terra::extract()` for a multiple locations
+### 15.5.2 Extracting Using `terra::extract()` for Multiple Locations
 
 When you want to extract values for multiple locations, you can also use `terra::extract()`. The location input still needs to be `SpatVector` of points with a CRS. For the purpose of this exercise, I will be using the random points we generated in section 15.4.2.
 

@@ -25,7 +25,7 @@ As `terra` is an R package on CRAN, it can be directly installed using the funct
 #| eval: false
 #install terra
 
-install.packages("terra") #remember to uncomment
+install.packages("terra")
 ```
 
 All of the examples in this page will only go over some basic operations using `terra`. For a comprehensive list of all functions provided by this package, refer to the manual for `terra` here: <https://cloud.r-project.org/web/packages/terra/terra.pdf>
@@ -45,9 +45,7 @@ To read in a raster, use `terra::rast()`, which creates a pointer to the file in
 #| label: loading in raster
 #load in data
 
-sand <- rast(
-  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/sand_005_015_trimmed.tif"
-)
+sand <- rast("data/sand_005_015_trimmed.tif")
 ```
 
 The code above "loaded in" a raster representing the sand content of soil at a depth of 5-15cm in an area along NSW's east coast (click here to download file). For the purpose of this page, this raster had been pre-processed to reduce its extent and resolution so that the operations in the next section will be faster (code for pre-processing dataset available upon request). The original version of this raster has continental coverage, and can be accessed using the Soil and Landscape Grid of Australia's page here: <https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore_SLGA.html>
@@ -208,9 +206,7 @@ Shape files are spatial vector data so we use `terra::vect()` to load them in. S
 #| label: loading in shape file
 #load in shape file
 
-IBRA_7_bioregions <- vect(
-    "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp"
-)
+IBRA_7_bioregions <- vect("data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp")
 
 #check shape file information
 
@@ -271,7 +267,7 @@ Often, NetCDF files (.nc files) will contain multiple raster layers in a single 
 #load in data
 
 AGCD_2023 <- rast(
-  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2023.nc"
+  "data/agcd_v1_precip_total_r005_monthly_cropped_2023.nc"
 )
 
 AGCD_2023
@@ -322,11 +318,11 @@ The next two sections will involve stacking rasters and performing calculations.
 #load in more data 
 
 AGCD_2024 <- rast(
-  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2024.nc"
+  "data/agcd_v1_precip_total_r005_monthly_cropped_2024.nc"
 )
 
 AGCD_2025 <- rast(
-  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2025.nc"
+  "data/agcd_v1_precip_total_r005_monthly_cropped_2025.nc"
 )
 ```
 
@@ -480,7 +476,7 @@ For the examples in this section, I will use the map of soil sand content in the
 
 ```{r}
 #| label: library tidyverse
-#librarying tidyverse
+#library tidyverse
 
 library("tidyverse")
 ```
@@ -814,13 +810,13 @@ Firstly load in the 3 AGCD datasets, and add them to a list. Although I have typ
 
 AGCD_list <- list(
   rast(
-    "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2023.nc"
+    "data/agcd_v1_precip_total_r005_monthly_cropped_2023.nc"
   ),
   rast(
-    "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2024.nc"
+    "data/agcd_v1_precip_total_r005_monthly_cropped_2024.nc"
   ),
   rast(
-    "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/agcd_v1_precip_total_r005_monthly_cropped_2025.nc"
+    "data/agcd_v1_precip_total_r005_monthly_cropped_2025.nc"
   )
 )
 
@@ -954,7 +950,7 @@ For the bonus of adding the IBRA 7 bioregions, we load in the outlines and add t
 #load in bioregion as sf
 
 IBRA_7_bioregions_sf <- st_read(
-  "C:/TobyJin/Toby/UNSW/Cornsters/Environmental_computing/EnvironmentalComputing/content/data-visualisation/data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp"
+  "data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp"
 )
 
 #add onto map

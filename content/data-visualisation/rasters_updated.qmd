@@ -1,5 +1,5 @@
 ---
-title: "15 Raster Basics with `terra`"
+title: "Raster Basics with `terra`"
 author: "Toby Jin"
 ---
 
@@ -112,7 +112,7 @@ The next 2 sections will focus on 2 basic operations: reprojecting and cropping.
 
 ### 15.2.2 Reprojecting Rasters
 
-Using the `terra::crs()` function only gets or sets the CRS of a raster. If we want to change the CRS of a raster that already contains an existing CRS, it needs to be reprojected. You may want to change the CRS of a raster for several reasons. For example, suppose that ensuring area is preserved for your map is an important feature, then changing the CRS of your data needs to be changed to one that is specifically an equal area projection (e.g., GDA94 Australian Albers). You may also want to rasters to line up so they can be stacked, this requires having 2 rasters to have the same CRS, resolution, and extent, which requires reprojection (more on stacking in [15.3 Multi-layer Raster Essentials](#multi-layer-raster-essentials)).
+Using the `terra::crs()` function only gets or sets the CRS of a raster. If we want to change the CRS of a raster that already contains an existing CRS, it needs to be reprojected. You may want to change the CRS of a raster for several reasons. For example, suppose that ensuring area is preserved for your map is an important feature, then changing the CRS of your data needs to be changed to one that is specifically an equal area projection (e.g., GDA94 Australian Albers). You may also want multiple rasters to line up so they can be stacked, this requires them having the same CRS, resolution, and extent, which requires reprojection (more on stacking in [15.3 Multi-layer Raster Essentials](#multi-layer-raster-essentials)).
 
 Reprojecting rasters in `terra` requires `terra::project()`. When a raster is reprojected to change the CRS or resolution (or both), new cell values must be calculated from the existing cells. There are a variety of algorithms that `terra` provides, which can be selected in the argument `method`. For example, `method = "nearest"` uses the nearest neighbour method where the value of the new cell takes on the value of the closest old cell. Nearest neighbour should only be used for discrete data. When reprojecting continuous data, methods such as bilinear interpolation or cubic spline interpolation are often used. Such methods calculates the values of new cells based on input from multiple surrounding cells. For more information on methods used for projecting rasters, look up the methods offered by `terra::project()` by calling `?terra::project`.
 
@@ -196,7 +196,7 @@ Often, rasters may come with continental or global coverage, but you're only int
 
 Cropping a raster reduces the number of cells it contains by trimming its extent and/or removing cells outside of a pre-defined area. The pre-defined area is often your study site, and is stored as a polygon in a shape file.
 
-For example, suppose I only want to look at the soil sand content across the Sydney Basin. To crop the sand raster we loaded in previously, I will need to load in a shape file of the Sydney Basin (which is part of the IBRA 7 bioregions dataset). The dataset I have loaded in are shape files that have been trimmed to the outline of NSW (click here to download file). The original dataset can be accessed here <https://fed.dcceew.gov.au/datasets/8f7e2436a6d5436ca001fa7f2aee3fd8/about>).
+For example, suppose I only want to look at the soil sand content across the Sydney Basin. To crop the sand raster we loaded in previously, I will need to load in a shape file of the Sydney Basin (which is part of the IBRA 7 bioregions dataset). The dataset I have loaded in are shape files that have been trimmed to the outline of NSW (click here to download file). The original dataset can be accessed here <https://fed.dcceew.gov.au/datasets/8f7e2436a6d5436ca001fa7f2aee3fd8/about>.
 
 Shape files are spatial vector data so we use `terra::vect()` to load them in. Shape files typically come packed with 4 files that have the extensions .shx, .dbf, .prj, and .shp (additionally, there may also be a .cpg or .xml file). As this page focuses on spatial rasters and how to work on them, I won't go into more detail about shape files as they will only be used for the purpose of cropping or plotting site outlines in this page. For more technical information about shape files, see <https://doc.esri.com/en/arcgis-online/latest/reference/shapefiles.html> or <https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf>.
 
@@ -258,7 +258,7 @@ Reprojecting and cropping rasters are 2 common steps in the workflow of working 
 
 ## 15.3 Multi-layer (Multidimensional) Raster Essentials {#multi-layer-raster-essentials}
 
-Multidimensional rasters (hereafte referred to as multi-layer rasters for simplicity) contains raster data that have multiple layers. Each layer contains separate data, and can be treated as a single-layer raster if removed from the stack. This section will focus on how to read in multi-layer rasters, generate multi-layer rasters, and basic element wise (cell wise) operations involving multiple layers.
+Multidimensional rasters (hereafter referred to as multi-layer rasters for simplicity) contain raster data that have multiple layers. Each layer contains separate data, and can be treated as a single-layer raster if removed from the stack. This section will focus on how to read in multi-layer rasters, generate multi-layer rasters, and basic element wise (cell wise) operations involving multiple layers.
 
 Often, NetCDF files (.nc files) will contain multiple raster layers in a single file as there may be a temporal component to the data. In this section, we will be working with the Australian Gridded Climate Dataset's monthly rainfall data. Each layer in this dataset represents the total rainfall of a month in a given year. The AGCD data has already been pre-processed so that it contains data for NSW only (click here to download file). To read in a multi-layer raster stored as a NetCDF file, we use the same function `terra::rast()`.
 
@@ -602,7 +602,7 @@ sand_SYB_ggplot <- ggplot(sand_SYB_df) +
       fill = sand_005_015 #the data to plot
     )
   ) +
-  geom_sf( #add outline over raster. Also adds coords_sf() implicitly.
+  geom_sf( #add outline over raster. Also adds coord_sf() implicitly.
     data = SYB_sf,
     fill = NA, #ensure empty fill so you can see the raster
     linewidth = 1,
@@ -672,7 +672,7 @@ Once you have the point formatted correctly, extracting takes one step:
 
 terra::extract(
   x = sand, #raster to extract data from
-  y = point_vect_WGS84 #location to extrat data from
+  y = point_vect_WGS84 #location to extract data from
 ) |> str() #check object structure
 ```
 
@@ -703,7 +703,7 @@ Similarly, a dataframe is produced, except its dimensions are now 1 by 13. The f
 
 When you want to extract values for multiple locations, you can also use `terra::extract()`. The location input still needs to be `SpatVector` of points with a CRS. For the purpose of this exercise, I will be using the random points we generated earlier in section 15.4.2.
 
-Before we get to extracting, I will elaborate the importance of manually adding a row index column to your locations. Although `terra::extract()` returns a dataframe with the same number of rows as your location data with the ordering of rows preserved, it is always a good practice to add a unique identifier manually to each row. This is especially true if you need to process data elsewhere such as Google Earth Engine, where the output may not necessarily return a dataframe where row order is preserved.
+Before we get to extracting, I will elaborate on the importance of manually adding a row index column to your locations. Although `terra::extract()` returns a dataframe with the same number of rows as your location data with the ordering of rows preserved, it is always a good practice to add a unique identifier manually to each row. This is especially true if you need to process data elsewhere such as Google Earth Engine, where the output may not necessarily return a dataframe where row order is preserved.
 
 However, if you are only working in R, adding an extra column as a unique identifier is redundant because row order is preserved. I will show you how to add a unique row identifier in the code, but because this page uses R only, it is not a compulsory step.
 
@@ -738,7 +738,7 @@ terra::extract(
 )
 ```
 
-The output is still a 2 column dataframe, except this time there are 10 rows because we had 10 locations. This can be binded on back to the original table using a single `dplyr::bind_cols()` call.
+The output is still a 2 column dataframe, except this time there are 10 rows because we had 10 locations. This can be bound on back to the original table using a single `dplyr::bind_cols()` call.
 
 Alternatively, we can also extract the data and bind it back in a single step if we add the argument `bind = TRUE` in the `terra::extract()` call.
 

@@ -1184,6 +1184,36 @@ These functions may be used in any workflow involving rasters, ranging from extr
 
 For more information on any of the operations we covered, consult the `terra` manual here: <https://cloud.r-project.org/web/packages/terra/terra.pdf>. More information on using `terra` in R can also be found here: <https://rspatial.org/spatial/index.html>
 
+## Original Datasets and Attributions
+
+The links to downloading the original unmodified datasets used on this page, some information about them (derived from their source website), and their attributions are listed below:
+
+[**SLGA**](https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore.html)
+
+All products in the Soil and Landscape Grid of Australia are freely available and are released under a [Creative Commons Attribution Licence](https://creativecommons.org/licenses/by/4.0/) (CC BY). This means that: you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material), as long as you (i) adhere to the conditions of use described at the CSIRO Data Access Portal, (ii) give appropriate credit by citation as per the attribution statement in the CSIRO Data Access Portal for each specific product, (iii) by citation to the scientific publications that describe the methodologies used, and (iv) by providing a link to the Soil and Landscape Grid of Australia homepage. Please read the full conditions of use described at the CSIRO Data Access Portal
+
+[**AGCD**](https://geonetwork.nci.org.au/geonetwork/srv/eng/catalog.search#/metadata/f4742_3902_2481_1714)
+
+Australian Gridded Climate Data (AGCD) / Australian Water Availability Project (AWAP) is the Bureau of Meteorology's official dataset for climate analyses covering the variables of rainfall, temperature (maximum and minimum) as well as vapour pressure at daily and monthly timescales. The dataset provides consistent temporal and spatial analyses across Australia for each observed data variable. This accounts for spatial and temporal gaps in observations. Where possible, the gridded analysis techniques provide useful estimates in data-sparse regions such as central Australia.
+
+<https://creativecommons.org/licenses/by-nc/4.0/>
+
+Data should be cited as : Australian Bureau of Meteorology (2026), Australian Gridded Climate Data ( AGCD ) / AWAP ; v1.0.4 Snapshot (1900-01-01 to 2025-12-31). Downloaded from NCI https://doi.org/10.25914/rzqm-jj75 on \[date\]
+
+Creative Commons Attribution-NonCommercial 4.0 International
+
+[**IBRA 7 Bioregions**](https://fed.dcceew.gov.au/datasets/8f7e2436a6d5436ca001fa7f2aee3fd8/about)
+
+Interim Biogeographic Regionalisation for Australia (IBRA) version 7.0 represents a landscape based approach to classifying the land surface of Australia. 89 biogeographic regions and 419 sub regions have been delineated, each reflecting a unifying set of major environmental influences which shape the occurrence of flora and fauna and their interaction with the physical environment across Australia and its external territories (excluding Antarctica).
+
+All Geospatial Data on this website is licensed under the [Creative Commons Attribution 4.0 International (CCBY v4.0)](https://creativecommons.org/licenses/by/4.0/) except for:
+
+-   the Commonwealth Coat of Arms (Terms for use of the Coat of Arms are available from the [It's an Honour website](https://www.pmc.gov.au/honours-and-symbols/commonwealth-coat-arms))
+-   the Department of Climate Change, Energy, the Environment, and Water logo (if you wish to seek permission, [please contact us](https://www.dcceew.gov.au/about/contact))
+-   content that is specified as being subject to third party copyright limitations or some other licence terms
+
+Details of the [CC-BY 4.0 International licence conditions](https://creativecommons.org/licenses/by/4.0/) are on the Creative Commons website.
+
 **Author:** Toby Jin
 
 **Year:** 2026

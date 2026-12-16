@@ -21,6 +21,8 @@ These are all questions that would be answered by a formal statistical test of t
 
 Understanding interactions can be best understood visually. Let's consider how the growth of coral may be affected by two very important stressors currently affecting the world's oceans: increasing temperature and increasing acidification. An experimental design to test this could be one that grows corals in the laboratory in all combinations of several temperatures and several pH conditions.
 
+The coral growth data plotted below are in [Interaction_plots.csv](../../datasets/Interaction_plots.csv), if you want to draw these plots yourself.
+
 For simplicity, let's consider just two levels of each treatment: a control and warmed treatment for temperature and a control and acidified treatment for pH. Corals would be grown in all four combinations. These three plots for coral growth illustrate scenarios where the two factors of temperature and pH do not interact.
 
 ```{r}

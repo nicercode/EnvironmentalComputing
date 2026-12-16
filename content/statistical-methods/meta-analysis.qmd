@@ -502,7 +502,7 @@ As I just mentioned, we have, so far, also ignored another type of non-independe
 
 Actually, we just need to model phylogenetic non-independence by adding the degree of relatedness among species as a correlation matrix. The term, phylogeny or `phylo`, which we will create below, can be added as a random factor to a multilevel model.
 
-This means that we need a phylogenetic tree for our data set. For this data set, we have prepared a tree for you to download [here](https://www.dropbox.com/s/d5pzkb9ezgx6798/tree_curtis1998.tre?dl=0). But it is not that difficult to get a tree together by using the package called `rotl`.
+This means that we need a phylogenetic tree for our data set. For this data set, we have prepared a tree for you to download, [tree_curtis1998.tre](../../datasets/tree_curtis1998.tre). But it is not that difficult to get a tree together by using the package called `rotl`.
 
 First install and load the package [ape](https://emmanuelparadis.github.io/) that we will use to import the tree file and visualise the phylogeny.
 

@@ -386,6 +386,8 @@ The design is nested because an area cannot belong to both a removal treatment a
 
 Data for a nested design should be in the format of samples as rows and variables as columns. A column should correspond to the dependent variable *y*, in this case, number of voles. Another column should contain the levels of the fixed factor A, Treatment. Finally, a column for the levels of the nested random factor B, Area.
 
+Download the data set, [Mink.csv](../../datasets/Mink.csv), and import into R.
+
 ```{r}
 #| label: anova-nested-1
 # Input data file

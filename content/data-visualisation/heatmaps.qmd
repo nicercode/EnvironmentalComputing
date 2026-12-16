@@ -226,7 +226,7 @@ We can include the argument `cutree` for the rows and columns, to split data int
 ```{r}
 #| label: heatmaps-17
 #| echo: false
-load("SpeciesDiffs.Rdata")
+load("SpeciesDiffs.RData")
 ```
 
 ```{r}

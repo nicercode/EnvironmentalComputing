@@ -235,4 +235,8 @@ format:
     author-meta: "Alistair Poore, Will Cornwell, Daniel Falster, Fonti Kar and contributors"
     callout-appearance: simple
 
+# adds a link to the Datasets page to chapters with data downloads
+filters:
+  - data-links.lua
+
 editor: source

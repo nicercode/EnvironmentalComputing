@@ -90,6 +90,16 @@ title: "Title of Your Tutorial"
 
 Page order is controlled by the `chapters:` list in `_quarto.yml`.
 
+## Data downloads
+
+When readers need a data file, put a copy in the top-level `datasets/` folder, list it on the [Datasets page](datasets.qmd), and offer it with a plain link whose text is the file name:
+
+```markdown
+Download the data set, [example.csv](../../datasets/example.csv), and import into R.
+```
+
+The path is relative to the chapter. Don't add a link to the Datasets page yourself: `data-links.lua` adds one to every chapter with a download.
+
 ## Images and data: where to store files
 
 Use a section-level structure throughout `content/`.

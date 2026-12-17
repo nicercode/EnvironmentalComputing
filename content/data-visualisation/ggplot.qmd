@@ -51,20 +51,22 @@ Fish <- read.csv(file = "data/Estuary_fish.csv")
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-A frequency histogram of the variable Length from the data frame Fish is easily produced with the `hist` function.
+A frequency histogram of the variable Length from the data frame Fish is easily produced with the `hist` function. See @fig-base-hist-default.
 
 ```{r}
-#| label: basic-plotting-one-continuous-2
+#| label: fig-base-hist-default
+#| fig-cap: "Default histogram of fish length."
 #| fig-alt: "Default histogram of fish lengths from 0 to 30 cm, right-skewed with most fish under 12 cm"
 hist(Fish$Length)
 ```
 
 #### ggplot2
 
-Give the data frame to `ggplot`, say which variable goes on the x axis with `aes`, and add `geom_histogram`.
+Give the data frame to `ggplot`, say which variable goes on the x axis with `aes`, and add `geom_histogram`. See @fig-gg-hist-default.
 
 ```{r}
-#| label: basic-plotting-one-continuous-gg-2
+#| label: fig-gg-hist-default
+#| fig-cap: "Default ggplot histogram of fish length."
 #| fig-alt: "Default ggplot histogram of fish lengths from 0 to 30 cm, right-skewed with most fish under 12 cm"
 #| message: false
 library(ggplot2)
@@ -79,10 +81,11 @@ You can see straight away that all the fish were less than 30 cm long and that t
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-You can alter the number of bins or the range of each bin with `breaks` argument. This will change the width and shape of the histogram. For example, if you wanted 15 bins, you would use:
+You can alter the number of bins or the range of each bin with `breaks` argument. This will change the width and shape of the histogram. For example, if you wanted 15 bins, you would use (@fig-base-hist-bins):
 
 ```{r}
-#| label: basic-plotting-one-continuous-3
+#| label: fig-base-hist-bins
+#| fig-cap: "Histogram of fish length with 15 bins."
 #| fig-alt: "The same histogram of fish length with more, narrower bars, showing peaks at about 2 to 4 cm and 8 to 10 cm"
 hist(Fish$Length, breaks = 15)
 ```
@@ -91,10 +94,11 @@ If you wanted each bin to be have a range of 2 cm, you would use `breaks=seq(0,3
 
 #### ggplot2
 
-`geom_histogram` uses 30 bins unless you tell it otherwise, and prints a message saying so. Set the number of bins with the `bins` argument. For example, if you wanted 15 bins, you would use:
+`geom_histogram` uses 30 bins unless you tell it otherwise, and prints a message saying so. Set the number of bins with the `bins` argument. For example, if you wanted 15 bins, you would use (@fig-gg-hist-bins):
 
 ```{r}
-#| label: basic-plotting-one-continuous-gg-3
+#| label: fig-gg-hist-bins
+#| fig-cap: "ggplot histogram of fish length with 15 bins."
 #| fig-alt: "The same ggplot histogram of fish length with 15 wider bars, still right-skewed with most fish under 12 cm"
 ggplot(Fish, aes(x = Length)) +
   geom_histogram(bins = 15)
@@ -110,20 +114,22 @@ A box and whisker plot, or boxplot, is another useful way to visualise the distr
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-Boxplots are easily made with the `boxplot` function. The `horizontal=TRUE` argument makes the single axis horizontal.
+Boxplots are easily made with the `boxplot` function. The `horizontal=TRUE` argument makes the single axis horizontal. See @fig-base-fish-boxplot.
 
 ```{r}
-#| label: basic-plotting-one-continuous-4
+#| label: fig-base-fish-boxplot
+#| fig-cap: "Horizontal boxplot of fish length."
 #| fig-alt: "Horizontal boxplot of fish length, with a median of about 8 cm, a long right whisker and a few outliers above 20 cm"
 boxplot(Fish$Length, horizontal = TRUE)
 ```
 
 #### ggplot2
 
-Boxplots are made with `geom_boxplot`. Putting the variable on the x axis makes the box horizontal.
+Boxplots are made with `geom_boxplot`. Putting the variable on the x axis makes the box horizontal. See @fig-gg-fish-boxplot.
 
 ```{r}
-#| label: basic-plotting-one-continuous-gg-4
+#| label: fig-gg-fish-boxplot
+#| fig-cap: "Horizontal ggplot boxplot of fish length."
 #| fig-alt: "Horizontal ggplot boxplot of fish length, with a median of about 8 cm, a long right whisker and a few outliers above 20 cm"
 ggplot(Fish, aes(x = Length)) +
   geom_boxplot()
@@ -145,10 +151,15 @@ These simple plots can be formatted to give you more control over how they look.
 
 **Add axis labels or titles**
 
-Axis labels are produced with the `xlab` and `ylab` arguments. Titles are provided with the `main` argument.
+Axis labels are produced with the `xlab` and `ylab` arguments. Titles are provided with the `main` argument. See @fig-base-fish-labels.
 
 ```{r}
-#| label: basic-plotting-one-continuous-5
+#| label: fig-base-fish-labels
+#| fig-cap: "Fish length plots with axis labels and titles."
+#| fig-subcap:
+#|   - "Histogram."
+#|   - "Boxplot."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The histogram of fish lengths from 0 to 30 cm, right-skewed with most fish under 12 cm, with the title 'Frequency histogram of fish length' and x axis labelled 'Fish length (cm)'"
 #|   - "Horizontal boxplot of fish length with the title 'Box plot of fish length' and x axis labelled 'Fish length (cm)'"
@@ -180,10 +191,11 @@ Use the `horizontal=TRUE` argument to align the box plot horizontally - leave th
 
 Colour can be added to any part of the plots (axis, fonts etc.) using the `col` argument. There are over 600 colours that can be plotted; type `colors()` for the names of the whole range.
 
-Here we will simply change the colour of the histogram.
+Here we will simply change the colour of the histogram. See @fig-base-hist-red.
 
 ```{r}
-#| label: basic-plotting-one-continuous-7
+#| label: fig-base-hist-red
+#| fig-cap: "Histogram of fish length with red bars."
 #| fig-alt: "The fish length histogram with the bars filled red"
 hist(Fish$Length, xlab = "Fish length (cm)", main = "Frequency histogram of fish length", col = "red")
 ```
@@ -192,10 +204,15 @@ hist(Fish$Length, xlab = "Fish length (cm)", main = "Frequency histogram of fish
 
 **Add axis labels or titles**
 
-Axis labels and titles are set with `labs`, by adding it to the plot with `+`.
+Axis labels and titles are set with `labs`, by adding it to the plot with `+`. See @fig-gg-fish-labels.
 
 ```{r}
-#| label: basic-plotting-one-continuous-gg-5
+#| label: fig-gg-fish-labels
+#| fig-cap: "ggplot fish length plots with axis labels and titles."
+#| fig-subcap:
+#|   - "Histogram."
+#|   - "Boxplot."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The ggplot histogram of fish lengths from 0 to 30 cm, right-skewed with most fish under 12 cm, with the title 'Frequency histogram of fish length' and x axis labelled 'Fish length (cm)'"
 #|   - "Horizontal ggplot boxplot of fish length with the title 'Box plot of fish length' and x axis labelled 'Fish length (cm)'"
@@ -236,10 +253,11 @@ Put the variable on the y axis, with `aes(y = Length)`, if you want a vertical b
 
 In ggplot2, `fill` sets the colour inside bars and boxes, and `colour` sets the colour of their outlines. The same colour names work as in base R; type `colors()` for the whole range.
 
-Here we will simply change the colour of the histogram.
+Here we will simply change the colour of the histogram. See @fig-gg-hist-red.
 
 ```{r}
-#| label: basic-plotting-one-continuous-gg-7
+#| label: fig-gg-hist-red
+#| fig-cap: "ggplot histogram of fish length with red bars."
 #| fig-alt: "The ggplot fish length histogram with the bars filled red"
 #| message: false
 ggplot(Fish, aes(x = Length)) +
@@ -276,10 +294,11 @@ Plant_height <- read.csv(file = "data/Plant_height.csv", header = TRUE)
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-To visualise how plant height varies with temperature, we can use a simple scatterplot, using the `plot` function. Place the Y variable on the left of the tilde (~) and the X variable on the right. The `data=Plant_height` argument tells R to look in the data frame Plant_height for those two variables.
+To visualise how plant height varies with temperature, we can use a simple scatterplot, using the `plot` function. Place the Y variable on the left of the tilde (~) and the X variable on the right. The `data=Plant_height` argument tells R to look in the data frame Plant_height for those two variables. See @fig-base-scatter-default.
 
 ```{r}
-#| label: basic-plotting-two-continuous-2
+#| label: fig-base-scatter-default
+#| fig-cap: "Default scatterplot of plant height against temperature."
 #| fig-alt: "Default scatterplot of plant height (m) against temperature (degrees C): most plants are under 10 m tall, with taller plants mainly at warmer sites"
 plot(height ~ temp, data = Plant_height)
 ```
@@ -295,10 +314,11 @@ where *y* and *x* are two vectors of equal length.
 
 #### ggplot2
 
-To visualise how plant height varies with temperature, we can use a simple scatterplot. Give the data frame to `ggplot`, say which variables go on the x and y axes with `aes`, and add `geom_point`.
+To visualise how plant height varies with temperature, we can use a simple scatterplot. Give the data frame to `ggplot`, say which variables go on the x and y axes with `aes`, and add `geom_point`. See @fig-gg-scatter-default.
 
 ```{r}
-#| label: basic-plotting-two-continuous-gg-2
+#| label: fig-gg-scatter-default
+#| fig-cap: "Default ggplot scatterplot of plant height against temperature."
 #| fig-alt: "Default ggplot scatterplot of plant height (m) against temperature (degrees C): most plants are under 10 m tall, with taller plants mainly at warmer sites"
 ggplot(Plant_height, aes(x = temp, y = height)) +
   geom_point()
@@ -323,10 +343,11 @@ Scatterplots can be formatted to give you more control over how they look. The c
 #### Base R
 
 **Add axis labels or titles**
-Axis labels are produced with the `xlab` and `ylab` arguments. Titles are provided with the `main` argument. Note that figures in scientific publications rarely have a title, but include information about the plot in a figure legend presented below the plot.
+Axis labels are produced with the `xlab` and `ylab` arguments. Titles are provided with the `main` argument. Note that figures in scientific publications rarely have a title, but include information about the plot in a figure legend presented below the plot. See @fig-base-scatter-labels.
 
 ```{r}
-#| label: basic-plotting-two-continuous-4
+#| label: fig-base-scatter-labels
+#| fig-cap: "Scatterplot of plant height against temperature with axis labels."
 #| fig-alt: "The same scatterplot of plant height (m) against temperature (degrees C): most plants are under 10 m tall, with taller plants mainly at warmer sites, with axis labels and the title 'Plant height vs temperature'"
 plot(height ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "Plant height (m)", main = "Plant height vs temperature")
 ```
@@ -344,10 +365,11 @@ The choice of symbols to use in plotting is extensive and choices are accessed u
 
 ![](images/pch.png){fig-alt="Chart of R's plotting symbols numbered 0 to 25, including open and filled circles, squares, triangles and diamonds, crosses and pluses, and symbols 21 to 25 with a separate fill colour"}
 
-A solid circles `pch=16` or `pch=19` are often the neatest way to display data on a scatterplot.
+A solid circles `pch=16` or `pch=19` are often the neatest way to display data on a scatterplot. See @fig-base-scatter-filled.
 
 ```{r}
-#| label: basic-plotting-two-continuous-6
+#| label: fig-base-scatter-filled
+#| fig-cap: "Plant height scatterplot drawn with filled circles and a longer y axis."
 #| fig-alt: "The plant height scatterplot drawn with filled circles and the y axis extended to 80 m"
 plot(height ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "Plant height (m)", ylim = c(0, 80), pch = 16)
 ```
@@ -356,10 +378,11 @@ plot(height ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "Pla
 
 Colour can be added to any part of the plots (axis, fonts etc.) using `col` argument. There are over 600 colours that can be plotted, type `colours()` for the whole range.
 
-Here we will simply change the colour of the symbols to blue.
+Here we will simply change the colour of the symbols to blue. See @fig-base-scatter-blue.
 
 ```{r}
-#| label: basic-plotting-two-continuous-7
+#| label: fig-base-scatter-blue
+#| fig-cap: "Plant height scatterplot with blue symbols."
 #| fig-alt: "The plant height scatterplot with filled blue circles"
 plot(height ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "Plant height (m)", pch = 16, col = "blue")
 ```
@@ -367,10 +390,11 @@ plot(height ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "Pla
 #### ggplot2
 
 **Add axis labels or titles**
-Axis labels and titles are set with `labs`. Note that figures in scientific publications rarely have a title, but include information about the plot in a figure legend presented below the plot.
+Axis labels and titles are set with `labs`. Note that figures in scientific publications rarely have a title, but include information about the plot in a figure legend presented below the plot. See @fig-gg-scatter-labels.
 
 ```{r}
-#| label: basic-plotting-two-continuous-gg-4
+#| label: fig-gg-scatter-labels
+#| fig-cap: "ggplot scatterplot of plant height against temperature with axis labels."
 #| fig-alt: "The same ggplot scatterplot of plant height (m) against temperature (degrees C): most plants are under 10 m tall, with taller plants mainly at warmer sites, with axis labels and the title 'Plant height vs temperature'"
 ggplot(Plant_height, aes(x = temp, y = height)) +
   geom_point() +
@@ -389,10 +413,11 @@ ggplot(Plant_height, aes(x = temp, y = height)) +
 ```
 
 **Symbol style**
-ggplot2 draws solid circles by default. Change the symbol with the `shape` argument of `geom_point`, which takes the same numbers as `pch` in base R (type `?pch` to see all the choices). For example, open circles (`shape = 1`) can make crowded points easier to see.
+ggplot2 draws solid circles by default. Change the symbol with the `shape` argument of `geom_point`, which takes the same numbers as `pch` in base R (type `?pch` to see all the choices). For example, open circles (`shape = 1`) can make crowded points easier to see. See @fig-gg-scatter-open.
 
 ```{r}
-#| label: basic-plotting-two-continuous-gg-6
+#| label: fig-gg-scatter-open
+#| fig-cap: "ggplot plant height scatterplot drawn with open circles and a longer y axis."
 #| fig-alt: "The ggplot plant height scatterplot drawn with open circles and the y axis extended to 80 m"
 ggplot(Plant_height, aes(x = temp, y = height)) +
   geom_point(shape = 1) +
@@ -404,10 +429,11 @@ ggplot(Plant_height, aes(x = temp, y = height)) +
 
 Colour the symbols with the `colour` argument of `geom_point`. There are over 600 colours that can be plotted, type `colours()` for the whole range.
 
-Here we will simply change the colour of the symbols to blue.
+Here we will simply change the colour of the symbols to blue. See @fig-gg-scatter-blue.
 
 ```{r}
-#| label: basic-plotting-two-continuous-gg-7
+#| label: fig-gg-scatter-blue
+#| fig-cap: "ggplot plant height scatterplot with blue symbols."
 #| fig-alt: "The ggplot plant height scatterplot with filled blue circles"
 ggplot(Plant_height, aes(x = temp, y = height)) +
   geom_point(colour = "blue") +
@@ -426,10 +452,11 @@ See the page on [linear regression](../statistical-methods/linear-regression.qmd
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-Use the linear modelling function, `lm`, to obtain the slope and intercept, and add this line to the scatterplot via the graphical parameter `abline`.
+Use the linear modelling function, `lm`, to obtain the slope and intercept, and add this line to the scatterplot via the graphical parameter `abline`. See @fig-base-scatter-line.
 
 ```{r}
-#| label: basic-plotting-two-continuous-8
+#| label: fig-base-scatter-line
+#| fig-cap: "Log plant height against temperature with a fitted regression line."
 #| fig-alt: "Scatterplot of log plant height against temperature with a straight regression line rising from left to right"
 plot(loght ~ temp, data = Plant_height, xlab = "Temperature (°C)", ylab = "log(Plant height)", pch = 16)
 abline(lm(loght ~ temp, data = Plant_height))
@@ -437,10 +464,11 @@ abline(lm(loght ~ temp, data = Plant_height))
 
 #### ggplot2
 
-Add `geom_smooth` with `method = "lm"`, which fits the linear model and draws its line. `se = FALSE` leaves out the shaded 95% confidence band around the line.
+Add `geom_smooth` with `method = "lm"`, which fits the linear model and draws its line. `se = FALSE` leaves out the shaded 95% confidence band around the line. See @fig-gg-scatter-line.
 
 ```{r}
-#| label: basic-plotting-two-continuous-gg-8
+#| label: fig-gg-scatter-line
+#| fig-cap: "ggplot log plant height against temperature with a fitted regression line."
 #| fig-alt: "ggplot scatterplot of log plant height against temperature with a straight regression line rising from left to right"
 #| message: false
 ggplot(Plant_height, aes(x = temp, y = loght)) +
@@ -479,13 +507,14 @@ Prawns <- read.csv(file = "data/Prawns_MR.csv")
 
 Boxplots show the distribution of a variable by indicating the median, quartiles, maximum and minimum of a variable. The ends of the whiskers are the maximum and minimum values (excluding any outliers, which are drawn as separate points). The thick line is the median, with the boxes either side of the median line the lower and upper quartiles.
 
-To contrast metabolic rate across the two species, we would use:
+To contrast metabolic rate across the two species, we would use (@fig-base-prawn-box and @fig-gg-prawn-box):
 
 ::: {.panel-tabset group="framework"}
 #### Base R
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-2
+#| label: fig-base-prawn-box
+#| fig-cap: "Default boxplots of metabolic rate for two prawn species."
 #| fig-alt: "Default boxplots of metabolic rate for two prawn species: species B (median about 0.75) is clearly higher than species A (median about 0.53)"
 boxplot(Metabolic_rate ~ Species, data = Prawns)
 ```
@@ -495,7 +524,8 @@ The continuous variable is on the left of the tilde (~) and the categorical vari
 #### ggplot2
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-gg-2
+#| label: fig-gg-prawn-box
+#| fig-cap: "Default ggplot boxplots of metabolic rate for two prawn species."
 #| fig-alt: "Default ggplot boxplots of metabolic rate for two prawn species: species B (median about 0.75) is clearly higher than species A (median about 0.53)"
 ggplot(Prawns, aes(x = Species, y = Metabolic_rate)) +
   geom_boxplot()
@@ -535,10 +565,11 @@ In a new data frame called Species.summary, we now have the means, standard devi
 ::: {.panel-tabset group="framework"}
 #### Base R
 
-We can now use the `barplot` and `arrows` functions to make a plot with error bars.
+We can now use the `barplot` and `arrows` functions to make a plot with error bars. See @fig-base-prawn-bar.
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-4
+#| label: fig-base-prawn-bar
+#| fig-cap: "Mean metabolic rate of two prawn species, with error bars."
 #| fig-alt: "Bar chart of mean metabolic rate with error bars for prawn species A (about 0.52) and B (about 0.76)"
 Prawn.plot <- barplot(Species.summary$mean,
   names.arg = Species.summary$Species,
@@ -550,10 +581,11 @@ arrows(Prawn.plot, Species.summary$lower, Prawn.plot, Species.summary$upper, ang
 
 #### ggplot2
 
-We can now use `geom_col` to draw the bars and `geom_errorbar` to add the error bars. `ymin` and `ymax` set the bottom and top of each error bar, and `width` sets how wide they are.
+We can now use `geom_col` to draw the bars and `geom_errorbar` to add the error bars. `ymin` and `ymax` set the bottom and top of each error bar, and `width` sets how wide they are. See @fig-gg-prawn-bar.
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-gg-4
+#| label: fig-gg-prawn-bar
+#| fig-cap: "ggplot bar chart of mean metabolic rate of two prawn species, with error bars."
 #| fig-alt: "ggplot bar chart of mean metabolic rate with error bars for prawn species A (about 0.52) and B (about 0.76)"
 ggplot(Species.summary, aes(x = Species, y = mean)) +
   geom_col() +
@@ -597,10 +629,11 @@ boxplot(Metabolic_rate ~ Species,
 
 **Renaming levels of the categorical factor**
 If the levels of your categorical factor are not ideal for the plot, you can rename those with the
-`names` argument. For example, to put the actual species names on:
+`names` argument. For example, to put the actual species names on (@fig-base-prawn-names):
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-7
+#| label: fig-base-prawn-names
+#| fig-cap: "Prawn boxplots labelled with the species names."
 #| fig-alt: "The prawn boxplots with axis labels and the species named Penaeus monodon and Fenneropenaeus merguiensis"
 boxplot(Metabolic_rate ~ Species,
   data = Prawns, xlab = "Species", ylab = "Metabolic rate",
@@ -611,10 +644,11 @@ boxplot(Metabolic_rate ~ Species,
 **Adding colour**
 Colour can be added to any part of the plots (axis, fonts etc.) using `col` argument. There are over 600 colours that can be plotted, type `colours()` for the whole range.
 
-Here we will simply change the colour of the bars in the bar plot to red.
+Here we will simply change the colour of the bars in the bar plot to red. See @fig-base-prawn-red.
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-8
+#| label: fig-base-prawn-red
+#| fig-cap: "Prawn bar chart with red bars."
 #| fig-alt: "The prawn bar chart of mean metabolic rate with red bars"
 barplot(Species.summary$mean,
   names.arg = Species.summary$Species,
@@ -646,10 +680,11 @@ ggplot(Prawns, aes(x = Species, y = Metabolic_rate)) +
 ```
 
 **Renaming levels of the categorical factor**
-If the levels of your categorical factor are not ideal for the plot, you can rename those with the `labels` argument of `scale_x_discrete`. For example, to put the actual species names on:
+If the levels of your categorical factor are not ideal for the plot, you can rename those with the `labels` argument of `scale_x_discrete`. For example, to put the actual species names on (@fig-gg-prawn-names):
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-gg-7
+#| label: fig-gg-prawn-names
+#| fig-cap: "ggplot prawn boxplots labelled with the species names."
 #| fig-alt: "The ggplot prawn boxplots with axis labels and the species named Penaeus monodon and Fenneropenaeus merguiensis"
 ggplot(Prawns, aes(x = Species, y = Metabolic_rate)) +
   geom_boxplot() +
@@ -660,10 +695,11 @@ ggplot(Prawns, aes(x = Species, y = Metabolic_rate)) +
 **Adding colour**
 In ggplot2, `fill` sets the colour inside bars and boxes, and `colour` sets the colour of their outlines. There are over 600 colours that can be plotted, type `colours()` for the whole range.
 
-Here we will simply change the colour of the bars in the bar plot to red.
+Here we will simply change the colour of the bars in the bar plot to red. See @fig-gg-prawn-red.
 
 ```{r}
-#| label: basic-plotting-one-continuous-one-factor-gg-8
+#| label: fig-gg-prawn-red
+#| fig-cap: "ggplot prawn bar chart with red bars."
 #| fig-alt: "The ggplot prawn bar chart of mean metabolic rate with red bars"
 ggplot(Species.summary, aes(x = Species, y = mean)) +
   geom_col(fill = "red") +
@@ -775,10 +811,11 @@ In these examples, let's use a data set that is already in R with the length and
 data(iris)
 ```
 
-To contrast petal length across the three species of iris with a **box plot**, we would use:
+To contrast petal length across the three species of iris with a **box plot**, we would use (@fig-gg-iris-box):
 
 ```{r}
-#| label: ggplot-5
+#| label: fig-gg-iris-box
+#| fig-cap: "Boxplots of petal length for the three iris species."
 #| fig-alt: "Default ggplot boxplots of petal length for the three iris species: setosa has much shorter petals than versicolor and virginica, and virginica has the longest"
 plot1 <- ggplot(iris, aes(Species, Petal.Length)) +
   geom_boxplot()
@@ -787,30 +824,33 @@ print(plot1)
 
 Note how `aes` included the *x* then the *y* variables which you wanted to plot, and that `+ geom_boxplot()` specified a boxplot.
 
-To plot a **frequency histogram** of petal length, we would use:
+To plot a **frequency histogram** of petal length, we would use (@fig-gg-iris-hist):
 
 ```{r, message=F}
-#| label: ggplot-6
+#| label: fig-gg-iris-hist
+#| fig-cap: "Histogram of iris petal length."
 #| fig-alt: "Default ggplot histogram of iris petal length with two groups: a narrow peak of short petals between 1 and 2 cm and a broader spread from about 3 to 7 cm"
 plot2 <- ggplot(iris, aes(Petal.Length)) +
   geom_histogram()
 print(plot2)
 ```
 
-To use a **scatter plot** the visualise the relationship between petal length and sepal length, we would use:
+To use a **scatter plot** the visualise the relationship between petal length and sepal length, we would use (@fig-gg-iris-scatter-black):
 
 ```{r}
-#| label: ggplot-7
+#| label: fig-gg-iris-scatter-black
+#| fig-cap: "Scatterplot of iris petal length against sepal length."
 #| fig-alt: "Default ggplot scatterplot of petal length against sepal length for three iris species, all in black, showing a separate cluster of short-petalled flowers"
 plot3 <- ggplot(iris, aes(Sepal.Length, Petal.Length)) +
   geom_point()
 print(plot3)
 ```
 
-These points could then be coloured according to the levels of a categorical variable. To do this, add `colour="categorical.variable"` in the `aes` brackets. To colour by species, we would use:
+These points could then be coloured according to the levels of a categorical variable. To do this, add `colour="categorical.variable"` in the `aes` brackets. To colour by species, we would use (@fig-gg-iris-scatter-colour):
 
 ```{r}
-#| label: ggplot-8
+#| label: fig-gg-iris-scatter-colour
+#| fig-cap: "The same scatterplot with points coloured by species."
 #| fig-alt: "Default ggplot scatterplot of petal length against sepal length for three iris species, coloured by species: setosa forms a separate cluster with short petals, while versicolor and virginica overlap and petal length rises with sepal length"
 plot4 <- ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
   geom_point()
@@ -819,10 +859,15 @@ print(plot4)
 
 ### Adding a basic theme
 
-The overall look of the ggplot can be altered with different set themes. This can be done by adding `+ theme_bw()` or `+ theme_classic()` to the end of your line of code. Like `geom()`, ensure there is open and closed brackets after the theme name.
+The overall look of the ggplot can be altered with different set themes. This can be done by adding `+ theme_bw()` or `+ theme_classic()` to the end of your line of code. Like `geom()`, ensure there is open and closed brackets after the theme name. See @fig-gg-iris-themes.
 
 ```{r}
-#| label: ggplot-9
+#| label: fig-gg-iris-themes
+#| fig-cap: "The coloured iris scatterplot with two built-in themes."
+#| fig-subcap:
+#|   - "`theme_bw()`."
+#|   - "`theme_classic()`."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The coloured iris scatterplot with theme_bw: a white background with grey grid lines and a border"
 #|   - "The coloured iris scatterplot with theme_classic: a white background with axis lines and no grid"
@@ -886,36 +931,42 @@ IrisPlot <- ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
   geom_point()
 ```
 
+The result is shown in @fig-gg-labels-default.
+
 ```{r,echo=F}
-#| label: ggplot-labels-4
+#| label: fig-gg-labels-default
+#| fig-cap: "The iris scatterplot before adding labels."
 #| fig-alt: "Default ggplot scatterplot of petal length against sepal length for three iris species, coloured by species: setosa forms a separate cluster with short petals, while versicolor and virginica overlap and petal length rises with sepal length"
 print(IrisPlot)
 ```
 
 ### Adding a title
 
-To add a title to your plot, add the code `+ggtitle("Your Title Here")` to your line of basic ggplot code. Ensure you have quotation marks at the start and end of your title. 
+To add a title to your plot, add the code `+ggtitle("Your Title Here")` to your line of basic ggplot code. Ensure you have quotation marks at the start and end of your title. See @fig-gg-labels-title.
 
 ```{r echo=TRUE}
-#| label: ggplot-labels-5
+#| label: fig-gg-labels-title
+#| fig-cap: "The iris scatterplot with a title."
 #| fig-alt: "The iris scatterplot with the title 'Petal and sepal length of iris'"
 print(IrisPlot + ggtitle("Petal and sepal length of iris"))
 ```
 
-If you have a particulary long title that would work better on two lines, use `\n` for a new line. Make sure to use the correct slash. 
+If you have a particulary long title that would work better on two lines, use `\n` for a new line. Make sure to use the correct slash. See @fig-gg-labels-title2.
 
 ```{r echo=TRUE}
-#| label: ggplot-labels-6
+#| label: fig-gg-labels-title2
+#| fig-cap: "The iris scatterplot with a title split over two lines."
 #| fig-alt: "The iris scatterplot with the title split over two lines: 'Petal and sepal length' and 'of three species of iris'"
 print(IrisPlot + ggtitle("Petal and sepal length \nof three species of iris"))
 ```
 
 ### Changing axis labels
 
-To alter the labels on the axis, add the code `+labs(y= "y axis name", x = "x axis name")` to your line of basic ggplot code.
+To alter the labels on the axis, add the code `+labs(y= "y axis name", x = "x axis name")` to your line of basic ggplot code. See @fig-gg-labels-axes.
 
 ```{r echo=TRUE}
-#| label: ggplot-labels-7
+#| label: fig-gg-labels-axes
+#| fig-cap: "The iris scatterplot with axis labels."
 #| fig-alt: "The iris scatterplot with axis labels 'Sepal length (cm)' and 'Petal length (cm)'"
 print(IrisPlot + labs(y = "Petal length (cm)", x = "Sepal length (cm)"))
 ```
@@ -934,10 +985,11 @@ print(IrisPlot + labs(
 
 ### Changing the legend title
 
-In the same way you edited the title and axis names, you can alter the legend title by adding `+labs(colour = "Legend Title")` to the end of your basic plot code. Note: This will only works if you have actually added an extra variable to your basic `aes` code (in this case, using `colour=Species` to group the points by Species).
+In the same way you edited the title and axis names, you can alter the legend title by adding `+labs(colour = "Legend Title")` to the end of your basic plot code. Note: This will only works if you have actually added an extra variable to your basic `aes` code (in this case, using `colour=Species` to group the points by Species). See @fig-gg-labels-legend.
 
 ```{r}
-#| label: ggplot-labels-9
+#| label: fig-gg-labels-legend
+#| fig-cap: "The iris scatterplot with a new legend title."
 #| fig-alt: "The iris scatterplot with the legend title changed to 'Iris species'"
 IrisPlot <- ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
   geom_point()
@@ -982,10 +1034,11 @@ The font, colour, size and emphasis of any of these labels can be altered by arg
 
 ### Example code
 
-Here is an example of a theme that customises the title, the legend, the axis labels and specifies the font, emphasis, size and colour of each of these. The figure is then plotted with this theme and further code that provides the content of the title and axis labels:
+Here is an example of a theme that customises the title, the legend, the axis labels and specifies the font, emphasis, size and colour of each of these. The figure is then plotted with this theme and further code that provides the content of the title and axis labels (@fig-gg-labels-themed):
 
 ```{r,warning=F}
-#| label: ggplot-labels-11
+#| label: fig-gg-labels-themed
+#| fig-cap: "The iris scatterplot with a formatted title, axis titles and legend."
 #| fig-alt: "The iris scatterplot with a bold two-line title, steel-blue axis titles and legend, italic species names and blue axis numbers"
 mynamestheme <- theme(
   plot.title = element_text(family = "Helvetica", face = "bold", size = (15)),
@@ -1069,8 +1122,11 @@ IrisHist <- ggplot(iris, aes(Sepal.Length)) +
   geom_histogram()
 ```
 
+The result is shown in @fig-gg-colour-defaults.
+
 ```{r,echo=F,message=F, warning=F}
-#| label: ggplot-colour-shapes-4
+#| label: fig-gg-colour-defaults
+#| fig-cap: "Default iris plots: a scatterplot, boxplots and a histogram."
 #| fig-alt: "Three ggplot plots of iris data arranged in a grid: a black scatterplot of petal against sepal length, boxplots of sepal length filled with a different colour for each species, and a grey histogram of sepal length"
 library(gridExtra)
 grid.arrange(IrisPlot, IrisBox, IrisHist, ncol = 2)
@@ -1093,8 +1149,11 @@ IrisHist <- ggplot(iris, aes(Sepal.Length)) +
   geom_histogram(fill = "yellow", colour = "green")
 ```
 
+The result is shown in @fig-gg-colour-box-hist.
+
 ```{r,echo=F,message=F, warning=F}
-#| label: ggplot-colour-shapes-6
+#| label: fig-gg-colour-box-hist
+#| fig-cap: "Blue boxplots with red outlines, and a yellow histogram with green outlines."
 #| fig-alt: "Two plots side by side: boxplots of iris sepal length filled blue with red outlines, and a histogram of sepal length with yellow bars and green outlines"
 grid.arrange(IrisBox, IrisHist, ncol = 2)
 ```
@@ -1107,8 +1166,11 @@ IrisPlot <- ggplot(iris, aes(Petal.Length, Sepal.Length)) +
   geom_point(colour = "red")
 ```
 
+The result is shown in @fig-gg-colour-points-red.
+
 ```{r}
-#| label: ggplot-colour-shapes-8
+#| label: fig-gg-colour-points-red
+#| fig-cap: "Scatterplot with all points red."
 #| fig-alt: "Scatterplot of iris sepal length against petal length with all points red"
 #| echo: false
 #| message: false
@@ -1130,8 +1192,11 @@ IrisPlot <- ggplot(iris, aes(Petal.Length, Sepal.Length, colour = Species)) +
   geom_point()
 ```
 
+The result is shown in @fig-gg-colour-points-species.
+
 ```{r}
-#| label: ggplot-colour-shapes-10
+#| label: fig-gg-colour-points-species
+#| fig-cap: "Scatterplot with points coloured by species."
 #| fig-alt: "Scatterplot of iris sepal length against petal length with points coloured by species using ggplot's default colours"
 #| echo: false
 #| message: false
@@ -1147,8 +1212,11 @@ IrisBox <- ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot()
 ```
 
+The result is shown in @fig-gg-colour-box-species.
+
 ```{r}
-#| label: ggplot-colour-shapes-12
+#| label: fig-gg-colour-box-species
+#| fig-cap: "Boxplots with each box filled by species."
 #| fig-alt: "Boxplots of iris sepal length by species, each box filled with ggplot's default species colours"
 #| echo: false
 #| message: false
@@ -1158,10 +1226,11 @@ print(IrisBox)
 
 **Additional continuous variables**
 
-The basic format for colouring a continuous variable is very similar to a categorical variable. The only real difference is you need to use `+ scale_colour_gradient(low = "colour1", high = "colour2")`. The other colour scales will not work as they are for categorical variables. For example, here is a plot of sepal length vs petal length, with the symbols colored by their value of sepal width.
+The basic format for colouring a continuous variable is very similar to a categorical variable. The only real difference is you need to use `+ scale_colour_gradient(low = "colour1", high = "colour2")`. The other colour scales will not work as they are for categorical variables. For example, here is a plot of sepal length vs petal length, with the symbols colored by their value of sepal width. See @fig-gg-colour-continuous.
 
 ```{r}
-#| label: ggplot-colour-shapes-13
+#| label: fig-gg-colour-continuous
+#| fig-cap: "Scatterplot with points coloured on a continuous scale by sepal width."
 #| fig-alt: "Scatterplot of iris sepal length against petal length with points coloured on a continuous blue scale by sepal width"
 IrisPlot.continuous <- ggplot(iris, aes(Petal.Length, Sepal.Length, colour = Sepal.Width)) +
   geom_point()
@@ -1169,10 +1238,15 @@ IrisPlot.continuous <- ggplot(iris, aes(Petal.Length, Sepal.Length, colour = Sep
 print(IrisPlot.continuous)
 ```
 
-To make the gradient more effective, specify two colours within the `+ scale_colour_gradient` brackets to represent either end of the gradient. For example: 
+To make the gradient more effective, specify two colours within the `+ scale_colour_gradient` brackets to represent either end of the gradient. For example (@fig-gg-colour-gradients):
 
 ```{r}
-#| label: ggplot-colour-shapes-14
+#| label: fig-gg-colour-gradients
+#| fig-cap: "Continuous colour scales with chosen gradient colours."
+#| fig-subcap:
+#|   - "Black to white."
+#|   - "Light to dark olive green."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The same scatterplot with sepal width shown on a gradient from black (narrow) to white (wide)"
 #|   - "The same scatterplot with sepal width shown on a gradient from light to dark olive green"
@@ -1189,10 +1263,15 @@ This can be done in numerous ways. The basic format is to add `+ scale_colour_yo
 
 There are numerous options for the `+ scale_colour_yourchoice()` part.
 
-**Individually select colours.**  To manually choose colours, you can use `+ scale_colour_manual()` or `+ scale_fill_manual()`. For example, to choose three colours for the iris plots:
+**Individually select colours.**  To manually choose colours, you can use `+ scale_colour_manual()` or `+ scale_fill_manual()`. For example, to choose three colours for the iris plots (@fig-gg-colour-manual):
 
 ```{r}
-#| label: ggplot-colour-shapes-15
+#| label: fig-gg-colour-manual
+#| fig-cap: "Colours chosen by hand for the iris plots."
+#| fig-subcap:
+#|   - "Points."
+#|   - "Boxes."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The iris scatterplot coloured by species with manually chosen colours: blue, red and green"
 #|   - "The iris boxplots filled with manually chosen colours: black, orange and brown"
@@ -1201,10 +1280,15 @@ print(IrisPlot + scale_colour_manual(values = c("Blue", "Red", "Green")))
 print(IrisBox + scale_fill_manual(values = c("Black", "Orange", "Brown")))
 ```
 
-**Assign tones on a greyscale.** Use `+ scale_colour_grey()` or `+ scale_fill_grey()` 
+**Assign tones on a greyscale.** Use `+ scale_colour_grey()` or `+ scale_fill_grey()` (@fig-gg-colour-grey).
 
 ```{r}
-#| label: ggplot-colour-shapes-16
+#| label: fig-gg-colour-grey
+#| fig-cap: "The iris plots on a greyscale."
+#| fig-subcap:
+#|   - "Points."
+#|   - "Boxes."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The iris scatterplot with species shown in shades of grey"
 #|   - "The iris boxplots filled with shades of grey"
@@ -1222,10 +1306,15 @@ library(RColorBrewer)
 
 ![](images/RColourBrewer_palette.png){fig-alt="The RColorBrewer palettes: sequential palettes such as YlOrRd, Blues and Greens, qualitative palettes such as Set1, Set2 and Paired, and diverging palettes such as Spectral, RdBu and BrBG"}
 
-This can then be added to the end of your graph code just like the others `+ scale_colour_brewer(palette = "chosen.palette")` for scatterplots and `+ scale_fill_brewer(palette = "chosen.palette")` for boxplots, where `"chosen.pallete"` is one of the available palletes. For example,
+This can then be added to the end of your graph code just like the others `+ scale_colour_brewer(palette = "chosen.palette")` for scatterplots and `+ scale_fill_brewer(palette = "chosen.palette")` for boxplots, where `"chosen.pallete"` is one of the available palletes. For example (@fig-gg-colour-brewer):
 
 ```{r}
-#| label: ggplot-colour-shapes-18
+#| label: fig-gg-colour-brewer
+#| fig-cap: "The iris plots with RColorBrewer palettes."
+#| fig-subcap:
+#|   - "Points (Dark2)."
+#|   - "Boxes (Oranges)."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "The iris scatterplot coloured with the RColorBrewer palette Dark2"
 #|   - "The iris boxplots filled with the RColorBrewer palette Oranges, from light to dark orange"
@@ -1248,8 +1337,11 @@ IrisPlot <- ggplot(iris, aes(Petal.Length, Sepal.Length)) +
   geom_point(shape = 17)
 ```
 
+The result is shown in @fig-gg-shapes-triangle.
+
 ```{r}
-#| label: ggplot-colour-shapes-20
+#| label: fig-gg-shapes-triangle
+#| fig-cap: "Scatterplot drawn with filled triangles."
 #| fig-alt: "Scatterplot of iris sepal length against petal length drawn with filled triangles"
 #| echo: false
 print(IrisPlot)
@@ -1265,25 +1357,30 @@ IrisPlot.shape <- ggplot(iris, aes(Petal.Length, Sepal.Length, shape = Species))
   geom_point()
 ```
 
+The result is shown in @fig-gg-shapes-species.
+
 ```{r}
-#| label: ggplot-colour-shapes-22
+#| label: fig-gg-shapes-species
+#| fig-cap: "Scatterplot with a different symbol for each species."
 #| fig-alt: "Scatterplot of iris sepal length against petal length with a different symbol for each species: circles, triangles and squares"
 #| echo: false
 print(IrisPlot.shape)
 ```
 
-To set the symbols manually, we can use the symbol codes in `scale_shape_manual()` added to your print function.
+To set the symbols manually, we can use the symbol codes in `scale_shape_manual()` added to your print function. See @fig-gg-shapes-manual.
 
 ```{r}
-#| label: ggplot-colour-shapes-23
+#| label: fig-gg-shapes-manual
+#| fig-cap: "Scatterplot with symbols chosen by hand."
 #| fig-alt: "The same scatterplot with manually chosen symbols: open squares, filled circles and plus signs"
 print(IrisPlot.shape + scale_shape_manual(values = c(0, 16, 3)))
 ```
 
-This can be used with colour to further distinguish and group your variables. 
+This can be used with colour to further distinguish and group your variables. See @fig-gg-shapes-colours.
 
 ```{r}
-#| label: ggplot-colour-shapes-24
+#| label: fig-gg-shapes-colours
+#| fig-cap: "Scatterplot with symbols and colours chosen by hand."
 #| fig-alt: "The same scatterplot with manually chosen symbols and colours: dark green open squares, brown filled circles and dark slate-blue plus signs"
 IrisPlot.shape <- ggplot(iris, aes(Petal.Length, Sepal.Length, shape = Species, colour = Species)) +
   geom_point()
@@ -1348,10 +1445,11 @@ Iris_summary <- iris %>% # the names of the new data frame and the data frame to
   ) # calculates the standard error of each group
 ```
 
-We can now make a bar plot of means vs species, with standard deviations or standard errors as the error bar. The following code uses the standard deviations.
+We can now make a bar plot of means vs species, with standard deviations or standard errors as the error bar. The following code uses the standard deviations. See @fig-gg-iris-bar-sd.
 
 ```{r}
-#| label: ggplot-barplot-4
+#| label: fig-gg-iris-bar-sd
+#| fig-cap: "Mean iris petal length for each species, with standard deviation error bars."
 #| fig-alt: "Bar chart of mean iris petal length with standard deviation error bars: about 1.5 cm for setosa, 4.3 cm for versicolor and 5.6 cm for virginica"
 IrisPlot <- ggplot(Iris_summary, aes(Species, mean_PL)) +
   geom_col() +
@@ -1468,8 +1566,11 @@ IrisPlot <- ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
   geom_point()
 ```
 
+The result is shown in @fig-gg-appearance-default.
+
 ```{r}
-#| label: ggplot-appearance-5
+#| label: fig-gg-appearance-default
+#| fig-cap: "The default iris scatterplot."
 #| fig-alt: "Default ggplot scatterplot of petal length against sepal length for three iris species, coloured by species: setosa forms a separate cluster with short petals, while versicolor and virginica overlap and petal length rises with sepal length"
 #| echo: false
 print(IrisPlot)
@@ -1483,10 +1584,11 @@ mytheme <-
   theme(legend.title = element_text(colour = "steelblue", size = rel(2)))
 ```
 
-We would then reprint the base plot with this theme added:
+We would then reprint the base plot with this theme added (@fig-gg-appearance-legend):
 
 ```{r}
-#| label: ggplot-appearance-7
+#| label: fig-gg-appearance-legend
+#| fig-cap: "The iris scatterplot with a larger, coloured legend title."
 #| fig-alt: "The iris scatterplot with a larger, steel-blue legend title"
 print(IrisPlot + mytheme)
 ```
@@ -1507,10 +1609,11 @@ For each of these, the formats you can alter are:
 * `colour = "colour"` will alter the axis outline of the graph  
 * `size = (number)` will alter the thickness of this outline  
 
-To demonstrate how this works, here is a ugly theme with obvious colours chosen to demonstrate the differences: 
+To demonstrate how this works, here is a ugly theme with obvious colours chosen to demonstrate the differences (@fig-gg-appearance-ugly):
 
 ```{r}
-#| label: ggplot-appearance-8
+#| label: fig-gg-appearance-ugly
+#| fig-cap: "An iris scatterplot with obvious panel and legend colours, to show what each theme element controls."
 #| fig-alt: "The iris scatterplot with a black panel background and thick yellow border, and the legend on a blue background with grey keys and a yellow outline"
 mytheme <-
   theme(
@@ -1536,10 +1639,11 @@ Formats include:
 * Colour. For example, `colour = "steelblue2"` - remember to include "" before and after the colour name.  
 * Size. Specified by entering a number, for example, `size = (3)`.  
 
-Putting these together in a theme would look like this:
+Putting these together in a theme would look like this (@fig-gg-appearance-grid):
 
 ```{r}
-#| label: ggplot-appearance-9
+#| label: fig-gg-appearance-grid
+#| fig-cap: "The iris scatterplot with thick major and thin minor grid lines."
 #| fig-alt: "The iris scatterplot with thick black major grid lines and thin grey minor grid lines"
 mytheme <-
   theme(
@@ -1550,10 +1654,11 @@ mytheme <-
 print(IrisPlot + mytheme)
 ```
 
-To remove the grid lines, use the `element_blank()`.
+To remove the grid lines, use the `element_blank()`. See @fig-gg-appearance-nogrid.
 
 ```{r}
-#| label: ggplot-appearance-10
+#| label: fig-gg-appearance-nogrid
+#| fig-cap: "The iris scatterplot with the grid lines removed."
 #| fig-alt: "The iris scatterplot with all grid lines removed from the grey background"
 mytheme <- theme(panel.grid.minor = element_blank(), panel.grid.major = element_blank())
 
@@ -1562,10 +1667,11 @@ print(IrisPlot + mytheme)
 
 ### Altering the x and y axis lines 
 
-The size and colour of axis lines themselves can be customised in the same way as the grid lines (above), using `axis.line=element_line(your format)`. For example:
+The size and colour of axis lines themselves can be customised in the same way as the grid lines (above), using `axis.line=element_line(your format)`. For example (@fig-gg-appearance-axislines):
 
 ```{r}
-#| label: ggplot-appearance-11
+#| label: fig-gg-appearance-axislines
+#| fig-cap: "The iris scatterplot with thick red axis lines."
 #| fig-alt: "The iris scatterplot on a white background with thick red axis lines"
 mytheme <-
   theme(
@@ -1578,10 +1684,11 @@ print(IrisPlot + mytheme)
 
 ### Altering the axis ticks/notches
 
-The size and colour of the ticks can be altered using `axis.ticks = element_line(your format)`. For example:
+The size and colour of the ticks can be altered using `axis.ticks = element_line(your format)`. For example (@fig-gg-appearance-ticks):
 
 ```{r}
-#| label: ggplot-appearance-12
+#| label: fig-gg-appearance-ticks
+#| fig-cap: "The iris scatterplot with thick red axis ticks."
 #| fig-alt: "The iris scatterplot with thick red axis tick marks"
 mytheme <- theme(axis.ticks = element_line(colour = "red", size = (2)))
 
@@ -1590,10 +1697,11 @@ print(IrisPlot + mytheme)
 
 ### Removing any element of a theme
 
-`= element_blank()` is used if you wish to entirely remove an element of the formatting. For example, to get rid of ticks, grid lines and the background, you would use:
+`= element_blank()` is used if you wish to entirely remove an element of the formatting. For example, to get rid of ticks, grid lines and the background, you would use (@fig-gg-appearance-minimal):
 
 ```{r}
-#| label: ggplot-appearance-13
+#| label: fig-gg-appearance-minimal
+#| fig-cap: "The iris scatterplot with no background, grid lines or ticks."
 #| fig-alt: "The iris scatterplot with no background, grid lines or tick marks"
 mytheme <-
   theme(
@@ -1608,10 +1716,11 @@ print(IrisPlot + mytheme)
 
 ### Example of a fully customised ggplot
 
-Here is an example of a ggplot with many of the elements customised. This is obviously a lot of code, but remember that you can save and reuse your favorite theme as often as you like. See the page on [adding titles and axis names](#titles-and-axis-labels) for help with those parts of the `print()` code.
+Here is an example of a ggplot with many of the elements customised. This is obviously a lot of code, but remember that you can save and reuse your favorite theme as often as you like. See the page on [adding titles and axis names](#titles-and-axis-labels) for help with those parts of the `print()` code. See @fig-gg-appearance-final.
 
 ```{r, warning =F}
-#| label: ggplot-appearance-14
+#| label: fig-gg-appearance-final
+#| fig-cap: "A fully customised iris scatterplot."
 #| fig-alt: "Fully customised iris scatterplot titled 'Iris species petal and sepal length', with species shown as slate-blue circles, triangles and squares on a pale grey background with blue axis text"
 IrisPlot <-
   ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species, shape = Species)) +

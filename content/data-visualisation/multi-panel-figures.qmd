@@ -49,10 +49,11 @@ data(mpg)
 
 Faceting is ideal when you want to make the same type of plot for subsets of your data. `facet_wrap` takes a single grouping variable and wraps the panels into rows and columns automatically.
 
-The formula syntax `~ variable` specifies which variable to split on. For example, to make a separate scatter plot for each iris species:
+The formula syntax `~ variable` specifies which variable to split on. For example, to make a separate scatter plot for each iris species: see @fig-multipanel-facet-wrap.
 
 ```{r}
-#| label: ggplot-multipanel-4
+#| label: fig-multipanel-facet-wrap
+#| fig-cap: "A separate scatterplot of petal length against sepal length for each iris species, made with `facet_wrap`."
 #| fig-alt: "Three facets side by side, one per iris species, each a scatterplot of petal length against sepal length on the same axes"
 #| fig-width: 9
 #| fig-height: 3
@@ -63,20 +64,22 @@ p <- ggplot(iris, aes(Sepal.Length, Petal.Length)) +
 p + facet_wrap(~ Species)
 ```
 
-By default `facet_wrap` tries to make the panel layout as square as possible. You can control the number of rows or columns with `nrow` or `ncol`:
+By default `facet_wrap` tries to make the panel layout as square as possible. You can control the number of rows or columns with `nrow` or `ncol`: see @fig-multipanel-facet-ncol.
 
 ```{r}
-#| label: ggplot-multipanel-5
+#| label: fig-multipanel-facet-ncol
+#| fig-cap: "The same facets arranged in one column with `ncol = 1`."
 #| fig-alt: "The same three facets stacked in a single column"
 #| fig-width: 4
 #| fig-height: 9
 p + facet_wrap(~ Species, ncol = 1)
 ```
 
-You can add `scales = "free"` if you want each panel to use its own axis limits, rather than sharing the same scale across all panels. This is useful when the ranges differ greatly between groups, but makes direct visual comparison harder.
+You can add `scales = "free"` if you want each panel to use its own axis limits, rather than sharing the same scale across all panels. This is useful when the ranges differ greatly between groups, but makes direct visual comparison harder. See @fig-multipanel-free-scales.
 
 ```{r}
-#| label: ggplot-multipanel-6
+#| label: fig-multipanel-free-scales
+#| fig-cap: "The same facets with free axis scales, so each panel has its own ranges."
 #| fig-alt: "The same three facets side by side, each with its own axis ranges, so the setosa panel zooms in on its small petals"
 #| fig-width: 9
 #| fig-height: 3
@@ -87,10 +90,11 @@ p + facet_wrap(~ Species, scales = "free")
 
 `facet_grid` lays panels out in a strict grid defined by two variables — one for rows and one for columns. Use the formula `rows ~ cols`. To facet only on one dimension, replace the other with a dot (`.`).
 
-Here we use the `mpg` dataset, splitting by drive type (`drv`) in rows and number of cylinders (`cyl`) in columns:
+Here we use the `mpg` dataset, splitting by drive type (`drv`) in rows and number of cylinders (`cyl`) in columns: see @fig-multipanel-facet-grid.
 
 ```{r}
-#| label: ggplot-multipanel-7
+#| label: fig-multipanel-facet-grid
+#| fig-cap: "Highway fuel economy against engine displacement, with rows for drive type and columns for number of cylinders, made with `facet_grid`."
 #| fig-alt: "A grid of scatterplots of highway fuel economy (hwy) against engine displacement (displ) for cars, with rows for drive type (4, f, r) and columns for number of cylinders (4, 5, 6, 8); some combinations have few or no cars"
 #| fig-width: 9
 #| fig-height: 6
@@ -102,10 +106,11 @@ ggplot(mpg, aes(displ, hwy)) +
 
 `facet_grid` is useful when you have two categorical variables and want to see every combination. Empty panels appear where no data exist for a given combination.
 
-To facet on just one variable across rows with `facet_grid`, use `. ~ variable` (or `variable ~ .` for columns):
+To facet on just one variable across rows with `facet_grid`, use `. ~ variable` (or `variable ~ .` for columns): see @fig-multipanel-facet-grid-cols.
 
 ```{r}
-#| label: ggplot-multipanel-8
+#| label: fig-multipanel-facet-grid-cols
+#| fig-cap: "Facets across columns by drive type."
 #| fig-alt: "Three facets side by side of highway fuel economy against engine displacement for 4-wheel, front-wheel and rear-wheel drive cars; economy falls as displacement increases"
 #| fig-width: 9
 #| fig-height: 3
@@ -117,10 +122,11 @@ ggplot(mpg, aes(displ, hwy)) +
 
 ## Customising facet labels and strips
 
-By default the facet labels are the values of the grouping variable. You can change the strip background and text colour inside a `theme()` call:
+By default the facet labels are the values of the grouping variable. You can change the strip background and text colour inside a `theme()` call: see @fig-multipanel-strip-theme.
 
 ```{r}
-#| label: ggplot-multipanel-9
+#| label: fig-multipanel-strip-theme
+#| fig-cap: "Facet labels in white bold text on steel-blue strips."
 #| fig-alt: "The three iris facets with the facet labels in white bold text on steel-blue strips"
 #| fig-width: 9
 #| fig-height: 3
@@ -131,10 +137,11 @@ p + facet_wrap(~ Species) +
   )
 ```
 
-To rename the labels without changing the underlying data, supply a named character vector to the `labeller` argument:
+To rename the labels without changing the underlying data, supply a named character vector to the `labeller` argument: see @fig-multipanel-labeller.
 
 ```{r}
-#| label: ggplot-multipanel-10
+#| label: fig-multipanel-labeller
+#| fig-cap: "Facet labels changed to italic species names with the `labeller` argument."
 #| fig-alt: "The three iris facets with the facet labels changed to italic species names: I. setosa, I. versicolor and I. virginica"
 #| fig-width: 9
 #| fig-height: 3
@@ -173,10 +180,11 @@ p2 <- ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
   theme_classic()
 ```
 
-The `|` operator places plots side by side, and `/` stacks them vertically:
+The `|` operator places plots side by side, and `/` stacks them vertically (@fig-multipanel-patchwork-side and @fig-multipanel-patchwork-stack):
 
 ```{r}
-#| label: ggplot-multipanel-13
+#| label: fig-multipanel-patchwork-side
+#| fig-cap: "A scatterplot and a boxplot placed side by side with patchwork's `|` operator."
 #| fig-alt: "Two plots side by side: a scatterplot of petal length against sepal length for the three iris species, with setosa forming a separate cluster of short petals and versicolor and virginica overlapping as petal length rises with sepal length, and boxplots of sepal length by iris species, increasing from setosa to versicolor to virginica"
 #| fig-width: 9
 #| fig-height: 4
@@ -184,17 +192,19 @@ p1 | p2
 ```
 
 ```{r}
-#| label: ggplot-multipanel-14
+#| label: fig-multipanel-patchwork-stack
+#| fig-cap: "The same two plots stacked vertically with `/`."
 #| fig-alt: "The same two plots stacked vertically, the scatterplot above the boxplots"
 #| fig-width: 5
 #| fig-height: 8
 p1 / p2
 ```
 
-You can mix `|` and `/` and use brackets to control grouping. For example, to put two narrow plots on the right and one tall plot on the left:
+You can mix `|` and `/` and use brackets to control grouping. For example, to put two narrow plots on the right and one tall plot on the left: see @fig-multipanel-layout.
 
 ```{r}
-#| label: ggplot-multipanel-15
+#| label: fig-multipanel-layout
+#| fig-cap: "A three-panel layout with one tall plot on the left and two narrow plots on the right."
 #| fig-alt: "A three-panel layout: the iris scatterplot of petal against sepal length on the left, and on the right the sepal length boxplots stacked above a scatterplot of petal length against petal width coloured by species, with setosa separate at small values and versicolor and virginica rising together"
 #| fig-width: 10
 #| fig-height: 5
@@ -207,10 +217,11 @@ p1 | (p2 / p3)
 
 ## Adding panel labels with patchwork
 
-Publication figures often label each panel with a letter (A, B, C…). patchwork makes this straightforward with `plot_annotation`:
+Publication figures often label each panel with a letter (A, B, C…). patchwork makes this straightforward with `plot_annotation`: see @fig-multipanel-tags.
 
 ```{r}
-#| label: ggplot-multipanel-16
+#| label: fig-multipanel-tags
+#| fig-cap: "The same layout with panels tagged A, B and C."
 #| fig-alt: "The same three-panel layout with the panels tagged A, B and C"
 #| fig-width: 10
 #| fig-height: 5
@@ -218,10 +229,11 @@ Publication figures often label each panel with a letter (A, B, C…). patchwork
   plot_annotation(tag_levels = "A")
 ```
 
-You can also add a shared title across all panels:
+You can also add a shared title across all panels: see @fig-multipanel-title.
 
 ```{r}
-#| label: ggplot-multipanel-17
+#| label: fig-multipanel-title
+#| fig-cap: "Two plots side by side under a shared title."
 #| fig-alt: "The iris scatterplot and boxplots side by side under the bold title 'Iris sepal and petal measurements'"
 #| fig-width: 10
 #| fig-height: 5
@@ -234,10 +246,11 @@ You can also add a shared title across all panels:
 
 ## Collecting shared legends
 
-When panels share the same colour or fill aesthetic, patchwork can merge their legends into one with `plot_layout(guides = "collect")`:
+When panels share the same colour or fill aesthetic, patchwork can merge their legends into one with `plot_layout(guides = "collect")`: see @fig-multipanel-guides.
 
 ```{r}
-#| label: ggplot-multipanel-18
+#| label: fig-multipanel-guides
+#| fig-cap: "Two scatterplots sharing a single legend, merged with `plot_layout(guides = \"collect\")`."
 #| fig-alt: "Two iris scatterplots side by side, petal length against sepal length and against petal width, sharing a single species legend on the right"
 #| fig-width: 10
 #| fig-height: 4
@@ -245,10 +258,11 @@ When panels share the same colour or fill aesthetic, patchwork can merge their l
   plot_layout(guides = "collect")
 ```
 
-Combine with `plot_annotation` to get a clean, publication-ready layout in a few lines of code:
+Combine with `plot_annotation` to get a clean, publication-ready layout in a few lines of code: see @fig-multipanel-final.
 
 ```{r}
-#| label: ggplot-multipanel-19
+#| label: fig-multipanel-final
+#| fig-cap: "Two tagged scatterplots with a shared title and legend."
 #| fig-alt: "The same two scatterplots tagged A and B under the title 'Iris petal and sepal relationships', with one shared species legend"
 #| fig-width: 10
 #| fig-height: 4

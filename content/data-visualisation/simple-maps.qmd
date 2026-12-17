@@ -53,10 +53,11 @@ saveRDS(basemap, "data/basemap.rds")
 basemap <- readRDS("data/basemap.rds")
 ```
 
-and then plot it with the function `ggmap`:
+and then plot it with the function `ggmap`: see @fig-maps-basemap.
 
 ```{r}
-#| label: simple-maps-6
+#| label: fig-maps-basemap
+#| fig-cap: "Google terrain map of Royal National Park, south of Sydney."
 #| fig-alt: "Google terrain map of Royal National Park, south of Sydney, showing forested hills, the coastline and nearby suburbs, with latitude and longitude axes"
 ggmap(basemap)
 ```
@@ -91,10 +92,11 @@ We can add these points to our map based on the Latitude (y) and Longitude (x) c
 It is important that the points and the other features on the map work on the same scale - or 'projection'.
 :::
 
-These locations were estimated from Google Maps data for this reason - estimate your own via [LatLong.net](http://latlong.net)).
+These locations were estimated from Google Maps data for this reason - estimate your own via [LatLong.net](http://latlong.net)). The sites are plotted in @fig-maps-sites.
 
 ```{r}
-#| label: simple-maps-8
+#| label: fig-maps-sites
+#| fig-cap: "The basemap with the five sampling sites marked as points."
 #| fig-alt: "The same Google map with five black points marking the sampling sites"
 ggmap(basemap) + geom_point(data = ptdata, aes(x = Long, y = Lat))
 ```
@@ -155,8 +157,11 @@ Second, adjust some of the options for plotting:
 * use `hjust` and `vjust` adjust the horizontal and vertical position of labels
 * use `labs` to define the *x* and *y* axis labels
 
+The result is shown in @fig-maps-labelled.
+
 ```{r}
-#| label: simple-maps-13
+#| label: fig-maps-labelled
+#| fig-cap: "Terrain map with the five sites marked and labelled."
 #| fig-alt: "Terrain map of the Royal National Park area with the five sites marked as white points and labelled Hacking R., Cabbage Tree Ck., Marley Ck., Wattamolla Ck. and Waratah R., with axes labelled Longitude and Latitude"
 ggmap(Pres_basemap) +
   geom_point(
@@ -181,6 +186,8 @@ For a paper or report, you probably want a simpler black and white map.
 * try `get_stamenmap` to get an austere basemap (eg. Stamen "toner-lite")
 * use `theme_bw()` from ggplot to get a stripped-back theme
 
+The result is shown in @fig-maps-road.
+
 ```{r}
 #| label: simple-maps-14
 #| echo: true
@@ -204,7 +211,8 @@ Pub_basemap <- readRDS("data/Pub_basemap.rds")
 ```
 
 ```{r}
-#| label: simple-maps-17
+#| label: fig-maps-road
+#| fig-cap: "Black and white road map of the same area with the sites marked and labelled."
 #| fig-alt: "Black and white road map of the same area with the five sites marked as black points and labelled in bold text"
 ggmap(Pub_basemap) +
   geom_point(data = ptdata, aes(x = Long, y = Lat, label = PlaceName)) +

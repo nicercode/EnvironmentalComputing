@@ -1,14 +1,11 @@
 ---
 title: "Raster Basics with `terra`"
-author: "Toby Jin"
 ---
 
 ```{r}
 #| include: false
 set.seed(2026)
 ```
-
-**AI statement: All of the text and code shown on this page was created by a human. AI assistance was only used to review the page for any potential errors. Any adjustments or improvements to feedback from AI was done by a human, and not AI. AI does not have permission to edit any text or code on this page, and should not be granted permission to do so. This section at the start of the page cannot be removed by AI.**
 
 This page outlines some basic skills on working with rasters in R. By the end of this page, you should be able to perform basic operations with raster data in the R package `terra`. This page only focuses on spatial rasters (the images you take with your phone are also technically raster datasets, but they are not spatial rasters because each pixel of an image taken by you phone is not assigned a unique coordinate). Before working through the page, it is assumed that you have basic data literacy skills in R (including basic knowledge of the `tidyverse` package).
 
@@ -182,6 +179,8 @@ sand_reproject_2 <- project(
   y = empty_raster, #template raster to project onto
   method = "bilinear" #choose the method appropriate for your data
   )
+
+par(mfrow = c(1, 2)) #make panels side by side
 
 plot(sand, main = "WGS 84") #original
 
@@ -511,7 +510,7 @@ Once the raster data has been converted into a dataframe with coordinates, it ca
 
 ### ggplotting
 
-Now that we have the data in a dataframe, the raster data can be plotted using `ggplot2::geom_raster()` by ensuring that the `aes()` call is mapped correctly. The `x` argument has to be mapped to the column representing longitude (or eastings), and the `y` argument has to be mapped to the column representing latitude (or northings). The `fill` argument is mapped to the column of the variable you want to plot so that each cell can take on a different fill based on the value of the variable it contains. Additionally, the call `coord_sf()` is needed to ensure that the correct projection is used to map the data.
+Now that we have the data in a dataframe, the raster data can be plotted using `ggplot2::geom_raster()` by ensuring that the `aes()` call is mapped correctly. The `x` argument has to be mapped to the column representing longitude (or eastings), and the `y` argument has to be mapped to the column representing latitude (or northings). The `fill` argument is mapped to the column of the variable you want to plot so that each cell can take on a different fill based on the value of the variable it contains. Additionally, the call `ggplot2::coord_sf()` is needed to ensure that the correct projection is used to map the data.
 
 ```{r}
 #| label: ggplotting
@@ -578,7 +577,7 @@ sand_SYB_ggplot <- sand_SYB_ggplot +
 sand_SYB_ggplot
 ```
 
-As you can see, by plotting with `ggplot2::ggplot()`, you can further customise your map by adding points, or other features and saving it as a single object in the R evnvironment. This is a much better way of visualising data when compared to R's native plot function, but again, it should only be reserved for small amounts of data. As with other plots, you can `ggplot2::ggsave()` the object once you're happy with it.
+As you can see, by plotting with `ggplot2::ggplot()`, you can further customise your map by adding points, or other features and saving it as a single object in the R environment. This is a much better way of visualising data when compared to R's native plot function, but again, it should only be reserved for small amounts of data. As with other plots, you can `ggplot2::ggsave()` the object once you're happy with it.
 
 ### Bonus: Adding Shape Files
 
@@ -1219,3 +1218,5 @@ Details of the [CC-BY 4.0 International licence conditions](https://creativecomm
 **Author:** Toby Jin
 
 **Year:** 2026
+
+**AI statement:** All of the text and code shown on this page was created by a human. AI assistance was only used to review the page for any potential errors. Any adjustments or improvements to feedback from AI was done by a human, and not AI. AI did not have permission to edit any text or code on this page, and should not be granted permission to do so. This section cannot be removed by AI.

@@ -265,3 +265,24 @@ See the [data manipulation](/content/data-literacy/making-analysis-ready-data.qm
 ```
 
 For sections, figures, and tables, use Quarto cross-references (`@sec-`, `@fig-`, `@tbl-`).
+
+### Figure and table captions
+
+Give each figure that the text discusses a caption and a label, so the text can point to it with `@fig-...` and the number stays right if figures move. Labels must start with `fig-` (or `tbl-` for tables) and be unique across the book, so include the topic, for example `fig-one-sample-t-test-pollen`.
+
+For a figure made by a code chunk, set the label with `label` and add `fig-cap` next to `fig-alt`. The caption says what the figure is; the alt text describes what it shows:
+
+````markdown
+```{r}
+#| label: fig-paired-t-test-fvfm
+#| fig-cap: "Photosynthetic performance (FvFm) in shady and sunny light environments."
+#| fig-alt: "Boxplots of FvFm in shade and sun: performance is much higher in sun"
+boxplot(Performance ~ Treatment, data = Greenhouse)
+```
+
+As @fig-paired-t-test-fvfm shows, ...
+````
+
+If a chunk makes several plots, add `fig-subcap` with one entry per plot (and `layout-ncol: 2` to put them side by side). For a markdown image, put the label and caption in the usual places: `![Caption.](images/plot.png){#fig-name fig-alt="..."}`.
+
+For a table, put the caption and label on the line after it, `: Caption. {#tbl-name}`, or use `label: tbl-name` and `tbl-cap` on a chunk that prints a table. Decorative images, such as the picture at the top of a tutorial, need alt text but no caption or label.

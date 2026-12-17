@@ -119,7 +119,7 @@ When you first look at your report, you may realise that there are some unwanted
 
 ## Some basic markdown formatting
 
-Text outside the chunks is written in markdown. Here are a few of the most useful bits of formatting:
+Text outside the chunks is written in markdown. Here are a few of the most useful bits of formatting, summarised in @tbl-markdown-basics:
 
 | You type | You get |
 |----|----|
@@ -130,6 +130,8 @@ Text outside the chunks is written in markdown. Here are a few of the most usefu
 | `**bold**` | **bold** |
 | `[Environmental Computing](https://environmentalcomputing.net)` | a link: [Environmental Computing](../../index.qmd) |
 | `![](images/logo.png)` | an image: ![](images/E_C_Logo_black_square.png){fig-alt="Environmental Computing logo: a seedling with two leaves growing out of a laptop screen" width="60"} |
+
+: Common markdown formatting. {#tbl-markdown-basics}
 
 Quarto's [markdown basics](https://quarto.org/docs/authoring/markdown-basics.html) page covers lists, tables, equations and much more.
 

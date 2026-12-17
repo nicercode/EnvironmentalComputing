@@ -68,10 +68,11 @@ str(Bac.factors)
 
 ## Drawing a heatmap
 
-The basic function is `pheatmap`. Let's try it without special arguments, except that we will only look at the first 500 OTUs (they are arranged from highest to lowest total abundance already). The function `slice` in dplyr can take any subset of numbered rows (see [Subsetting data](../data-literacy/filter-rows/index.qmd)).
+The basic function is `pheatmap`. Let's try it without special arguments, except that we will only look at the first 500 OTUs (they are arranged from highest to lowest total abundance already). The function `slice` in dplyr can take any subset of numbered rows (see [Subsetting data](../data-literacy/filter-rows/index.qmd)). The raw counts are in @fig-heatmap-raw.
 
 ```{r}
-#| label: heatmaps-7
+#| label: fig-heatmap-raw
+#| fig-cap: "Heatmap of raw counts for 500 bacterial taxa across 15 samples, clustered by rows and columns."
 #| fig-alt: "Heatmap of raw counts for 500 bacterial taxa (rows) across 15 samples (columns), clustered by both: almost every cell is the same dark blue, because a few very large counts dominate the colour scale"
 Bac.counts500 <- slice(Bac.counts, 1:500)
 
@@ -80,10 +81,11 @@ pheatmap(Bac.counts500)
 
 In the figure, samples are columns and bacterial OTUs are rows, with the colour representing the range of counts of each OTU in each sample. Red means most abundant (~3500 counts), blue the least abundant (0 counts) and light yellow somewhere in the middle. Note that both the rows and columns have been rearranged based on measures of similarity among rows and columns (see [Cluster analysis](../statistical-methods/cluster-analysis.qmd)).
 
-**Data transformation**. Now you might notice that we have a scale issue. The data are full of rare-ish bacteria (blue) and that is all we can see on the heatmap. To visualise this more effectively, we can try a log10 transformation with + 1 constant to deal with zeros.
+**Data transformation**. Now you might notice that we have a scale issue. The data are full of rare-ish bacteria (blue) and that is all we can see on the heatmap. To visualise this more effectively, we can try a log10 transformation with + 1 constant to deal with zeros. The result is @fig-heatmap-log.
 
 ```{r}
-#| label: heatmaps-8
+#| label: fig-heatmap-log
+#| fig-cap: "The same heatmap after a log10 transformation."
 #| fig-alt: "The same heatmap after log10 transformation: the colours now vary from blue to red, showing blocks of taxa that are more or less abundant, and the samples cluster into groups"
 Bac.Log10.counts500 <- log10(Bac.counts500 + 1)
 pheatmap(Bac.Log10.counts500)
@@ -91,10 +93,11 @@ pheatmap(Bac.Log10.counts500)
 
 The view of the data has really changed with transformation, so has the row and column clustering. There appears to be some very abundant OTUs (red/yellow), some mid abundant (white/low) and low in low abundance (blue).
 
-This would not have been seen so clearly if we did not cluster the rows and columns, and if we had just plotted them "as is" from the data table (although some row ordering had already been done here). You can see this if we draw the heatmap again without clustering the rows and columns.
+This would not have been seen so clearly if we did not cluster the rows and columns, and if we had just plotted them "as is" from the data table (although some row ordering had already been done here). You can see this if we draw the heatmap again without clustering the rows and columns. See @fig-heatmap-unclustered.
 
 ```{r}
-#| label: heatmaps-9
+#| label: fig-heatmap-unclustered
+#| fig-cap: "The log-transformed heatmap without clustering."
 #| fig-alt: "The log-transformed heatmap without clustering, with taxa and samples in their original order, so the patterns are much harder to see"
 pheatmap(Bac.Log10.counts500, cluster_rows = FALSE, cluster_cols = FALSE)
 ```
@@ -108,10 +111,11 @@ Before looking further at how clustering effects the patterns observed, we shoul
 Take care that you 1) specify categorical covariates (factor groups) and numerical covariates (e.g. concentration) properly, and 2) that row names in Bac.factors match those in Bac.counts.
 :::
 
-To extract just the density and species columns from our factors data frame, we can use `select` from the package dplyr and then use these to colour code our samples.
+To extract just the density and species columns from our factors data frame, we can use `select` from the package dplyr and then use these to colour code our samples. See @fig-heatmap-annotated.
 
 ```{r}
-#| label: heatmaps-10
+#| label: fig-heatmap-annotated
+#| fig-cap: "The clustered heatmap with coloured bars showing each sample's species."
 #| fig-alt: "The clustered log-transformed heatmap with coloured bars above the columns showing each sample's species (Caulerpa, seagrass or other) and density (dense, sparse or other)"
 Bac.factorsDS <- select(Bac.factors, Density, Species)
 
@@ -142,10 +146,11 @@ AnnColour <- list(
 AnnColour
 ```
 
-We can now redraw the heatmap with our chosen colours.
+We can now redraw the heatmap with our chosen colours. See @fig-heatmap-colours.
 
 ```{r}
-#| label: heatmaps-12
+#| label: fig-heatmap-colours
+#| fig-cap: "The annotated heatmap with custom annotation colours."
 #| fig-alt: "The same annotated heatmap with custom annotation colours: green for seagrass, blue for Caulerpa and grey for other, with orange and purple for dense and sparse"
 pheatmap(Bac.Log10.counts500, annotation_col = Bac.factorsDS, annotation_colors = AnnColour)
 ```
@@ -158,10 +163,11 @@ By default, `pheatmap` is using Euclidean distance as the similarity measure and
 
 Some are better than others, but you'll have to consult the literature further on this. For clustering, however, 'average' clustering seems superior in many computer science applications. Again, the benefit of heatmaps is that you see what the data are doing relative to the options you have chosen.
 
-Let's see what is produced by using the Manhattan distance as the measure of similarity between rows and columns, and the average clustering method.
+Let's see what is produced by using the Manhattan distance as the measure of similarity between rows and columns, and the average clustering method. See @fig-heatmap-manhattan.
 
 ```{r}
-#| label: heatmaps-13
+#| label: fig-heatmap-manhattan
+#| fig-cap: "The heatmap clustered with Manhattan distance and average linkage."
 #| fig-alt: "The annotated heatmap clustered with Manhattan distance and average linkage instead of the defaults"
 pheatmap(Bac.Log10.counts500,
   clustering_distance_rows = "manhattan",
@@ -174,10 +180,11 @@ You can see that changing the clustering has significantly changed the heatmap p
 
 ## Scaling variables
 
-We may want to compare the abundance of each bacterial OTU only among samples rather than contrasting their abundance with other OTUs of varying abundance. To do this, we can scale the abundances within each OTU such that the colour scale shows only the relative range of abundance for each individual OTU. In this example, that involves scaling abundance for each row with `scale="row"`.
+We may want to compare the abundance of each bacterial OTU only among samples rather than contrasting their abundance with other OTUs of varying abundance. To do this, we can scale the abundances within each OTU such that the colour scale shows only the relative range of abundance for each individual OTU. In this example, that involves scaling abundance for each row with `scale="row"`. See @fig-heatmap-scaled.
 
 ```{r}
-#| label: heatmaps-14
+#| label: fig-heatmap-scaled
+#| fig-cap: "The heatmap with each row scaled to show relative abundance."
 #| fig-alt: "The annotated heatmap with each row scaled to show relative abundance, so colours now range from blue (below the taxon's average) to red (above), and the three unvegetated samples stand out on the left"
 pheatmap(Bac.Log10.counts500,
   scale = "row", clustering_distance_rows = "manhattan",
@@ -190,10 +197,11 @@ We can now see how many standard deviations the Log10 abundance of a single OTU 
 
 ## Sorting by group
 
-We can also sort the samples by their groups or treatments rather than sorting by similarity among rows or columns. This is done by ordering the input data and turning off the clustering of the columns with `cluster_cols=FALSE`.
+We can also sort the samples by their groups or treatments rather than sorting by similarity among rows or columns. This is done by ordering the input data and turning off the clustering of the columns with `cluster_cols=FALSE`. See @fig-heatmap-ordered.
 
 ```{r}
-#| label: heatmaps-15
+#| label: fig-heatmap-ordered
+#| fig-cap: "The heatmap with samples ordered by species and density instead of clustered."
 #| fig-alt: "The heatmap with the sample columns ordered by species and density instead of clustered, so the annotation bars form neat blocks"
 SampleOrder <- order(Bac.factorsDS$Species, Bac.factorsDS$Density)
 
@@ -226,7 +234,7 @@ dat.aov$uni.p[, 1:5]
 SpeciesDiffs <- which(dat.aov$uni.p["Species", ] < 0.05 & dat.aov$uni.p["Species:Density", ] > 0.05)
 ```
 
-We can include the argument `cutree` for the rows and columns, to split data into the two expected groups. Fingers crossed it shows that we expect.
+We can include the argument `cutree` for the rows and columns, to split data into the two expected groups. Fingers crossed it shows that we expect. The result is @fig-heatmap-groups.
 
 ```{r}
 #| label: heatmaps-17
@@ -235,7 +243,8 @@ load("SpeciesDiffs.RData")
 ```
 
 ```{r}
-#| label: heatmaps-18
+#| label: fig-heatmap-groups
+#| fig-cap: "Heatmap of the taxa that differ between seagrass and Caulerpa, with rows and columns split into two groups."
 #| fig-alt: "Heatmap of the taxa that differ between seagrass and Caulerpa, with rows scaled and both rows and columns split into two clusters: the seagrass samples and the Caulerpa samples separate cleanly, each with a block of taxa that are more abundant in it"
 # Create a vector that will be used to select samples that are not from the sediment
 DS <- Bac.factors$Treatment_ID != "U"

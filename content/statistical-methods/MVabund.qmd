@@ -60,10 +60,11 @@ We will now use the just the abundance data (in columns 5 to 11) and convert it 
 Herb_spp <- mvabund(Herbivores[, 5:11])
 ```
 
-We can have a quick look at the spread of our data using the `boxplot` function.
+We can have a quick look at the spread of our data using the `boxplot` function. The result is @fig-mvabund-spread.
 
 ```{r}
-#| label: MVabund-4
+#| label: fig-mvabund-spread
+#| fig-cap: "Abundance of the seven herbivorous amphipod species."
 #| fig-alt: "Horizontal boxplots of the abundance of seven herbivorous amphipod species: most are strongly right-skewed with many zeros and some very large counts, and the species differ greatly in their typical abundance"
 #| message: false
 #| warning: false
@@ -71,10 +72,11 @@ par(mar = c(2, 10, 2, 2)) # adjusts the margins
 boxplot(Herbivores[, 5:11], horizontal = TRUE, las = 2, main = "Abundance")
 ```
 
-It looks like some species of marine herbivores (e.g. *Ampithoe ngana*) are much more abundant and variable than others (e.g. *Cymadusa munnu*). It's probably a good idea to check our mean-variance relationship then! We can do this using the `meanvar.plot` function:
+It looks like some species of marine herbivores (e.g. *Ampithoe ngana*) are much more abundant and variable than others (e.g. *Cymadusa munnu*). It's probably a good idea to check our mean-variance relationship then! We can do this using the `meanvar.plot` function (@fig-mvabund-meanvar):
 
 ```{r}
-#| label: MVabund-5
+#| label: fig-mvabund-meanvar
+#| fig-cap: "Mean-variance relationship for the seven species, on log scales."
 #| fig-alt: "Mean-variance plot on log scales for the seven species: the points lie close to a rising straight line, so species with higher mean abundance also have much higher variance"
 #| message: false
 #| warning: false
@@ -87,10 +89,11 @@ We can deal with this relationship by choosing a family of GLMs with an appropri
 
 Now let's get back to our research questions. Are there differences in the species composition of the seven marine herbivores sampled? Do some of them specialise on particular types of algae while others are more generalised feeders? Which species? Let's start by eyeballing the data.
 
-There is a 'quick and dirty' built-in plotting function in the *mvabund* package that allows us to contrast transformed abundances to the predictor variables of our choice. To contrast abundances against habitat, we would use:
+There is a 'quick and dirty' built-in plotting function in the *mvabund* package that allows us to contrast transformed abundances to the predictor variables of our choice. To contrast abundances against habitat, we would use (@fig-mvabund-habitat):
 
 ```{r}
-#| label: MVabund-6
+#| label: fig-mvabund-habitat
+#| fig-cap: "Abundance of each species on a log scale, coloured by seaweed habitat."
 #| fig-alt: "Abundances of the seven amphipod species on a log scale, with each sample plotted as a symbol coloured by the seaweed habitat it came from; the species differ in which habitats they are most abundant in"
 #| message: false
 #| warning: false
@@ -112,10 +115,11 @@ mod1 <- manyglm(Herb_spp ~ Herbivores$Habitat, family = "poisson")
 
 ## Assumptions to check
 
-Before we examine the output, we need to check our model assumptions. We can use the `plot` function to generate a plot of residuals.
+Before we examine the output, we need to check our model assumptions. We can use the `plot` function to generate a plot of residuals. See @fig-mvabund-resid-poisson.
 
 ```{r}
-#| label: MVabund-8
+#| label: fig-mvabund-resid-poisson
+#| fig-cap: "Dunn-Smyth residuals for the Poisson `manyglm`, coloured by species."
 #| fig-alt: "Dunn-Smyth residuals versus linear predictor for the Poisson manyglm, coloured by species: the residuals fan out widely, from about -10 to 8, at higher predicted values"
 #| message: false
 #| warning: false
@@ -124,10 +128,11 @@ plot(mod1)
 
 If the model is a good fit, we should see a random scatter of points. What we don't want to see is a relationship, either linear or curvilinear, or a fan shape. This could mean that one of our assumptions was wrong: either our mean-variance relationship was wrongly specified, or our assumed relationship between our response and predictors was incorrect. Or, we could have missed a key explaining variable in our model which leaves a lot of unexplained variance.
 
-In this example, we see a clear fan shape in the residual plot, this means we have misspecified our mean-variance relationship. We can use the `family` argument to choose a distribution which is better suited to our data. For count data which does not fit the Poisson distribution, we can use the `negative_binomial` distribution.
+In this example, we see a clear fan shape in the residual plot, this means we have misspecified our mean-variance relationship. We can use the `family` argument to choose a distribution which is better suited to our data. For count data which does not fit the Poisson distribution, we can use the `negative_binomial` distribution. The residuals now look better (@fig-mvabund-resid-nb).
 
 ```{r}
-#| label: MVabund-9
+#| label: fig-mvabund-resid-nb
+#| fig-cap: "Dunn-Smyth residuals for the negative binomial `manyglm`."
 #| fig-alt: "Dunn-Smyth residuals versus linear predictor for the negative binomial manyglm: residuals now stay between about -3 and 3 with no fan shape"
 mod2 <- manyglm(Herb_spp ~ Herbivores$Habitat, family = "negative_binomial")
 plot(mod2)

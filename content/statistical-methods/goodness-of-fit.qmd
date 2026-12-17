@@ -104,10 +104,11 @@ If this assumption has not been met, you could combine categories (if you have m
 
 **Written.** The results of a $\chi^2$ goodness of fit test can be easily presented in the text of a results section. For example, "The sex ratio of the class of 100 students differed significantly from a 1:1 ratio ("$\chi^2$ = 4, df = 1, P = 0.0455)."  
 
-**Visual.** Count data are best presented as a bar plot with the counts on the Y axis and the categories on the X axis 
+**Visual.** Count data are best presented as a bar plot with the counts on the Y axis and the categories on the X axis (@fig-goodness-of-fit-sex).
 
 ```{r}
-#| label: goodness-of-fit-8
+#| label: fig-goodness-of-fit-sex
+#| fig-cap: "Number of students of each sex."
 #| fig-alt: "Bar chart of the number of students by sex: 60 female and 40 male"
 barplot(c(60, 40), xlab = "Sex", ylab = "Count", names = c("Female", "Male"))
 ```

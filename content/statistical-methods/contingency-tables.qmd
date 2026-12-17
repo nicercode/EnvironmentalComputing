@@ -118,10 +118,11 @@ If this assumption has not been met, you could combine categories (if you have m
 
 **Written.** The results of analysing a contingency table can be easily presented in the text of a results section. For example, "There was a significant association between the bill colour and the face colour of Gouldian finches ($\chi^2$ = 12.88, df = 2, P = 0.01)."
 
-**Visual.** Count data are best presented as a bar plot with the counts on the Y axis and the categories on the X axis.
+**Visual.** Count data are best presented as a bar plot with the counts on the Y axis and the categories on the X axis. See @fig-contingency-tables-finch.
 
 ```{r}
-#| label: contingency-tables-10
+#| label: fig-contingency-tables-finch
+#| fig-cap: "Counts of Gouldian finches by face colour and bill colour."
 #| fig-alt: "Grouped bar chart of Gouldian finch counts by face colour (black, red, yellow) and bill colour: black-faced birds have similar numbers of each bill colour, while red-faced and yellow-faced birds mostly have yellow bills, and red-faced birds also often have red bills"
 barplot(Gfinch, beside = T, ylab = "Count", xlab = "Face colour", col = c("black", "red", "yellow"))
 legend("topright", inset = 0.15, c("Black bill", "Red bill", "Yellow bill"), pch = 15, col = c("black", "red", "yellow"))

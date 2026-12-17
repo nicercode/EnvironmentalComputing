@@ -127,10 +127,11 @@ prop.table(asparagus, margin = 1)
 
 **Written.** The results of Fisher's exact test can be presented in the text of a results section. For example, "Possums at the two sites differed in the tree species they fed on (Fisher's exact test, *P* = 0.001): six of seven possums at site A fed on *E. ovata*, while all eight possums at site B fed on *E. sideroxylon*." With such small samples, give the counts themselves, as they are easier to understand than percentages.
 
-**Visual.** As for contingency tables, the counts can be shown as a bar plot with the categories on the X axis:
+**Visual.** As for contingency tables, the counts can be shown as a bar plot with the categories on the X axis (@fig-fishers-exact-possums):
 
 ```{r}
-#| label: fishers-exact-12
+#| label: fig-fishers-exact-possums
+#| fig-cap: "Number of possums feeding on each tree species at two sites."
 #| fig-alt: "Grouped bar chart of the number of possums feeding on each tree species at two sites: at site A six fed on E. ovata and one on E. sideroxylon, while at site B none fed on E. ovata and eight fed on E. sideroxylon"
 barplot(t(possum), beside = TRUE, ylab = "Number of possums", xlab = "Site", col = c("darkgreen", "lightgreen"))
 legend("top", c("E. ovata", "E. sideroxylon"), pch = 15, col = c("darkgreen", "lightgreen"))

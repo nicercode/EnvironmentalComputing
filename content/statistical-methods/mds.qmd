@@ -60,10 +60,11 @@ Herb_community.mds <- metaMDS(comm = Herb_community, distance = "bray", trace = 
 
 where `comm = Herb_community` specifies the data frame holding the community data, `distance = "bray"` indicates you want to use a Bray-Curtis distance measure and `trace = FALSE` indicates you wish to ignore in progress output of results. `autotransform = FALSE` stops vegan from automatically transforming the data (see below for advice on transformation).
 
-Calling the `plot` function on the x-y coordinates of the `metaMDS` output creates an MDS ordination plot.
+Calling the `plot` function on the x-y coordinates of the `metaMDS` output creates an MDS ordination plot. The result is @fig-mds-ordination.
 
 ```{r}
-#| label: mds-5
+#| label: fig-mds-ordination
+#| fig-cap: "MDS ordination of herbivore communities. Each point is a sample."
 #| fig-alt: "MDS ordination plot of herbivore communities, with each sample as a point on axes MDS1 and MDS2; one cluster of points sits on the left and a larger cluster on the right"
 plot(Herb_community.mds$points)
 ```
@@ -85,10 +86,11 @@ MDS_xy$Habitat <- Herbivores$Habitat
 MDS_xy$DayNight <- Herbivores$DayNight
 ```
 
-To plot those points, color coded by Habitat, we can use:
+To plot those points, color coded by Habitat (@fig-mds-habitat), we can use:
 
 ```{r}
-#| label: mds-8
+#| label: fig-mds-habitat
+#| fig-cap: "The MDS ordination with samples coloured by seaweed habitat."
 #| fig-alt: "The MDS ordination with points coloured by seaweed habitat: samples from Colpomenia peregrina form a separate group on the left, and the four other habitats overlap partly on the right, with Sargassum vestitum samples lower down"
 library(ggplot2)
 ggplot(MDS_xy, aes(MDS1, MDS2, color = Habitat)) +
@@ -102,10 +104,11 @@ Interpreting an MDS plot is reasonably straightforward and the same as for any o
 
 If there is any grouping of samples according to categories of samples, then you have interesting patterns in your multivariate data set. In the plot above, samples from each habitat are more likely to be similar to samples from the same habitat, than samples from ther other habitats (visualised as clusters of different colours). This means that the species composition of herbivores differs across their food plants. Remember, that this is not a statistical test, just a visualisation that helps you seek patterns.
 
-In contrast, if we colour our samples by time of day, you will see that these two groups of samples are mixed on the plot. This suggests no difference in species composition between the two sampling times.
+In contrast, if we colour our samples by time of day, you will see that these two groups of samples are mixed on the plot. This suggests no difference in species composition between the two sampling times. See @fig-mds-time.
 
 ```{r}
-#| label: mds-9
+#| label: fig-mds-time
+#| fig-cap: "The MDS ordination with samples coloured by day or night sampling."
 #| fig-alt: "The MDS ordination with points coloured by day (D) or night (N) sampling: the two colours are mixed throughout, with no clear separation"
 ggplot(MDS_xy, aes(MDS1, MDS2, color = DayNight)) +
   geom_point() +

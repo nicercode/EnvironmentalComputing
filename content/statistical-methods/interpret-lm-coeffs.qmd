@@ -11,10 +11,11 @@ The interpretation of coefficients in (generalized) linear models is more subtle
 
 ![](images/Linear_regression_image.jpg){fig-alt="Dense forest of tree ferns beneath tall eucalypt trunks"}
 
-In this example, we model plant height as a function of altitude and temperature. These variables are negatively correlated: it is colder the higher you go. We start by simulating some data to reflect this.
+In this example, we model plant height as a function of altitude and temperature. These variables are negatively correlated: it is colder the higher you go. We start by simulating some data to reflect this. The simulated data are plotted in @fig-interpret-lm-coeffs-alt-temp.
 
 ```{r}
-#| label: interpret-lm-coeffs-1
+#| label: fig-interpret-lm-coeffs-alt-temp
+#| fig-cap: "Simulated altitude and temperature, which are negatively correlated."
 #| fig-alt: "Scatterplot of 1000 simulated values of altitude against temperature, forming a cloud that slopes gently downwards: higher temperatures go with lower altitudes"
 #| warning: false
 library(mvtnorm)
@@ -105,10 +106,11 @@ The distinction between conditional and marginal interpretations is also true fo
 
 ## Categorical covariates
 
-When we have categorical covariates (for example treatment), there are a number of ways to code the model, which will give different interpretations for the coefficients. Let's simulate 120 data points with 40 in each of three levels of a categorical treatment.
+When we have categorical covariates (for example treatment), there are a number of ways to code the model, which will give different interpretations for the coefficients. Let's simulate 120 data points with 40 in each of three levels of a categorical treatment. The simulated data are shown in @fig-interpret-lm-coeffs-treatment.
 
 ```{r}
-#| label: interpret-lm-coeffs-7
+#| label: fig-interpret-lm-coeffs-treatment
+#| fig-cap: "Simulated response Y for each of the three treatment levels, in alphabetical order."
 #| fig-alt: "Boxplots of the simulated response Y for the treatment groups high, low and med, in alphabetical order: the high group has the highest values and the low group the lowest"
 N <- 120
 # The effect of treatment
@@ -131,10 +133,11 @@ cat_lm <- lm(Y ~ treatment)
 summary(cat_lm)
 ```
 
-So here group "high" has a mean of `r round(coef(cat_lm)["(Intercept)"], 2)`, and the difference between the means of group "low" and group "high" is `r round(coef(cat_lm)["treatmentlow"], 2)`, and the difference between group "med" and group "high" is `r round(coef(cat_lm)["treatmentmed"], 2)`. If you would like to have another group as the reference group, you can use `relevel` to recode your treatment factor.
+So here group "high" has a mean of `r round(coef(cat_lm)["(Intercept)"], 2)`, and the difference between the means of group "low" and group "high" is `r round(coef(cat_lm)["treatmentlow"], 2)`, and the difference between group "med" and group "high" is `r round(coef(cat_lm)["treatmentmed"], 2)`. If you would like to have another group as the reference group, you can use `relevel` to recode your treatment factor. @fig-interpret-lm-coeffs-relevel shows the groups in the new order.
 
 ```{r}
-#| label: interpret-lm-coeffs-9
+#| label: fig-interpret-lm-coeffs-relevel
+#| fig-cap: "The same data after releveling, with low as the reference group."
 #| fig-alt: "The same boxplots after releveling, now in the order low, high, med, with low as the reference group"
 treatment <- relevel(treatment, ref = "low")
 cat_lm <- lm(Y ~ treatment)

@@ -28,19 +28,21 @@ treatment <- rnorm(N, mean.trt, sigma) # data for the treatment group
 t.test(control, treatment)
 ```
 
-We can view the differences between the groups with a boxplot and test for those differences with a t-test:
+We can view the differences between the groups with a boxplot (@fig-power-analysis-sim1) and test for those differences with a t-test:
 
 ```{r}
-#| label: power-analysis-2
+#| label: fig-power-analysis-sim1
+#| fig-cap: "Simulated control and treatment groups from the first experiment."
 #| fig-alt: "Boxplots of simulated control and treatment groups with very similar medians and widely overlapping spread"
 boxplot(cbind(control, treatment))
 t.test(control, treatment)
 ```
 
-We know there is an effect of treatment, with effect size 0.2, but the test was not able to detect it.This is known as a type II error. Let's redo the same experiment with exactly the same setup.
+We know there is an effect of treatment, with effect size 0.2, but the test was not able to detect it.This is known as a type II error. Let's redo the same experiment with exactly the same setup. The new result is in @fig-power-analysis-sim2.
 
 ```{r}
-#| label: power-analysis-3
+#| label: fig-power-analysis-sim2
+#| fig-cap: "Simulated control and treatment groups from a repeat of the experiment."
 #| fig-alt: "Boxplots of a second simulated control and treatment pair, with the treatment median slightly higher but the boxes still overlapping a lot"
 #
 set.seed(3)
@@ -94,10 +96,11 @@ pwr.t.test(n = NULL, d = trt.effect / sigma, sig.level = 0.05, power = 0.8)
 
 This tells us that to we need a sample size (for each group) of 100 to achieve 80% power of detecting our effect. This is obviously important to know if replicate measures are expensive or time consuming to collect.
 
-We can also plot power for various sample sizes. Here is some code that calculates and plots power for samples sizes from 2 to 200.
+We can also plot power for various sample sizes. Here is some code that calculates and plots power for samples sizes from 2 to 200. The curve is in @fig-power-analysis-curve.
 
 ```{r}
-#| label: power-analysis-7
+#| label: fig-power-analysis-curve
+#| fig-cap: "Power for a difference in proportions at sample sizes from 2 to 200."
 #| fig-alt: "Power curve for a difference in proportions: power rises from near 0 with small samples to about 0.98 at a sample size of 200, crossing the 0.8 line at a sample size of about 100"
 nvals <- seq(2, 200, length.out = 200)
 powvals <- sapply(nvals, function(x) pwr.2p.test(h = trt.effect / sigma, n = x, sig.level = 0.05)$power)
@@ -161,10 +164,11 @@ Pilot <- read.csv(file = "data/Pilot.csv", header = TRUE)
 Pilot$modification <- factor(Pilot$modification)
 ```
 
-Plotting abundance against site and the levels of the modification factor tells us that we have data where sites are quite variable within modification.
+Plotting abundance against site and the levels of the modification factor tells us that we have data where sites are quite variable within modification. See @fig-power-analysis-pilot.
 
 ```{r}
-#| label: power-analysis-10
+#| label: fig-power-analysis-pilot
+#| fig-cap: "Abundance in the pilot study by modification level (left) and by site (right)."
 #| fig-alt: "Two boxplots from the pilot study: abundance by modification level (1, 2, 3), increasing from level 1 to level 3, and abundance by site (a to f), which varies widely between sites"
 
 par(mfrow = c(1, 2))

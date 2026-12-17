@@ -68,10 +68,11 @@ confint(model)
 
 ## Assumptions to check
 
-**Linearity**. There is no point trying to fit a staight line to data that are curved! Curvilinear relationships produce U-shaped patterns in plots of the residuals vs the fitted values. Using the `plot` function on a model object provides a series of four graphical model diagnostics, the first of which is a plot of residuals versus fitted values.
+**Linearity**. There is no point trying to fit a staight line to data that are curved! Curvilinear relationships produce U-shaped patterns in plots of the residuals vs the fitted values. Using the `plot` function on a model object provides a series of four graphical model diagnostics, the first of which is a plot of residuals versus fitted values. An example is shown in @fig-linear-regression-resid-fitted.
 
 ```{r}
-#| label: linear-regression-5
+#| label: fig-linear-regression-resid-fitted
+#| fig-cap: "Residuals versus fitted values for the model of log plant height on temperature."
 #| fig-alt: "Residuals versus fitted values for the regression of log plant height on temperature: points scatter evenly around zero with no clear pattern or funnel shape, and points 22, 73 and 102 are labelled"
 #| fig-width: 5
 #| fig-height: 4
@@ -84,10 +85,11 @@ Click [here](https://gallery.shinyapps.io/slr_diag/) to see a nice interactive a
 
 **Constant variance**. An even spread of data around the regression line is desirable. If the plot of residuals versus fitted values is fan-shaped the assumption of constant variance (aka homogeneity of variance) is violated. A log-transformation of the response variable may fix this problem, but if it doesn't the best solution is to use a different error distribution in a generalised linear model framework (GLM). See the [Generalised linear models 1](generalised-linear-models.qmd#introduction-and-binary-data) for more information.        
 
-**Normality**. Checks of whether the data are normally distributed are usually performed by either plotting a histogram of the residuals or via a quantile plot where the residuals are plotted against the values expected from a normal distribution (the second of the figures obtained by `plot(model)`. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Violations of normality can be fixed via transformations or by using a different error-distribution in a GLM. Note, however, that linear regression is reasonably robust against violations of normality.
+**Normality**. Checks of whether the data are normally distributed are usually performed by either plotting a histogram of the residuals or via a quantile plot where the residuals are plotted against the values expected from a normal distribution (the second of the figures obtained by `plot(model)`. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Violations of normality can be fixed via transformations or by using a different error-distribution in a GLM. Note, however, that linear regression is reasonably robust against violations of normality. Both checks are shown in @fig-linear-regression-normality.
 
 ```{r}
-#| label: linear-regression-6
+#| label: fig-linear-regression-normality
+#| fig-cap: "Checking normality of the residuals with a histogram (left) and a normal quantile plot (right)."
 #| fig-alt: "Two diagnostic plots side by side: a histogram of the residuals that is roughly symmetric and bell-shaped around zero, and a normal Q-Q plot where the residuals lie close to the straight line"
 par(mfrow = c(1, 2)) # This code put two plots in the same window
 hist(model$residuals) # Histogram of residuals
@@ -102,10 +104,11 @@ There are a variety of measures for dealing with non-independence. These include
 
 **Written**  The results of linear regression may be presented in the text in a number of different ways, but a short sentence is often adequate, e.g., "plant height exhibited a significant (*F* = 57.5, *p* < 0.01) positive relationship with temperature". However, if you have run several analyses (or if  there is more than one predictor), it may be useful to present the results as a table with coefficient values, standard errors and *p*-values for each explanatory variable.  
 
-**Visual** For a linear regression with a single explanatory variable, it is useful to present the results as a scatter plot. The line of best fit derived from the model can be added with the `abline` function.
+**Visual** For a linear regression with a single explanatory variable, it is useful to present the results as a scatter plot. The line of best fit derived from the model can be added with the `abline` function. The result is shown in @fig-linear-regression-scatter.
 
 ```{r}
-#| label: linear-regression-7
+#| label: fig-linear-regression-scatter
+#| fig-cap: "Log plant height against temperature, with the fitted regression line in red."
 #| fig-alt: "Scatterplot of log(plant height) against temperature (C), from about -10 to 28 degrees, with a red fitted regression line rising from left to right: taller plants at warmer sites, with a lot of scatter"
 plot(loght ~ temp, data = Plant_height, xlab = "Temperature (C)", ylab = "log(Plant height)", pch = 16)
 abline(model, col = "red")

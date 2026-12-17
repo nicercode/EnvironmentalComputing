@@ -23,10 +23,11 @@ Understanding interactions can be best understood visually. Let's consider how t
 
 The coral growth data plotted below are in [Interaction_plots.csv](../../datasets/Interaction_plots.csv), if you want to draw these plots yourself.
 
-For simplicity, let's consider just two levels of each treatment: a control and warmed treatment for temperature and a control and acidified treatment for pH. Corals would be grown in all four combinations. These three plots for coral growth illustrate scenarios where the two factors of temperature and pH do not interact.
+For simplicity, let's consider just two levels of each treatment: a control and warmed treatment for temperature and a control and acidified treatment for pH. Corals would be grown in all four combinations. These three plots for coral growth illustrate scenarios where the two factors of temperature and pH do not interact. These are shown in @fig-interactions-none.
 
 ```{r}
-#| label: interactions-1
+#| label: fig-interactions-none
+#| fig-cap: "Coral growth in four combinations of temperature and pH, in three scenarios without an interaction. A: effect of temperature only. B: effect of pH only. C: effects of both temperature and pH."
 #| fig-alt: "Three interaction plots of growth against pH (control, acid), with one line per temperature (control in blue, warm in red), showing no interaction: in A the lines are flat and apart (temperature effect only), in B they slope down together (pH effect only), and in C they are parallel and both slope down (both effects, no interaction)"
 #| echo: false
 #| warning: false
@@ -91,10 +92,11 @@ grid.arrange(plotIA + int_theme + ylim(0, 4),
 *  In the top right figure, there is an effect of pH (growth reduced in the acid treatment) and no effect of warming.
 *  In the bottom figure, there is an effect of both temperature (growth reduced in the warmer treatment) and pH (growth reduced in the acid treatment).
 
-The next three plots for coral growth illustrate scenarios where there is an interaction between the factors of temperature and pH.
+The next three plots for coral growth illustrate scenarios where there is an interaction between the factors of temperature and pH. These are shown in @fig-interactions-present.
 
 ```{r}
-#| label: interactions-2
+#| label: fig-interactions-present
+#| fig-cap: "Coral growth in three scenarios with an interaction between temperature and pH. D: acid reduces growth only at warm temperature. E: acid reduces growth at both temperatures, but more at warm. F: the effect of acid is reversed between temperatures."
 #| fig-alt: "Three interaction plots showing interactions between pH and temperature: in D acid reduces growth only at warm temperature, in E acid reduces growth at both temperatures but much more at warm temperature, and in F the lines cross, so acid reduces growth at control temperature but increases it at warm temperature"
 #| echo: false
 # Plots with interactions

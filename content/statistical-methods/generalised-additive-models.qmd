@@ -52,7 +52,7 @@ $$\ln(\lambda) = \beta_0 + f(x_1) + z_1\gamma, \quad y \sim Poisson(\lambda), \q
 
 ## A simple example
 
-Lets try a simple example. First, let's create a data frame and fill it with some simulated data with an obvious non-linear trend and compare how well some models fit to that data.
+Lets try a simple example. First, let's create a data frame and fill it with some simulated data with an obvious non-linear trend and compare how well some models fit to that data. The data are plotted in @fig-gam-sim-data.
 
 ```{r}
 #| label: generalised-additive-models-2
@@ -63,7 +63,8 @@ Sample_data <- data.frame(y, x)
 ```
 
 ```{r}
-#| label: generalised-additive-models-3
+#| label: fig-gam-sim-data
+#| fig-cap: "Simulated data with a non-linear trend."
 #| fig-alt: "Scatterplot of the simulated data: y rises to a peak near x = 1.5, falls to a trough near x = 4.5 and rises again, following a sine-like wave with noise"
 library(ggplot2)
 ggplot(Sample_data, aes(x, y)) +
@@ -77,20 +78,22 @@ Try fitting a normal linear model:
 lm_y <- lm(y ~ x, data = Sample_data)
 ```
 
-and plotting the fitted line with data using `geom_smooth` in `ggplot`
+and plotting the fitted line with data using `geom_smooth` in `ggplot` (@fig-gam-linear-fit)
 
 ```{r}
-#| label: generalised-additive-models-5
+#| label: fig-gam-linear-fit
+#| fig-cap: "A linear model fitted to the simulated data."
 #| fig-alt: "The same scatterplot with a straight linear regression line sloping downwards, which misses the wave shape of the data"
 ggplot(Sample_data, aes(x, y)) +
   geom_point() +
   geom_smooth(method = lm)
 ```
 
-Looking at the plot or `summary(lm_y)`, you might think the model fits nicely, but look at the residual plot - eek!
+Looking at the plot or `summary(lm_y)`, you might think the model fits nicely, but look at the residual plot - eek! (@fig-gam-linear-resid)
 
 ```{r}
-#| label: generalised-additive-models-6
+#| label: fig-gam-linear-resid
+#| fig-cap: "Residuals versus fitted values for the linear model."
 #| fig-alt: "Residuals versus fitted values for the linear model, with a clear wave-shaped pattern in the residuals, showing that a straight line is a poor fit"
 plot(lm_y, which = 1)
 ```
@@ -123,10 +126,11 @@ x_new <- seq(0, max(x), length.out = 100)
 y_pred <- predict(gam_y, data.frame(x = x_new))
 ```
 
-But for simple models, we can also utilise the `method =` argument in `geom_smooth`, specifying the model formula.
+But for simple models, we can also utilise the `method =` argument in `geom_smooth`, specifying the model formula. The fit is shown in @fig-gam-smooth.
 
 ```{r}
-#| label: generalised-additive-models-10
+#| label: fig-gam-smooth
+#| fig-cap: "A GAM smooth fitted to the simulated data with `geom_smooth`."
 #| fig-alt: "The same scatterplot with a GAM smooth curve and shaded confidence band that follows the wave shape of the data closely"
 ggplot(Sample_data, aes(x, y)) +
   geom_point() +
@@ -135,10 +139,11 @@ ggplot(Sample_data, aes(x, y)) +
 
 You can see the model is better fit to the data, but always check the diagnostics.
 
-`gam.check` is quick and easy to view the residual plots.
+`gam.check` is quick and easy to view the residual plots. See @fig-gam-check.
 
 ```{r}
-#| label: generalised-additive-models-11
+#| label: fig-gam-check
+#| fig-cap: "Diagnostic plots from `gam.check` for the GAM."
 #| fig-alt: "Four gam.check diagnostic plots for the GAM: a Q-Q plot close to the line, residuals scattered evenly against the linear predictor, a roughly bell-shaped histogram of residuals, and response values rising in line with fitted values"
 par(mfrow = c(2, 2))
 gam.check(gam_y)
@@ -160,10 +165,11 @@ Well, this is where we say we want to fit $y$ as a linear function of some set o
 **Basis functions**
 OK, so here's where we see what the wiggle bit is really made of. We'll start with the fitted model, then we'll look at it from first principles (not really). Remembering that the smooth term is the sum of some number of functions (I'm not sure how well this equation really represents the smooth term, but you get the point),
 $$f(x_1) = \sum_{j=1}^kb_j(x_1)\beta_j$$
-First we extract the set of *basis functions* (that is, the $b_j(x_j)$ part of the smooth term). Then we can plot say the first and second basis functions.
+First we extract the set of *basis functions* (that is, the $b_j(x_j)$ part of the smooth term). Then we can plot say the first and second basis functions. See @fig-gam-basis-two.
 
 ```{r}
-#| label: generalised-additive-models-13
+#| label: fig-gam-basis-two
+#| fig-cap: "The first and second basis functions of the GAM (dashed curves) over the data."
 #| fig-alt: "Scatterplot of the data with two of the GAM's basis functions drawn as dashed curves, each a smooth S-shape across the range of x"
 model_matrix <- predict(gam_y, type = "lpmatrix")
 plot(y ~ x)
@@ -172,10 +178,11 @@ lines(x, model_matrix[, "s(x).1"], type = "l", lty = 2)
 lines(x, model_matrix[, "s(x).2"], type = "l", lty = 2)
 ```
 
-Let's plot all of the basis functions now, and then add that to the predictions from the GAM (`y_pred`) on top again.
+Let's plot all of the basis functions now, and then add that to the predictions from the GAM (`y_pred`) on top again. See @fig-gam-basis-all.
 
 ```{r}
-#| label: generalised-additive-models-14
+#| label: fig-gam-basis-all
+#| fig-cap: "All of the GAM's basis functions (dashed curves) and the fitted curve (red)."
 #| fig-alt: "Scatterplot of the data with all the GAM's basis functions drawn as coloured dashed curves, and the fitted GAM curve in red following the wave shape of the data"
 plot(y ~ x)
 abline(h = 0)
@@ -187,18 +194,20 @@ matplot(x, model_matrix[, -1], type = "l", lty = 2, add = T)
 lines(y_pred ~ x_new, col = "red", lwd = 2)
 ```
 
-Now, it's difficult at first to see what has happened, but it's easiest to think about it like this - each of those dotted lines represents a function ($b_j$) for which `gam` estimates a coefficient ($\beta_j$), and when you sum them you get the contribution for the corresponding $f(x)$ (i.e. the previous equation). It's nice and simple for this example, because we model $y$ only as a function of the smooth term, so it's fairly relatable. As an aside, you can also just use `plot.gam` to plot the smooth terms.
+Now, it's difficult at first to see what has happened, but it's easiest to think about it like this - each of those dotted lines represents a function ($b_j$) for which `gam` estimates a coefficient ($\beta_j$), and when you sum them you get the contribution for the corresponding $f(x)$ (i.e. the previous equation). It's nice and simple for this example, because we model $y$ only as a function of the smooth term, so it's fairly relatable. As an aside, you can also just use `plot.gam` to plot the smooth terms. The result is @fig-gam-smooth-term.
 
 ```{r}
-#| label: generalised-additive-models-15
+#| label: fig-gam-smooth-term
+#| fig-cap: "The estimated smooth term s(x), with its confidence interval (dashed lines)."
 #| fig-alt: "The estimated smooth term s(x) from the GAM, a wave-shaped curve with dashed lines marking its confidence interval"
 plot(gam_y)
 ```
 
-OK, now let's look a little closer at how the basis functions are constructed. You'll see that the construction of the functions is separate to the response data. Just to prove it, we'll use `smoothCon`.
+OK, now let's look a little closer at how the basis functions are constructed. You'll see that the construction of the functions is separate to the response data. Just to prove it, we'll use `smoothCon`. The two sets are compared in @fig-gam-basis-compare.
 
 ```{r}
-#| label: generalised-additive-models-16
+#| label: fig-gam-basis-compare
+#| fig-cap: "Basis functions from `smoothCon()` (left) and from `predict()` (right) are identical."
 #| fig-alt: "Two side-by-side plots of the GAM basis functions, one from smoothCon() and one from predict(), which are identical"
 x_sin_smooth <- smoothCon(s(x), data = data.frame(x), absorb.cons = TRUE)
 X <- x_sin_smooth[[1]]$X
@@ -208,10 +217,11 @@ matplot(x, X, type = "l", main = "smoothCon()")
 matplot(x, model_matrix[, -1], type = "l", main = "predict(gam_y)")
 ```
 
-And now to prove that you can go from the basis functions and the estimated coefficients to the fitted smooth term. Again note that this is simplified here because the model is just one smooth term. If you had more terms, we would need to add up all of the terms in the linear predictor.
+And now to prove that you can go from the basis functions and the estimated coefficients to the fitted smooth term. Again note that this is simplified here because the model is just one smooth term. If you had more terms, we would need to add up all of the terms in the linear predictor. The two curves are shown in @fig-gam-by-hand.
 
 ```{r}
-#| label: generalised-additive-models-17
+#| label: fig-gam-by-hand
+#| fig-cap: "Fitted curve calculated by hand from the basis functions and coefficients (left) and from `predict()` (right)."
 #| fig-alt: "Two side-by-side scatterplots of the data with a red fitted curve: one calculated by hand from the basis functions and coefficients, one from predict(); the curves are identical"
 betas <- gam_y$coefficients
 linear_pred <- model_matrix %*% betas
@@ -223,10 +233,11 @@ plot(y ~ x, main = "predict(gam_y)")
 lines(y_pred ~ x_new, col = "red", lwd = 2)
 ```
 
-Out of interest, take a look at the following plot, remembering that `X` is the matrix of basis functions.
+Out of interest, take a look at the following plot, remembering that `X` is the matrix of basis functions. See @fig-gam-rowsums.
 
 ```{r}
-#| label: generalised-additive-models-18
+#| label: fig-gam-rowsums
+#| fig-cap: "The response y against x (left) and against the row sums of the basis matrix (right)."
 #| fig-alt: "Two scatterplots side by side: y against x, which shows the wave shape, and y against the row sums of the basis matrix, which shows no clear relationship"
 par(mfrow = c(1, 2))
 plot(y ~ x)
@@ -257,11 +268,12 @@ CO2_dat <- CO2
 CO2 <- CO2[CO2$year %in% (2000:2010), ]
 ```
 
-OK, so let's plot it and look at a smooth term for time.
+OK, so let's plot it and look at a smooth term for time. The series is in @fig-gam-co2.
 $$y = \beta_0 + f_{\text{trend}}(\text{time}) + \varepsilon, \quad \varepsilon \sim N(0, \sigma^2)$$
 
 ```{r}
-#| label: generalised-additive-models-21
+#| label: fig-gam-co2
+#| fig-cap: "Monthly atmospheric CO$_2$ concentration at Mauna Loa."
 #| fig-alt: "Line plot of monthly atmospheric CO2 concentration at Mauna Loa over time, rising steadily from about 315 to 400 ppm with a regular seasonal cycle"
 ggplot(CO2_dat, aes(time, co2)) +
   geom_line()
@@ -274,18 +286,20 @@ We can fit a GAM for these data using:
 CO2_time <- gam(co2 ~ s(time), data = CO2, method = "REML")
 ```
 
-which fits a model with a single smooth term for time. We can look at the predicted values for this:
+which fits a model with a single smooth term for time. We can look at the predicted values for this: see @fig-gam-co2-time.
 
 ```{r}
-#| label: generalised-additive-models-23
+#| label: fig-gam-co2-time
+#| fig-cap: "Estimated smooth of time from the first CO$_2$ model."
 #| fig-alt: "The estimated smooth of time from the first CO2 GAM, which is a straight rising line with narrow confidence bands"
 plot(CO2_time)
 ```
 
-Note how the smooth term actually reduces to a 'normal' linear term here (with an edf of 1) - that's the nice thing about penalised regression splines. But if we check the model, then we see something is amuck.
+Note how the smooth term actually reduces to a 'normal' linear term here (with an edf of 1) - that's the nice thing about penalised regression splines. But if we check the model, then we see something is amuck. The diagnostics are in @fig-gam-co2-time-check.
 
 ```{r}
-#| label: generalised-additive-models-24
+#| label: fig-gam-co2-time-check
+#| fig-cap: "Diagnostic plots for the CO$_2$ model with time only."
 #| fig-alt: "Four gam.check diagnostic plots for the CO2 model with time only: the Q-Q plot bends away from the line, the histogram of residuals is flat rather than bell-shaped, and response against fitted values shows a wavy seasonal pattern the model misses"
 #| results: "hide"
 #| fig-keep: "all"
@@ -304,19 +318,21 @@ We'll now see the `bs =` argument to choose the type of smoother, and the `k =` 
 CO2_season_time <- gam(co2 ~ s(month, bs = "cc", k = 12) + s(time), data = CO2, method = "REML")
 ```
 
-Let's look at the fitted smooth terms:
+Let's look at the fitted smooth terms (@fig-gam-co2-smooths):
 
 ```{r}
-#| label: generalised-additive-models-26
+#| label: fig-gam-co2-smooths
+#| fig-cap: "Smooth terms from the CO$_2$ model with season and time."
 #| fig-alt: "Two smooth terms from the CO2 model with season and time: a cyclic smooth of month that peaks around May and dips around October, and a nearly straight rising smooth of time"
 par(mfrow = c(1, 2))
 plot(CO2_season_time)
 ```
 
-Looking at both smooth terms, we can see that the monthly smoother is picking up that monthly rise and fall of CO$_2$ - looking at the relative magnitudes (i.e. monthly fluctuation vs. long-term trend), we can see how important it is to disentangle the components of the time series. Let's see how the model diagnostics look now:
+Looking at both smooth terms, we can see that the monthly smoother is picking up that monthly rise and fall of CO$_2$ - looking at the relative magnitudes (i.e. monthly fluctuation vs. long-term trend), we can see how important it is to disentangle the components of the time series. Let's see how the model diagnostics look now: see @fig-gam-co2-season-check.
 
 ```{r}
-#| label: generalised-additive-models-27
+#| label: fig-gam-co2-season-check
+#| fig-cap: "Diagnostic plots for the CO$_2$ model with season and time."
 #| fig-alt: "Four gam.check diagnostic plots for the CO2 model with season and time: the Q-Q plot follows the line, residuals are evenly scattered, the histogram is bell-shaped, and response against fitted values is a tight straight line"
 #| results: "hide"
 #| fig-keep: "all"
@@ -324,10 +340,11 @@ par(mfrow = c(2, 2))
 gam.check(CO2_season_time)
 ```
 
-Much better. Let's look at how the seasonal component stacks up against the full long term trend.
+Much better. Let's look at how the seasonal component stacks up against the full long term trend. See @fig-gam-co2-full.
 
 ```{r}
-#| label: generalised-additive-models-28
+#| label: fig-gam-co2-full
+#| fig-cap: "Smooth terms from the model fitted to the full CO$_2$ data."
 #| fig-alt: "The two smooth terms from the model fitted to the full CO2 data: the seasonal smooth of month, and a smooth of time that curves upwards, showing CO2 rising faster in recent years"
 CO2_season_time <- gam(co2 ~ s(month, bs = "cc", k = 12) + s(time), data = CO2_dat, method = "REML")
 par(mfrow = c(1, 2))
@@ -340,10 +357,11 @@ There's more to the story - perhaps spatial autocorrelations of some kind? `gam`
 
 You can essentially present model results from a GAM as if it were any other linear model, the main difference being that for the smooth terms, there is no single coefficient you can make inference from (i.e. negative, positive, effect size etc.). So you need to rely on either interpreting the partial effects of the smooth terms visually (e.g. from a call to `plot(gam_model)`) or make inference from the predicted values. You can of course include normal linear terms in the model (either continuous or categorical, and in an ANOVA type framework even) and make inference from them like you normally would. Indeed, GAMs are often useful for accounting for a non-linear phenomenon that is not directly of interest, but needs to be accounted for when making inference about other variables.
 
-You can plot the partial effects by calling the `plot` function on a fitted gam model, and you can look at the parametric terms too, possibly using the `termplot` function too. You can use `ggplot` for simple models like we did earlier in this tutorial, but for more complex models, it's good to know how to make the data using `predict`. We just use the existing time-series here, but you would generate your own data for the `newdata=` argument.
+You can plot the partial effects by calling the `plot` function on a fitted gam model, and you can look at the parametric terms too, possibly using the `termplot` function too. You can use `ggplot` for simple models like we did earlier in this tutorial, but for more complex models, it's good to know how to make the data using `predict`. We just use the existing time-series here, but you would generate your own data for the `newdata=` argument. The predictions are shown in @fig-gam-co2-predictions.
 
 ```{r}
-#| label: generalised-additive-models-29
+#| label: fig-gam-co2-predictions
+#| fig-cap: "Observed monthly CO$_2$ concentrations (grey points) and GAM predictions (red line)."
 #| fig-alt: "Observed monthly CO2 concentrations as grey points with the GAM predictions as a red line, which tracks both the long-term rise and the seasonal cycle closely"
 CO2_pred <- data.frame(
   time = CO2_dat$time,

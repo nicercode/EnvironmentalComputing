@@ -72,10 +72,11 @@ We can't check this assumption from the results, but you can ensure it's true by
 
 **Assumption 2 : The response $y$ come from a known distribution with a known mean-variance relationship**
 
-The mean variance relationship is the main reason we use GLM's instead of linear models. We need to check that the distribution models the mean-variance relationship of our data well. For binomial data this is not a big concern, but later on when we analyse count data it'll be very important. To check this assumption we look at a plot of residuals, and try to see if there is a fan shape.
+The mean variance relationship is the main reason we use GLM's instead of linear models. We need to check that the distribution models the mean-variance relationship of our data well. For binomial data this is not a big concern, but later on when we analyse count data it'll be very important. To check this assumption we look at a plot of residuals, and try to see if there is a fan shape. For the crab model this plot is @fig-glm-crab-resid.
 
 ```{r}
-#| label: generalised-linear-models-4
+#| label: fig-glm-crab-resid
+#| fig-cap: "Residuals versus fitted values for the binomial GLM of crab presence."
 #| fig-alt: "Residuals versus fitted plot for the binomial GLM of crab presence: points fall in two curved bands, one above and one below zero, a pattern typical of binary data that makes the plot hard to interpret"
 #| out-width: "500px"
 plot(ft.crab, which = 1)
@@ -92,7 +93,8 @@ set.seed(1)
 ```
 
 ```{r}
-#| label: generalised-linear-models-6
+#| label: fig-glm-crab-manyglm
+#| fig-cap: "Dunn-Smyth residuals versus linear predictor for the crab model fitted with `manyglm`."
 #| fig-alt: "Dunn-Smyth residuals versus linear predictor for the same crab model fitted with manyglm: points scatter evenly around zero with no pattern"
 #| out-width: "500px"
 #| warning: false
@@ -101,7 +103,7 @@ ft.crab.many <- manyglm(CrabPres ~ Time * Dist, family = "binomial", data = Crab
 plot(ft.crab.many)
 ```
 
-Now we can look for a fan shape in the residual plot. For these data, there doesn't seem to be a fan shape, so we can conclude the mean-variance assumption the model made was reasonable for our data. The residuals in this plot have a random component. If you see a pattern it's best to repeat the plot a few times to see if the pattern is real.
+Now we can look for a fan shape in the residual plot. The plot is @fig-glm-crab-manyglm. For these data, there doesn't seem to be a fan shape, so we can conclude the mean-variance assumption the model made was reasonable for our data. The residuals in this plot have a random component. If you see a pattern it's best to repeat the plot a few times to see if the pattern is real.
 
 **Assumption 3 : There is a straight line relationship between a known function $g$ of the mean of $y$ and the predictors $x$**
 
@@ -177,10 +179,11 @@ Download the sample data set, [Revegetation.csv](../../datasets/Revegetation.csv
 Reveg <- read.csv("data/Revegetation.csv", header = T)
 ```
 
-If you view the frequency histogram of the slug counts, you will see that it is very skewed, with many small values and few large counts (the variable name, Soleolifera, is the order name of terrestrial slugs).
+If you view the frequency histogram of the slug counts, you will see that it is very skewed, with many small values and few large counts (the variable name, Soleolifera, is the order name of terrestrial slugs). See @fig-glm-slug-hist.
 
 ```{r}
-#| label: generalised-linear-models-11
+#| label: fig-glm-slug-hist
+#| fig-cap: "Counts of Soleolifera (terrestrial slugs) per sample."
 #| fig-alt: "Histogram of Soleolifera counts: most samples have 0 to 2 individuals, with a long right tail up to about 17"
 #| out-width: "500px"
 hist(Reveg$Soleolifera)
@@ -202,10 +205,11 @@ where Soleolifera is the response variable, and Treatment is the predictor varia
 
 ### Assumptions to check
 
-Before we look at the results, we need to look at the residual plot to check the assumptions.
+Before we look at the results, we need to look at the residual plot to check the assumptions. The plot is @fig-glm-slug-poisson.
 
 ```{r}
-#| label: generalised-linear-models-13
+#| label: fig-glm-slug-poisson
+#| fig-cap: "Dunn-Smyth residuals for the Poisson model of slug counts, which fan out in the revegetated group."
 #| fig-alt: "Dunn-Smyth residuals versus linear predictor for the Poisson model of Soleolifera counts: residuals in the revegetated group spread from about -4 to 5, a fan shape indicating overdispersion"
 #| out-width: "500px"
 plot(ft.sol.pois)
@@ -220,10 +224,11 @@ This tells us the variance assumption of the Poisson may be too restrictive and 
 ft.sol.nb <- manyglm(Soleolifera ~ Treatment, family = "negative binomial", data = Reveg)
 ```
 
-Look again at the residual plot:
+Look again at the residual plot (@fig-glm-slug-nb):
 
 ```{r}
-#| label: generalised-linear-models-15
+#| label: fig-glm-slug-nb
+#| fig-cap: "Dunn-Smyth residuals for the negative binomial model of slug counts."
 #| fig-alt: "Dunn-Smyth residuals versus linear predictor for the negative binomial model of Soleolifera counts: residuals in both groups now spread evenly between about -2.5 and 2"
 #| out-width: "500px"
 plot(ft.sol.nb)
@@ -256,10 +261,11 @@ $$ \log(\lambda) = -0.92 + 2.12 \times \text{Treatment}$$
 
 **Written.** Results of GLM's are communicated in the same way as results for linear models. For one predictor it suffices to write one line, e.g. "There is strong evidence of positive effect of bush regeneration on the abundance of slugs from the order Soleolifera (p < 0.001)". For multiple predictors it's best to display the results in a table. You should also indicate which distribution was used (e.g. negative-binomial) and if resampling was used for inference. "We used a negative-binomial generalised linear model due to overdispersion evident in the data. Inference was carried out using bootstrap resampling with 1000 resamples (default when using manyglm)."
 
-**Visual.** In this example, a boxplot would be an effective way to visualise the differences in slug counts between control and revegetated sites.
+**Visual.** In this example, a boxplot would be an effective way to visualise the differences in slug counts between control and revegetated sites. See @fig-glm-slug-boxplot.
 
 ```{r}
-#| label: generalised-linear-models-18
+#| label: fig-glm-slug-boxplot
+#| fig-cap: "Slug counts at control and revegetated sites."
 #| fig-alt: "Boxplots of Soleolifera counts for control and revegetated sites: counts are near zero at control sites and higher and more variable at revegetated sites"
 #| out-width: "500px"
 boxplot(Soleolifera ~ Treatment, ylab = "Count", xlab = "Treatment", data = Reveg)

@@ -2,9 +2,9 @@
 title: 'Cluster Analysis'
 ---
 
-Cluster analysis is a method of classification, aimed at grouping objects based on the similarity of their attributes. It is commonly used to group a series of samples based on multiple variables that have been measured from each sample. The procedure produces a tree-like diagram (a dendrogram) that illustrates the relationships between all the samples based on a defined measure of similarity.
+Cluster analysis is a method of classification, aimed at grouping objects based on the similarity of their attributes. It is commonly used to group a series of samples based on multiple variables that have been measured from each sample. The procedure produces a tree-like diagram (a dendrogram) that illustrates the relationships between all the samples based on a defined measure of similarity (@fig-cluster-analysis-example).
 
-![](images/Cluster_analysis_image.jpg){fig-alt="Example dendrogram from a cluster analysis, with many samples joined into a branching tree according to their similarity"}
+![An example dendrogram.](images/Cluster_analysis_image.jpg){#fig-cluster-analysis-example fig-alt="Example dendrogram from a cluster analysis, with many samples joined into a branching tree according to their similarity"}
 
 There are many methods available for clustering (agglomerative, divisive, non hierarchical etc.). Here are some instructions for one of the more commonly used methods, agglomerative hierarchical clustering. This procedure involves a series of steps:
 
@@ -56,18 +56,20 @@ We then use `hclust` function with an argument that specifies the linkage method
 H_metals.cluster <- hclust(H_metals.sim, method = "single")
 ```
 
-Finally, plot the object that was created by the `hclust` function.
+Finally, plot the object that was created by the `hclust` function. The default plot is @fig-cluster-analysis-default.
 
 ```{r}
-#| label: cluster-analysis-6
+#| label: fig-cluster-analysis-default
+#| fig-cap: "Default dendrogram of single linkage clustering of the harbour samples."
 #| fig-alt: "Cluster dendrogram of harbour samples from single linkage clustering of heavy metal concentrations, with crowded, overlapping sample labels beginning with P or S"
 plot(H_metals.cluster)
 ```
 
-We can make this a bit neater with all the samples lined up along the bottom by converting it to a dendrogram object (the `as.dendrogram` function) and plotting that (although this default plot is still a bit ugly and would need work with labels and axes before being ready for publication).
+We can make this a bit neater with all the samples lined up along the bottom by converting it to a dendrogram object (the `as.dendrogram` function) and plotting that (although this default plot is still a bit ugly and would need work with labels and axes before being ready for publication). See @fig-cluster-analysis-dendrogram.
 
 ```{r}
-#| label: cluster-analysis-7
+#| label: fig-cluster-analysis-dendrogram
+#| fig-cap: "The same dendrogram drawn from a dendrogram object, with the samples lined up along the bottom."
 #| fig-alt: "The same dendrogram drawn with as.dendrogram, with a y axis of Euclidean distance; samples join into groups at heights from near 0 up to about 44"
 plot(as.dendrogram(H_metals.cluster), ylab = "Euclidean distance")
 ```
@@ -96,10 +98,11 @@ Before running a cluster analysis to create a dendrogram, you need to consider:
 
 If there are pre-determined groups of samples (e.g., samples grouped by species in the example above) samples are usually labelled or provided with colour-coded symbols to allow patterns in the dendrogram to be more easily seen. With large data sets individual labels for each sample (as we did here) make for very plots.
 
-With many samples in your dendrogram it is often necessary to label them in some way (e.g., by colour) to help see patterns. The package [dendextend](https://cran.r-project.org/web/packages/dendextend/vignettes/FAQ.html) allows you to do this. Here is some code to produce the same dendrogram with the samples colour coded by location.
+With many samples in your dendrogram it is often necessary to label them in some way (e.g., by colour) to help see patterns. The package [dendextend](https://cran.r-project.org/web/packages/dendextend/vignettes/FAQ.html) allows you to do this. Here is some code to produce the same dendrogram with the samples colour coded by location. See @fig-cluster-analysis-coloured.
 
 ```{r}
-#| label: cluster-analysis-8
+#| label: fig-cluster-analysis-coloured
+#| fig-cap: "The dendrogram with sample labels coloured by location."
 #| fig-alt: "The same dendrogram with the sample labels coloured by location (five colours); samples from the same location tend to cluster together, though not perfectly"
 #| fig-width: 6
 #| warning: false

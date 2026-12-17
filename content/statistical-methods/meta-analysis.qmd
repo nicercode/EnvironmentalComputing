@@ -168,19 +168,21 @@ You should see yi (effect size) and vi (sampling variance) are added.
 str(dat)
 ```
 
-**Visualising effect size.** We can visualize point estimates (effect size) and their 95% confidence intervals, CIs (based on sampling error variance) by using the `forest` function, which draws a forest plot for us.
+**Visualising effect size.** We can visualize point estimates (effect size) and their 95% confidence intervals, CIs (based on sampling error variance) by using the `forest` function, which draws a forest plot for us. With so many studies the plot is crowded (@fig-meta-forest).
 
 ```{r}
-#| label: forest
+#| label: fig-meta-forest
+#| fig-cap: "Forest plot of the log ratio of means (with 95% confidence intervals) for all 102 studies."
 #| fig-alt: "Forest plot of 102 studies, each showing the log ratio of means with a 95% confidence interval; most estimates are above zero, but the plot is crowded and the labels are very small"
 #| tidy: true
 forest(dat$yi, dat$vi)
 ```
 
-The problem you see is that when there are many studies, a forest plot does not really work (unless you have very large screen!). Let's look at just the first 12 studies.
+The problem you see is that when there are many studies, a forest plot does not really work (unless you have very large screen!). Let's look at just the first 12 studies. See @fig-meta-forest-12.
 
 ```{r}
-#| label: forest2
+#| label: fig-meta-forest-12
+#| fig-cap: "Forest plot of the first 12 studies."
 #| fig-alt: "Forest plot of the first 12 studies, with estimates mostly between 0.1 and 0.55 and only study 4 below zero; several confidence intervals cross zero"
 #| tidy: true
 forest(dat$yi[1:12], dat$vi[1:12])
@@ -212,10 +214,14 @@ First read our [introduction to meta analysis](#introduction) with instructions 
 
 ### Fixed-effect and random-effects models
 
-There are two main models of meta-analysis: 1) the fixed-effect model and 2) the random-effect model (actually we say 3 types, but the third one is the extension of the second model). Because fixed effects mean something different in another context, this naming is a bit confusing. So people now call the first model 'common-effect' model. You can see a visual representation of these two models (from Figure 4 in Nakagawa *et al.* 2017).
+There are two main models of meta-analysis: 1) the fixed-effect model and 2) the random-effect model (actually we say 3 types, but the third one is the extension of the second model). Because fixed effects mean something different in another context, this naming is a bit confusing. So people now call the first model 'common-effect' model. You can see a visual representation of these two models (from Figure 4 in Nakagawa *et al.* 2017). These are shown in @fig-meta-models.
 
 ```{r}
-#| label: fig1
+#| label: fig-meta-models
+#| fig-cap: "The two main models of meta-analysis (from Figure 4 in Nakagawa *et al.* 2017)."
+#| fig-subcap:
+#|   - "Fixed-effect (common-effect) model."
+#|   - "Random-effects model."
 #| fig-alt:
 #|   - "Diagram of a fixed-effect (common-effect) meta-analysis: three studies (A, B and C, with n = 20, 10 and 30) each have an orange sampling-error distribution centred on one shared overall effect, shown as a grey vertical line ending in a black diamond, and each study's estimate deviates from that line only through sampling error"
 #|   - "Diagram of a random-effects meta-analysis: each study's own true effect (green square) is drawn from a green between-study distribution around the overall effect, and the observed estimate (orange point) deviates from that study-level effect through sampling error; I squared is shown as tau squared over tau squared plus the typical sampling variance"
@@ -350,10 +356,11 @@ But there are several methods, which people have been using. The two commonest m
 
 What am I talking about by 'funnel asymmetry'? If you plot effect sizes and its standard error in a decreasing order ($se$; see the figure below), we suppose to see a funnel up-side-down with effect sizes with low $se$ (or high weights) are more tightly aggregated than effect sizes with high $se$ (or low weights). But this funnel shape occurs only when we do not have publication bias. If there is, we should see funnel asymmetry. This is because studies with small sample sizes (i.e. high $se$, which leads to non-significance) are less likely to be published. We will see an example of this funnel asymmetry in our data set.
 
-To create a funnel plot and run Egger's test:
+To create a funnel plot and run Egger's test (@fig-meta-funnel):
 
 ```{r}
-#| label: funnel
+#| label: fig-meta-funnel
+#| fig-cap: "Funnel plot of standard error against log ratio of means."
 #| fig-alt: "Funnel plot of standard error against log ratio of means: points cluster near the top, where standard errors are small, and spread out lower down, with more points to the right of the mean than to the left"
 #| tidy: true
 funnel(random_m)
@@ -371,10 +378,11 @@ regtest(random_m)
 The funnel plot and Egger's test both suggest funnel asymmetry. But we need to be careful. Funnel asymmetry cannot be caused not only by publication bias but also by heterogeneity (one or more undetected moderators are distorting a funnel shape). Given we have a lot of unexplained variance (i.e. heterogeneity), we are not sure which is causing this asymmetry. But we have some evidence for publication bias. A relating point is that if meta-regression explains a lot of heterogeneity, you should use that meta-regression model in the function `regrest` (in our case `regrest(metareg)`, but I did not do it as our model `metareg` did not explain anything).
 :::
 
-There is an alternative method, which has a cool name, the trim-and-fill method. You will see the reason why. We can use this method by using the function `trimfill`.
+There is an alternative method, which has a cool name, the trim-and-fill method. You will see the reason why. We can use this method by using the function `trimfill`. The result is @fig-meta-trimfill.
 
 ```{r}
-#| label: trimfill
+#| label: fig-meta-trimfill
+#| fig-cap: "Funnel plot after trim and fill. Open circles are the imputed studies."
 #| fig-alt: "The funnel plot after trim and fill: open circles on the left mark the imputed studies added to make the funnel symmetric, and the estimated mean shifts slightly to the left"
 #| tidy: true
 # Note that we are using the default estimator ("L0"), but there are two others available
@@ -453,10 +461,14 @@ e_{ij}\sim \mathcal{N}(0,v_{ij})\
 
 where $u_{ij}$ is a deviation from $s_i$ (the within-study effect; the $j$th effect size from the $i$th study), it is normally distributed with $\sigma^2$ (other notations are comparable as above).
 
-We can visualize this (again Figure 4 from Nakagawa *et al.* 2017). And we can see why this model is called, a 'multilevel' meta-analytic model, an extension of the random-effects model.
+We can visualize this (again Figure 4 from Nakagawa *et al.* 2017). And we can see why this model is called, a 'multilevel' meta-analytic model, an extension of the random-effects model. See @fig-meta-multilevel.
 
 ```{r}
-#| label: fig2
+#| label: fig-meta-multilevel
+#| fig-cap: "Legend and diagram of a multilevel meta-analytic model (from Figure 4 in Nakagawa *et al.* 2017)."
+#| fig-subcap:
+#|   - "Legend."
+#|   - "Multilevel model."
 #| fig-alt:
 #|   - "Legend for the meta-analysis diagrams: a black diamond for the overall effect; orange, green and blue curves for the sampling error, between-study and within-study distributions; and orange circles, green squares and blue triangles for the matching deviations"
 #|   - "Diagram of a multilevel meta-analysis: three studies (A, B and C) each contribute two effect sizes; study-level effects (green squares) vary around the overall effect, effect sizes within each study (blue triangles) vary around their study's effect, and each observed estimate (orange point) adds sampling error; I squared includes both the between-study and within-study variances"
@@ -507,10 +519,11 @@ Actually, we just need to model phylogenetic non-independence by adding the degr
 
 This means that we need a phylogenetic tree for our data set. For this data set, we have prepared a tree for you to download, [tree_curtis1998.tre](../../datasets/tree_curtis1998.tre). But it is not that difficult to get a tree together by using the package called `rotl`.
 
-First install and load the package [ape](https://emmanuelparadis.github.io/) that we will use to import the tree file and visualise the phylogeny.
+First install and load the package [ape](https://emmanuelparadis.github.io/) that we will use to import the tree file and visualise the phylogeny. The tree is shown in @fig-meta-phylogeny.
 
 ```{r}
-#| label: prep1
+#| label: fig-meta-phylogeny
+#| fig-cap: "Phylogeny of the tree species in the dataset."
 #| fig-alt: "Phylogenetic tree of the 40 or so tree species in the dataset, with conifers such as Picea and Pinus on one branch and broadleaf genera such as Acer, Betula, Quercus and Populus on the others"
 #| tidy: true
 #| warning: false

@@ -18,10 +18,11 @@ listing:
   sort-ui: false
 ---
 
-These pages have some introductions to commonly used linear models that test the response of a continuous dependent variable against one or more predictor variables that may be continuous or categorical. Note that these are only named as different techniques (e.g., regression vs ANOVA) due to common usage in the literature that you will encounter - they all involve the same linear modelling framework.
+These pages have some introductions to commonly used linear models that test the response of a continuous dependent variable against one or more predictor variables that may be continuous or categorical. Note that these are only named as different techniques (e.g., regression vs ANOVA) due to common usage in the literature that you will encounter - they all involve the same linear modelling framework. @fig-linear-models-example shows a simple example.
 
 ```{r}
-#| label: linear-models-1
+#| label: fig-linear-models-example
+#| fig-cap: "A linear model of log plant height against temperature, with the fitted line in red."
 #| fig-alt: "Scatterplot of log(plant height) against temperature (C) in green, with a red fitted regression line rising from left to right"
 #| echo: false
 Plant_height <- read.csv(file = "data/Plant_height.csv", header = TRUE)

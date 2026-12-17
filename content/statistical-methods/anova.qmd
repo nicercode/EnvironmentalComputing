@@ -113,10 +113,11 @@ TukeyHSD(Turtles.aov)
 
 The important assumptions of ANOVA are independence, homegeneity of variance and normality. We advocate a qualitative evalutation of the normality and homogeneity of variance assumptions, by examining the patterns of variation in the residuals, rather than a formal test such has Cochran's test. Linear models in general are quite 'robust' for violating these assumptions (heterogeneity and normality), within reason.
 
-**Normality.** The assumption of normality can be checked by a frequency histogram of the residuals or by using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The histogram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Both of these plots can be obtained from the model object created by the `aov` function.
+**Normality.** The assumption of normality can be checked by a frequency histogram of the residuals or by using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The histogram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Both of these plots can be obtained from the model object created by the `aov` function. See @fig-anova-single-normality.
 
 ```{r}
-#| label: anova-single-9
+#| label: fig-anova-single-normality
+#| fig-cap: "Normality checks for the turtle hatching ANOVA: histogram of the residuals (left) and normal quantile plot (right)."
 #| fig-alt: "Two diagnostic plots for the turtle hatching ANOVA: a histogram of residuals that is roughly symmetric around zero, and a normal Q-Q plot where the residuals follow the line except for slight curvature at the ends"
 par(mfrow = c(1, 2)) # This code put two plots in the same window
 hist(Turtles.aov$residuals)
@@ -125,10 +126,11 @@ plot(Turtles.aov, which = 2)
 
 Violations of normality can be fixed via transformations or by using a different error-distribution in a [generalised linear model (GLM)](generalised-linear-models.qmd).
 
-**Homogeneity of variance.** The assumption of homgeneity of variance, namely that the variation in the residuals is approximately equal across the range of the predictor variable, can be checked by plotting the residuals against the fitted values from the `aov` model object.
+**Homogeneity of variance.** The assumption of homgeneity of variance, namely that the variation in the residuals is approximately equal across the range of the predictor variable, can be checked by plotting the residuals against the fitted values from the `aov` model object. See @fig-anova-single-resid.
 
 ```{r}
-#| label: anova-single-10
+#| label: fig-anova-single-resid
+#| fig-cap: "Residuals versus fitted values for the turtle hatching ANOVA."
 #| fig-alt: "Residuals versus fitted values for the turtle hatching ANOVA: four vertical columns of points, one per temperature, with similar spread around zero"
 plot(Turtles.aov, which = 1)
 ```
@@ -143,10 +145,11 @@ There are a variety of measures for dealing with non-independence. These include
 
 **Written.**  The results of a one-way ANOVA are usually expressed in text as a short sentence, e.g., "Turtle hatching time differed among the four incubation temperatures (*F* = 15.98, *df* = 3,36, *p* < 0.001)". A significant effect would be followed by a written description of the post-hoc test results (i.e., exactly which temperatures differed from which). The results from post-hoc tests can also be added to the figure (e.g, by labelling which levels differed).
 
-**Visual.**  A boxplot or column graph with error bars are suitable for contrasting a continuous variable across levels of categorical variable. See the graphics help for making publication ready versions of these figures.
+**Visual.**  A boxplot or column graph with error bars are suitable for contrasting a continuous variable across levels of categorical variable. See the graphics help for making publication ready versions of these figures. An example is @fig-anova-single-boxplot.
 
 ```{r}
-#| label: anova-single-11
+#| label: fig-anova-single-boxplot
+#| fig-cap: "Hatching time of turtle eggs at four temperatures."
 #| fig-alt: "Boxplots of hatching time (days) at 15, 20, 25 and 30 degrees C: eggs at 30 degrees hatch fastest (median under 20 days), while the other temperatures have medians between about 40 and 60 days"
 boxplot(Days ~ Temperature, data = Turtles, ylab = "Hatching time (days)", xlab = "Temperature (°C)")
 ```
@@ -280,10 +283,11 @@ In this example, there is strong evidence to reject all three null hypotheses:
 * that the vertical and horizontal orientations are equal (P < 0.001)
 * that there is no interaction between copper and orientation (P < 0.001)
 
-A significant interaction means that the effect of one factor depends upon the other. In this example, it would mean that the effect of copper was not consistent between the vertical and horizontal habitats. Consequently, the interpretation of the main effects becomes more complex. See [Understanding interactions](understanding-interactions.qmd) for more help on interpreting interactions in linear models. A quick way to help you understand an interaction if you get one is to examine an interactions plot.
+A significant interaction means that the effect of one factor depends upon the other. In this example, it would mean that the effect of copper was not consistent between the vertical and horizontal habitats. Consequently, the interpretation of the main effects becomes more complex. See [Understanding interactions](understanding-interactions.qmd) for more help on interpreting interactions in linear models. A quick way to help you understand an interaction if you get one is to examine an interactions plot. See @fig-anova-factorial-interaction.
 
 ```{r}
-#| label: anova-factorial-7
+#| label: fig-anova-factorial-interaction
+#| fig-cap: "Interaction plot of mean species richness against copper level, with a line for each orientation."
 #| fig-alt: "Interaction plot of mean species richness against copper level (High, Low, None), with separate lines for horizontal and vertical surfaces: richness rises as copper decreases, and the lines cross, with vertical surfaces lowest at high copper"
 interaction.plot(Sessile$Copper, Sessile$Orientation, Sessile$Richness)
 ```
@@ -308,10 +312,11 @@ Unbalanced designs are more susceptible to violating the assumptions of ANOVA an
 
 There is a fair bit of debate on this in the statistical literature, but many advise using what are called Type II or Type III sums of squares for unbalanced designs. Other software packages like SPSS, SYSTAT and Minitab will automatically use Type III sums of squares where the order of terms in the model doesn't matter. To access these in R, we can use the `Anova` function in the [car](https://cran.r-project.org/web/packages/car/index.html) package.
 
-**Normality.** The assumption of normality can be checked by a frequency histogram of the residuals or by using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The histogram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Both of these plots can be obtained from the model object created by the `aov` function.
+**Normality.** The assumption of normality can be checked by a frequency histogram of the residuals or by using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The histogram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Both of these plots can be obtained from the model object created by the `aov` function. See @fig-anova-factorial-normality.
 
 ```{r}
-#| label: anova-factorial-8
+#| label: fig-anova-factorial-normality
+#| fig-cap: "Normality checks for the factorial ANOVA: histogram of the residuals (left) and normal quantile plot (right)."
 #| fig-alt: "Two diagnostic plots for the factorial ANOVA: a roughly symmetric histogram of residuals with one large value near 11, and a normal Q-Q plot that follows the line apart from one outlier (point 13)"
 par(mfrow = c(1, 2)) # This code put two plots in the same window
 hist(Sessile.aov$residuals)
@@ -320,10 +325,11 @@ plot(Sessile.aov, which = 2)
 
 Violations of normality can be fixed via transformations or by using a different error-distribution in a [generalised linear model (GLM)](generalised-linear-models.qmd).
 
-**Homogeneity of variance.** The assumption of homgeneity of variance, namely that the variation in the residuals is approximately equal across the range of the predictor variable, can be checked by plotting the residuals against the fitted values from the `aov` model object.
+**Homogeneity of variance.** The assumption of homgeneity of variance, namely that the variation in the residuals is approximately equal across the range of the predictor variable, can be checked by plotting the residuals against the fitted values from the `aov` model object. See @fig-anova-factorial-resid.
 
 ```{r}
-#| label: anova-factorial-9
+#| label: fig-anova-factorial-resid
+#| fig-cap: "Residuals versus fitted values for the factorial ANOVA."
 #| fig-alt: "Residuals versus fitted values for the factorial ANOVA: six columns of points with similar spread around zero, and one outlying residual (point 13) at about 11"
 plot(Sessile.aov, which = 1)
 ```
@@ -343,10 +349,11 @@ There are a variety of measures for dealing with non-independence. These include
 The interpretation of the main effects is complicated when there is a significant interaction (see above). In this example, while copper reduced species richness, that effect was not consistent between the two habitats. In other scenarios with an interaction, you might have copper affecting richness in one habitat but not another, preventing you making a simple statement like "copper reduced species richness" because it wouldn't always be true.
 :::
 
-**Visual.** A boxplot or column graph with error bars are suitable for contrasting a continuous variable across levels of categorical variable. See the graphing modules for making publication ready versions of these figures.
+**Visual.** A boxplot or column graph with error bars are suitable for contrasting a continuous variable across levels of categorical variable. See the graphing modules for making publication ready versions of these figures. An example is @fig-anova-factorial-boxplot.
 
 ```{r}
-#| label: anova-factorial-10
+#| label: fig-anova-factorial-boxplot
+#| fig-cap: "Species richness for each combination of copper level and orientation."
 #| fig-alt: "Boxplots of species richness for the six combinations of copper (High, Low, None) and orientation (H, V): richness is highest with no copper and lowest for vertical surfaces with high copper (about 45)"
 boxplot(Richness ~ Copper * Orientation, data = Sessile, names = c("High.H", "Low.H", "None.H", "High.V", "Low.V", "None.V"), ylab = "Species richness", xlab = "Copper/Orientation", ylim = c(0, 80))
 ```
@@ -435,10 +442,15 @@ Because tests of the fixed factor A uses the means of the nested Factor B, the a
 
 We advocate a qualitative evalutation of the assumptions, rather than a formal test suc has Cochran's test. Linear models in general are quite 'robust' for violating these assumptions (heterogeneity and normality), within reason.
 
-The assumption of normality can be checked by a frequency histogram of the residuals or using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The historgram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Violations of normality can be fixed via transformations or by using a different error-distribution in a GLM. See the GLM module for more information. The plot() function on a model object provides a series of four graphical model diagnostics, the second of which is a quantile plot.
+The assumption of normality can be checked by a frequency histogram of the residuals or using a quantile plot where the residuals are plotted against the values expected from a normal distribution. The historgram of residuals should follow a normal distribution. If the points in the quantile plot lie mostly on the line, the residuals are normally distributed. Violations of normality can be fixed via transformations or by using a different error-distribution in a GLM. See the GLM module for more information. The plot() function on a model object provides a series of four graphical model diagnostics, the second of which is a quantile plot. See @fig-anova-nested-normality.
 
 ```{r}
-#| label: anova-nested-2
+#| label: fig-anova-nested-normality
+#| fig-cap: "Normality checks for the nested ANOVA of vole counts."
+#| fig-subcap:
+#|   - "Histogram of the residuals."
+#|   - "Normal quantile plot."
+#| layout-ncol: 2
 #| fig-alt:
 #|   - "Histogram of residuals from the nested ANOVA of vole counts, peaked just below zero and slightly right-skewed"
 #|   - "Normal Q-Q plot of residuals from the nested ANOVA, close to the line with a few high values (points 12, 26 and 39) above it"
@@ -446,10 +458,11 @@ hist(Mink.nested$residuals)
 plot(Mink.nested, which = 2)
 ```
 
-Heterogenous variances is indicated by non-random pattern in the residuals vs. fitted plot. If there is strong patterns, one potential solution is to transform the response variable *y*. If this doesn't fix the problem the best solution is to use a different error distribution in a generalised linear model framework (GLM).
+Heterogenous variances is indicated by non-random pattern in the residuals vs. fitted plot. If there is strong patterns, one potential solution is to transform the response variable *y*. If this doesn't fix the problem the best solution is to use a different error distribution in a generalised linear model framework (GLM). The residuals are shown in @fig-anova-nested-resid.
 
 ```{r}
-#| label: anova-nested-3
+#| label: fig-anova-nested-resid
+#| fig-cap: "Residuals versus fitted values for the nested ANOVA of vole counts."
 #| fig-alt: "Residuals versus fitted values from the nested ANOVA: four columns of points, with the spread of residuals increasing at higher fitted values"
 plot(Mink.nested$residuals ~ Mink.nested$fitted)
 ```

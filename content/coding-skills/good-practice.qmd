@@ -170,7 +170,10 @@ In general, comments should NOT state the obvious, they should be consistent wit
 
 Entire commented lines should begin with # and one space; short comments can be placed after code proceeded by two spaces, # and then one space.  
 
-Tip: Use commented lines of # ------ to break up your script into readable chunks. 
+::: {.callout-tip}
+## Break up long scripts
+Use commented lines of `# ------` to break up your script into readable chunks.
+:::
 
 <span style="color:green"> Good examples
 

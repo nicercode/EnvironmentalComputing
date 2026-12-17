@@ -951,7 +951,8 @@ For the bonus of adding the IBRA 7 bioregions, we load in the outlines and add t
 #load in bioregion as sf
 
 IBRA_7_bioregions_sf <- st_read(
-  "data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp"
+  "data/IBRA_bioregions_NSW_ACT/IBRA_bioregions_NSW_ACT.shp",
+  quiet = TRUE
 )
 
 #add onto map

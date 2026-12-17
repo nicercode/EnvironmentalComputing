@@ -91,7 +91,12 @@ Now that you are set up and have cloned or initiated a repository in a local fol
 
 7) Go home and relax--your project is under version control!
 
-The step-by-step procedures above is used whenever you want to track changes, and these commands are literally typed in the command line in the order presented (See Figure 4). Step 2 is only needed when beginning work in the directory, and will pull any changes that collaborators may have made that you do not yet know about. If you're the only one working on the project and you only use one computer, then step 2 is optional because your local directory will always have the most up-to-date files.
+The step-by-step procedures above is used whenever you want to track changes, and these commands are literally typed in the command line in the order presented (See Figure 4).
+
+::: {.callout-tip}
+## When to `git pull`
+Step 2 is only needed when beginning work in the directory, and will pull any changes that collaborators may have made that you do not yet know about. If you're the only one working on the project and you only use one computer, then step 2 is optional because your local directory will always have the most up-to-date files.
+:::
 
 ![**Figure 4** - Example of sequence of steps in the Terminal window. The commands are highlighted in blue, and demonstrate how to initialize a new repository, checkout untracked files, add these files and commit and push these to the server.](images/Version_control_Fig3.png){fig-alt="A Terminal session running git init, git remote add, git status (listing untracked files), git add, git commit and git push, with steps 3 to 6 highlighted"}
 

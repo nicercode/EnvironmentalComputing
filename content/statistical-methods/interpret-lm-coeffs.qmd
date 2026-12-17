@@ -65,7 +65,10 @@ lm1$coefficients
 
 The coefficient of temperature is now `r round(coef(lm1)["temp"], 2)`, what's going on? Altitude is an important predictor of plant height, and some of the information about altitude is contained in temperature (remember they are correlated, so as altitude increases temperature decreases). The model accounts for this by changing the effect of temperature to take account of the information it contains about altitude. Notice the coefficient of temperature is wrong by approximately 0.4, the amount of correlation between the variables. 
 
-Note: When statisticians talk about this, they use the words **conditional** and **marginal**. Conditional is the effect of a variable when others are held constant (as in lm_both), while marginal is the overall effect (as in lm1).
+::: {.callout-note}
+## Conditional and marginal effects
+When statisticians talk about this, they use the words **conditional** and **marginal**. Conditional is the effect of a variable when others are held constant (as in lm_both), while marginal is the overall effect (as in lm1).
+:::
 Note: If you use the code above to simulate your own data sets, you will get slightly different values for the coefficients.
 
 ## Testing hypotheses
@@ -95,7 +98,10 @@ anova(mod_temp_alt)
 
 The p-value is `r signif(anova(mod_temp_alt)["temp", "Pr(>F)"], 3)`, which is above 0.05. At the 5% significance level, we do not reject the null hypothesis of no temperature effect after controlling for altitude.
 
-Note: The distinction between conditional and marginal interpretations is also true for generalised linear models and mixed models.
+::: {.callout-note}
+## Also true for GLMs and mixed models
+The distinction between conditional and marginal interpretations is also true for generalised linear models and mixed models.
+:::
 
 ## Categorical covariates
 

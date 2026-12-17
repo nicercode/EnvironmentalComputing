@@ -1,0 +1,5 @@
+# Substrings that may appear in _freeze/ even though they look like a local path.
+# One per line. Use this only for made-up example paths in teaching text,
+# never for a real person's folder.
+JohnSmith
+yourname

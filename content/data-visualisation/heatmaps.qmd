@@ -101,7 +101,12 @@ pheatmap(Bac.Log10.counts500, cluster_rows = FALSE, cluster_cols = FALSE)
 
 ## Colouring sample groups
 
-Before looking further at how clustering effects the patterns observed, we should add some colours associated with the treatment groups next. The simplest method is to use the Bac.factors dataframe as input, taking care that you 1) specify categorical covariates (factor groups) and numerical covariates (e.g. concentration) properly, 2) that row names in Bac.factors match those in Bac.counts, and 3) then remove the factors you do not want to show.
+Before looking further at how clustering effects the patterns observed, we should add some colours associated with the treatment groups next. The simplest method is to use the Bac.factors dataframe as input, then remove the factors you do not want to show.
+
+::: {.callout-warning}
+## Check your factors before plotting
+Take care that you 1) specify categorical covariates (factor groups) and numerical covariates (e.g. concentration) properly, and 2) that row names in Bac.factors match those in Bac.counts.
+:::
 
 To extract just the density and species columns from our factors data frame, we can use `select` from the package dplyr and then use these to colour code our samples.
 

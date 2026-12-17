@@ -84,7 +84,14 @@ ptdata <- data.frame(
 )
 ```
 
-We can add these points to our map based on the Latitude (y) and Longitude (x) coordinates. It is important that the points and the other features on the map work on the same scale - or 'projection'. These locations were estimated from Google Maps data for this reason - estimate your own via [LatLong.net](http://latlong.net)).
+We can add these points to our map based on the Latitude (y) and Longitude (x) coordinates.
+
+::: {.callout-important}
+## Use the same projection
+It is important that the points and the other features on the map work on the same scale - or 'projection'.
+:::
+
+These locations were estimated from Google Maps data for this reason - estimate your own via [LatLong.net](http://latlong.net)).
 
 ```{r}
 #| label: simple-maps-8

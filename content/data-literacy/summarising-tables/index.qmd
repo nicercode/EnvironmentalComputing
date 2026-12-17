@@ -168,10 +168,11 @@ This calculates the number of values, `length`, of the vector of bat activity va
 
 **Written** If we were writing a paper about bat activity across different forest thinning treatments, we could use our summarised data to make some broad observations at the beginning of our results section, prior to further analysis. For example: "Bats were twice as active in in mature open (reference) forest (365 ± 27) compared to unthinned regrowth (166 ± 21) (mean ± SE). However bat activity was similar across medium-term (385 ± 36) and short-term (350 ± 27) thinned and reference forests".
 
-**Visual** Presenting means and standard errors of categorical data gives us a way to visually communicate a treatment effect (as long as it is supported by appropriate statistical analysis). Here we've used the ggplot2 package to make a simple bar graph with means ± standard error (error bars).
+**Visual** Presenting means and standard errors of categorical data gives us a way to visually communicate a treatment effect (as long as it is supported by appropriate statistical analysis). Here we've used the ggplot2 package to make a simple bar graph with means ± standard error (error bars). See @fig-summarising-bats.
 
 ```{r}
-#| label: index-15
+#| label: fig-summarising-bats
+#| fig-cap: "Mean total bat activity (\u00b11 standard error) in each thinning treatment."
 #| fig-alt: "Bar chart of mean total bat activity with standard error bars for four thinning treatments: medium-term, reference and short-term are all around 350 to 385, and unthinned forest is much lower, at about 165"
 #| warning: false
 #| echo: false

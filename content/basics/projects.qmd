@@ -29,9 +29,9 @@ RStudio can turn your project folder into an RStudio project. This adds a small 
 
 ### Creating a project
 
-In RStudio, click **File, New Project...**. You will be asked whether to create the project in a new directory, in an existing directory, or from version control (for example, a copy of a GitHub repository).
+In RStudio, click **File, New Project...**. You will be asked whether to create the project in a new directory, in an existing directory, or from version control (for example, a copy of a GitHub repository). The dialog is shown in @fig-projects-new.
 
-![](images/projects_new.png){fig-alt="RStudio's New Project dialog, offering to create a project from a New Directory, an Existing Directory or Version Control"}
+![RStudio's New Project dialog.](images/projects_new.png){#fig-projects-new fig-alt="RStudio's New Project dialog, offering to create a project from a New Directory, an Existing Directory or Version Control"}
 
 Choose **Existing Directory** to add a project file to the folder you created above, or **New Directory** to create the folder and the project file together. You can also tick **Create a git repository** if you plan to use [version control](../coding-skills/version-control.qmd).
 
@@ -41,9 +41,9 @@ RStudio creates the `.Rproj` file and a hidden `.Rproj.user` folder, where it ke
 
 Open your project by double-clicking the `.Rproj` file, or from **File, Open Project...** if RStudio is already open. The name of the open project is shown at the top right of RStudio. Clicking it gives a menu of your recent projects, which is the easiest way to switch between them.
 
-Once open, you will see your directory structure in the Files pane on the bottom right of RStudio and all your scripts and data are easily accessible.
+Once open, you will see your directory structure in the Files pane on the bottom right of RStudio and all your scripts and data are easily accessible. See @fig-projects-files.
 
-![](images/Basic_project_managment_image.jpg){fig-alt="RStudio's Files panel showing a sample project folder containing Analysis.R, Data, Manuscript, Outputs and R folders, and a Sample project.Rproj file"}
+![A sample project folder shown in RStudio's Files pane.](images/Basic_project_managment_image.jpg){#fig-projects-files fig-alt="RStudio's Files panel showing a sample project folder containing Analysis.R, Data, Manuscript, Outputs and R folders, and a Sample project.Rproj file"}
 
 Make a habit of always starting work by opening the project, rather than opening an R script on its own. If you open a script by itself, the working directory will be wherever RStudio last left it, and your file paths will not work.
 

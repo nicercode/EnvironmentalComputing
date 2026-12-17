@@ -71,7 +71,12 @@ library(pwr)
 
 To do power calculations in pwr, you leave one of the values as NULL and enter all the others. It then gives you the value for the one you left out. 
 
-Here I will use the function `pwr.t.test` and leave out power. It will calculate the power for the experimental design givne the specified sample size and effect size. Be careful; the d variable, which in the help file is called the effect size, is our treatment effect (difference between means) divided by the standard deviation. 
+Here I will use the function `pwr.t.test` and leave out power. It will calculate the power for the experimental design givne the specified sample size and effect size.
+
+::: {.callout-warning}
+## Effect size in `pwr` is Cohen's d
+The d variable, which in the help file is called the effect size, is our treatment effect (difference between means) divided by the standard deviation.
+:::
 
 ```{r,}
 #| label: power-analysis-5
@@ -122,7 +127,10 @@ Function       | Description
 
 It is generally a bit tricky to specify effect size, you can find a good guide for this package [here](http://www.statmethods.net/stats/power.html).
 
-Note that specifying effect size is not a statistical question, it's an ecological question of what effect size is meaningful for your particular study? For example, do you want to be able to detect a 10% decline in the abundance of a rare animal or would you be happy with a sampling design able to detect a 25% decline?
+::: {.callout-note}
+## Effect size is an ecological question
+Specifying effect size is not a statistical question. It's an ecological question: what effect size is meaningful for your particular study? For example, do you want to be able to detect a 10% decline in the abundance of a rare animal or would you be happy with a sampling design able to detect a 25% decline?
+:::
 
 ## Analysis with linear and mixed models with 'simr'
 

@@ -359,7 +359,10 @@ summary(fit.wrong)
 
 The only place we can see an obvious difference is under the Random effects table. For the correct model we have `Number of obs: 52, groups: SiteWithin, 26; Estuary, 7` while the wrong model tells us we have only 4 sites, which we know is incorrect.
 
-Note: fit.wrong would be correct if we had crossed factors
+::: {.callout-note}
+## When the wrong model would be right
+`fit.wrong` would be correct if we had crossed factors
+:::
 
 ### Checking assumptions
 

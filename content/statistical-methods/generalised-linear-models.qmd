@@ -37,7 +37,10 @@ A GLM makes some important assumptions (we'll check these later for our examples
 
 $$ g(\mu_y) = \alpha + \beta_1 x_1 + \beta_2 x_2 + \cdots $$
 
-Note: link functions `g()` are an important part of fitting GLM's, but beyond the scope of this introductory tutorial. All you need to know is that the default link for binomial data is the `logit()` and for count data it's `log()`. For more information see `?family`.
+::: {.callout-note}
+## Link functions
+Link functions `g()` are an important part of fitting GLM's, but beyond the scope of this introductory tutorial. All you need to know is that the default link for binomial data is the `logit()` and for count data it's `log()`. For more information see `?family`.
+:::
 
 ### Running the analysis
 

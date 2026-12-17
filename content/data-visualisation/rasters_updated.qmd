@@ -12,6 +12,8 @@ set.seed(2026)
 
 This page outlines some basic skills on working with rasters in R. By the end of this page, you should be able to perform basic operations with raster data in the R package `terra`. This page only focuses on spatial rasters (the images you take with your phone are also technically raster datasets, but they are not spatial rasters because each pixel of an image taken by you phone is not assigned a unique coordinate). Before working through the page, it is assumed that you have basic data literacy skills in R (including basic knowledge of the `tidyverse` package).
 
+All datasets used in this page can be downloaded as you go. Links to their original versions are located at the end of this page.
+
 ## 15.1 Getting Started {#getting-started}
 
 What is a raster? A raster is a form of data that contains a series of evenly spaced tiles (also called cells or pixels), each storing a value of the data. In spatial rasters, each cell has a unique coordinate that allows the data to be mapped out in coordinate space.
@@ -48,7 +50,7 @@ To read in a raster, use `terra::rast()`, which creates a pointer to the file in
 sand <- rast("data/sand_005_015_trimmed.tif")
 ```
 
-The code above "loaded in" a raster representing the sand content of soil at a depth of 5-15cm in an area along NSW's east coast (click here to download file). For the purpose of this page, this raster had been pre-processed to reduce its extent and resolution so that the operations in the next section will be faster (code for pre-processing dataset available upon request). The original version of this raster has continental coverage, and can be accessed using the Soil and Landscape Grid of Australia's page here: <https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore_SLGA.html>
+The code above "loaded in" [sand_005_015_trimmed.tif](../../datasets/sand_005_015_trimmed.tif), a raster representing the sand content of soil at a depth of 5-15cm in an area along NSW's east coast. For the purpose of this page, this raster had been pre-processed to reduce its extent and resolution so that the operations in the next section will be faster (code for pre-processing dataset available upon request). The original version of this raster has continental coverage, and can be accessed using the Soil and Landscape Grid of Australia's page here: <https://esoil.io/TERNLandscapes/Public/Pages/SLGA/GetData-COGSDataStore_SLGA.html>
 
 ## 15.2 Single Layer Raster Essentials {#single-layer-raster-essentials}
 
@@ -196,7 +198,7 @@ Often, rasters may come with continental or global coverage, but you're only int
 
 Cropping a raster reduces the number of cells it contains by trimming its extent and/or removing cells outside of a pre-defined area. The pre-defined area is often your study site, and is stored as a polygon in a shape file.
 
-For example, suppose I only want to look at the soil sand content across the Sydney Basin. To crop the sand raster we loaded in previously, I will need to load in a shape file of the Sydney Basin (which is part of the IBRA 7 bioregions dataset). The dataset I have loaded in are shape files that have been trimmed to the outline of NSW (click here to download file). The original dataset can be accessed here <https://fed.dcceew.gov.au/datasets/8f7e2436a6d5436ca001fa7f2aee3fd8/about>.
+For example, suppose I only want to look at the soil sand content across the Sydney Basin. To crop the sand raster we loaded in previously, I will need to load in a shape file of the Sydney Basin (which is part of the IBRA 7 bioregions dataset). The dataset [IBRA_bioregions_NSW_ACT.zip](../../datasets/IBRA_bioregions_NSW_ACT.zip) contains shape files that have been trimmed to the outline of NSW. The original dataset can be accessed here <https://fed.dcceew.gov.au/datasets/8f7e2436a6d5436ca001fa7f2aee3fd8/about>.
 
 Shape files are spatial vector data so we use `terra::vect()` to load them in. Shape files typically come packed with 4 files that have the extensions .shx, .dbf, .prj, and .shp (additionally, there may also be a .cpg or .xml file). As this page focuses on spatial rasters and how to work on them, I won't go into more detail about shape files as they will only be used for the purpose of cropping or plotting site outlines in this page. For more technical information about shape files, see <https://doc.esri.com/en/arcgis-online/latest/reference/shapefiles.html> or <https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf>.
 
@@ -260,7 +262,7 @@ Reprojecting and cropping rasters are 2 common steps in the workflow of working 
 
 Multidimensional rasters (hereafter referred to as multi-layer rasters for simplicity) contain raster data that have multiple layers. Each layer contains separate data, and can be treated as a single-layer raster if removed from the stack. This section will focus on how to read in multi-layer rasters, generate multi-layer rasters, and basic element wise (cell wise) operations involving multiple layers.
 
-Often, NetCDF files (.nc files) will contain multiple raster layers in a single file as there may be a temporal component to the data. In this section, we will be working with the Australian Gridded Climate Dataset's monthly rainfall data. Each layer in this dataset represents the total rainfall of a month in a given year. The AGCD data has already been pre-processed so that it contains data for NSW only (click here to download file). To read in a multi-layer raster stored as a NetCDF file, we use the same function `terra::rast()`.
+Often, NetCDF files (.nc files) will contain multiple raster layers in a single file as there may be a temporal component to the data. In this section, we will be working with the Australian Gridded Climate Dataset's monthly rainfall data. Each layer in this dataset represents the total rainfall of a month in a given year. The dataset [agcd_v1_precip_total_r005_monthly_cropped_2023.nc](../../datasets/agcd_v1_precip_total_r005_monthly_cropped_2023.nc) has already been pre-processed so that it contains data for NSW only (click here to download file). To read in a multi-layer raster stored as a NetCDF file, we use the same function `terra::rast()`.
 
 ```{r}
 #| label: load in AGCD raster
@@ -311,7 +313,7 @@ To only plot the output of a single layer, remember to call it using its index w
 plot(AGCD_2023[[1]]) #total monthly rainfall for January (mm)
 ```
 
-The next two sections will involve stacking rasters and performing calculations. I will load in 2 more years worth of rainfall data before we move on. This data can also be downloaded here: (click here to download file).
+The next two sections will involve stacking rasters and performing calculations. I will load in 2 more years worth of rainfall data: [agcd_v1_precip_total_r005_monthly_cropped_2024.nc](../../datasets/agcd_v1_precip_total_r005_monthly_cropped_2024.nc) and [agcd_v1_precip_total_r005_monthly_cropped_2025.nc](../../datasets/agcd_v1_precip_total_r005_monthly_cropped_2025.nc)
 
 ```{r}
 #| label: load in AGCD rasters
@@ -780,8 +782,6 @@ As a student studying with the School of Biological, Earth & Environmental Scien
 
 You are provided the 3 pre-processed AGCD NetCDF files with total monthly data, the shape file for the IBRA 7 bioregions cropped to NSW, and the following dataframe of the locations of each site.
 
-(click here to download file)
-
 ```{r}
 #| label: creating dataframe of locations for example 1
 #create df
@@ -796,7 +796,9 @@ UNSW_locations <- tribble(
 
 The approximate coordinates of each site is given in the GDA94 (EPSG:4283) CRS. (Note: at the precision of 4 decimal places, coordinates in GDA94 and WGS84 are identical).
 
-Before looking at the solutions, give this exercise a go yourself.
+To begin the exercise, download the required datasets [raster_exercise.zip](../../datasets/raster_exercise.zip), and copy the code in the previous code chunk to your own R session.
+
+Before looking at the solutions, give this exercise a go yourself. At the end of the exercise, think about each of the steps you conducted and why it was important.
 
 ### Solution to Part 1
 

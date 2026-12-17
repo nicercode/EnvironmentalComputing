@@ -109,6 +109,8 @@ for (i in 1:10) {
 
 Now we can use your new loop skills in an ecological context. As with the [Subsetting data](../data-literacy/filter-rows/index.qmd) tutorial, we will use a dataset where bats were sampled across regrowth forest in south-eastern Australia which has been thinned to reduce the density of trees. 
 
+Download the data set, [Bats_data.csv](../../datasets/Bats_data.csv), and import into R.
+
 ```{r}
 #| label: loops-8
 Bats <- read.csv(file = "data/Bats_data.csv", header = T)

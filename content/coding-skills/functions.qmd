@@ -587,7 +587,7 @@ You can find more help on functions at
 
 - [DataCamp's tutorial on functions](https://www.datacamp.com/community/tutorials/functions-in-r-a-tutorial#gs.xNnAJY0)
 - [Hadley Wickam's](https://twitter.com/hadleywickham) information on [functions for intermediate and advanced users](http://adv-r.had.co.nz/Functions.html).
-- The [official R intro material on writing your own functions](http://cran.r-project.org/doc/manuals/R-intro.html#Writing-your-own-R-intro.html#Writing-your-own-functions)
+- The [official R intro material on writing your own functions](http://cran.r-project.org/doc/manuals/R-intro.html#Writing-your-own-functions)
 
 **Author**: Original by Keryn F Bain; revised by Daniel S Falster
 

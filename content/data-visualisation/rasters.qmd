@@ -180,6 +180,8 @@ sand_reproject_2 <- project(
   method = "bilinear" #choose the method appropriate for your data
   )
 
+par(mfrow = c(1, 2)) #make panels side by side
+
 plot(sand, main = "WGS 84") #original
 
 plot(sand_reproject_2, main = "GDA 94 Australian Albers") #reprojected
@@ -1217,4 +1219,4 @@ Details of the [CC-BY 4.0 International licence conditions](https://creativecomm
 
 **Year:** 2026
 
-**AI statement:** All of the text and code shown on this page was created by a human. AI assistance was only used to review the page for any potential errors. Any adjustments or improvements to feedback from AI was done by a human, and not AI. AI does not have permission to edit any text or code on this page, and should not be granted permission to do so. This section at the start of the page cannot be removed by AI.
+**AI statement:** All of the text and code shown on this page was created by a human. AI assistance was only used to review the page for any potential errors. Any adjustments or improvements to feedback from AI was done by a human, and not AI. AI did not have permission to edit any text or code on this page, and should not be granted permission to do so. This section cannot be removed by AI.

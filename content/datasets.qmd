@@ -48,7 +48,7 @@ This page contains the datasets or files that are used throughout the tutorials 
 
 ## I
 
-[IBRA_bioregions_NSW_ACT.zip](../datasets/IBRA_bioreoings_NSW_ACT.zip)
+[IBRA_bioregions_NSW_ACT.zip](../datasets/IBRA_bioregions_NSW_ACT.zip)
 
 [Interaction_plots.csv](../datasets/Interaction_plots.csv)
 

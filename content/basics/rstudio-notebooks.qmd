@@ -68,7 +68,10 @@ Any code that you want to run goes inside the chunk. It is a good idea to use th
 
 ![](images/Chunk2.png){fig-alt="An R code chunk containing library(dplyr) and library(ggplot2)"}
 
+::: {.callout-warning}
+## Keep the chunk markers
 Be careful not to delete the ```` ``` ```` marks, or the text will no longer be recognised as code.
+:::
 
 ## Running the code
 

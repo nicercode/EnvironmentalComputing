@@ -564,7 +564,10 @@ ggplot(Species.summary, aes(x = Species, y = mean)) +
 See [Bar plots with error bars](#bar-plots-with-error-bars) for more on this.
 :::
 
-Note that plots of means and error bars can be misleading as they hide the true distributions of the data. Means can also be misleading when data are very skewed, and calculations for error bars using *t* statistics (e.g., 95% confidence intervals) assume the data are normally distributed.
+::: {.callout-warning}
+## Means and error bars can mislead
+Plots of means and error bars can be misleading as they hide the true distributions of the data. Means can also be misleading when data are very skewed, and calculations for error bars using *t* statistics (e.g., 95% confidence intervals) assume the data are normally distributed.
+:::
 
 ### Formatting plots
 
@@ -942,7 +945,10 @@ IrisPlot <- ggplot(iris, aes(Sepal.Length, Petal.Length, colour = Species)) +
 print(IrisPlot + labs(colour = "Iris species"))
 ```
 
-Note: If you are using a histogram, boxplot or bar graph then it is slightly different. You must use `fill` instead of `colour`.
+::: {.callout-note}
+## Histograms, boxplots and bar graphs
+If you are using a histogram, boxplot or bar graph then it is slightly different. You must use `fill` instead of `colour`.
+:::
 
 ```{r,eval =F}
 #| label: ggplot-labels-10

@@ -134,7 +134,10 @@ The arguments of `separate` are:
 * the character used to separate the values in the column being separated (in this case "_")
 * the `remove=FALSE` means we keep the variable being separated in the new version of the data frame
 
-Note that this was only possible because there was a character separating the two variables in the text of the one to be separated (e.g., we couldn't do this is if the species names in the Habitat variable were originally GenusSpecies, rather than Genus_species).
+::: {.callout-note}
+## Separating needs a separator
+This was only possible because there was a character separating the two variables in the text of the one to be separated (e.g., we couldn't do this is if the species names in the Habitat variable were originally GenusSpecies, rather than Genus_species).
+:::
 
 ## Further help
 

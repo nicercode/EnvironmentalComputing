@@ -8,7 +8,13 @@
 # This is a backstop, not a gate: anything pushed to GitHub is public at once,
 # so check before you push. Binary files (spreadsheets, PDFs, images) are not
 # searched for zIDs; the file-name check is the only guard against those.
-# Both steps fail if their search itself errors, rather than passing silently.
+# All steps fail if their search itself errors, rather than passing silently.
+#
+# The third step stops a render from saving the author's own computer paths
+# (/Users/name/..., C:\\Users\\name\\...) in _freeze/, e.g. from a message printed
+# by sf::st_read(). The fix is to silence the message (quiet = TRUE) and
+# re-freeze. Example names in teaching text can be exempted in
+# .github/path-allow.txt, one substring per line.
 name: Privacy guard
 
 on:
@@ -74,6 +80,39 @@ jobs:
           fi
           if [ -n "$hits" ]; then
             echo "::error::Files that look like student data (rosters, marks, enrolments, submissions, scans, email)."
+            echo "$hits"
+            exit 1
+          fi
+
+      - name: No local file paths in frozen output
+        shell: bash
+        run: |
+          allow=.github/path-allow.txt
+          # A path that starts at a user's home folder, in R output or prose.
+          # In the JSON, one Windows backslash is written as two. Runner paths
+          # (/home/runner) are what CI itself produces, so they are fine.
+          pattern='/(Users|home)/[^/\\" ]+/|[A-Za-z]:\\\\[A-Za-z]'
+          status=0
+          matches=$(git grep -InE "$pattern" -- _freeze) || status=$?
+          if [ "$status" -gt 1 ]; then
+            echo "::error::git grep failed (exit $status); cannot check for local paths."
+            exit 1
+          fi
+          # Report file:line only, so the log does not repeat the path. Skip
+          # /home/runner and any line that contains an allowed substring.
+          hits=$(printf '%s\n' "$matches" | grep -v '/home/runner/' | awk -v allowfile="$allow" '
+            BEGIN {
+              while ((getline l < allowfile) > 0) {
+                gsub(/^[ \t]+|[ \t\r]+$/, "", l)
+                if (l != "" && l !~ /^#/) ok[++n] = l
+              }
+            }
+            /./ {
+              for (i = 1; i <= n; i++) if (index($0, ok[i])) next
+              split($0, f, ":"); print f[1] ":" f[2]
+            }')
+          if [ -n "$hits" ]; then
+            echo "::error::Local file paths in frozen output (a render recorded the author's computer). Silence the message in the chunk (for example quiet = TRUE) and re-freeze."
             echo "$hits"
             exit 1
           fi

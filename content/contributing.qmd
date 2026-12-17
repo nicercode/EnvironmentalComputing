@@ -214,6 +214,8 @@ execute:
 
 With `freeze: auto`, Quarto skips re-executing pages whose source has not changed.
 
+Frozen results are committed in `_freeze/`, so they must not contain anything specific to your computer. Some functions print file paths: `sf::st_read()` prints the full path of the file it reads, which ends up in the frozen output as something like `/Users/yourname/...`. Silence these messages in the chunk (for `st_read()`, add `quiet = TRUE`) and check the `_freeze/` changes before you commit. Re-rendering a whole folder also re-runs chapters you did not edit, so restore any `_freeze/` changes for those chapters (`git checkout -- _freeze/path/to/chapter`). The privacy guard in GitHub Actions fails if a home-folder path appears in `_freeze/`; made-up example paths in teaching text can be listed in `.github/path-allow.txt`.
+
 ### 2) Chunk-level cache for expensive code
 
 For slow chunks, turn cache on explicitly:

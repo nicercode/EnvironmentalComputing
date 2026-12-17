@@ -24,9 +24,9 @@ If you are working with any of the example data files on this site, you will fir
 
 ## The layout of R Studio
 
-![](images/Installing_R_and_R_Studio_image.jpg){fig-alt="The RStudio window with four panels: an R script top left, the console bottom left, the environment top right, and a scatterplot of log plant height against temperature with a fitted regression line bottom right"}
+![The four panels of the RStudio window.](images/Installing_R_and_R_Studio_image.jpg){#fig-rstudio-layout fig-alt="The RStudio window with four panels: an R script top left, the console bottom left, the environment top right, and a scatterplot of log plant height against temperature with a fitted regression line bottom right"}
 
-R Studio has four panels:
+R Studio has four panels (@fig-rstudio-layout):
 
 The top left panel is the editor (or script window) you can view your R script. Running code from here is a simple as Ctrl+Enter when the cursor is on the line or lines of code that you want to execute.
 

@@ -60,13 +60,13 @@ format:
 
 ## Adding code to your document
 
-Executable code goes in what are called chunks. To add one, click the green **+C** button at the top of your document and choose **R**, or press **Ctrl + Alt + I** (**Cmd + Option + I** on a Mac). This adds an empty chunk that looks like this:
+Executable code goes in what are called chunks. To add one, click the green **+C** button at the top of your document and choose **R**, or press **Ctrl + Alt + I** (**Cmd + Option + I** on a Mac). This adds an empty chunk that looks like this (@fig-notebook-chunk-empty):
 
-![](images/Chunk1.png){fig-alt="An empty R code chunk in an RStudio notebook"}
+![An empty R code chunk.](images/Chunk1.png){#fig-notebook-chunk-empty fig-alt="An empty R code chunk in an RStudio notebook"}
 
-Any code that you want to run goes inside the chunk. It is a good idea to use the first chunk to load any R packages that the rest of the document needs. For example,
+Any code that you want to run goes inside the chunk. It is a good idea to use the first chunk to load any R packages that the rest of the document needs. For example (@fig-notebook-chunk-packages),
 
-![](images/Chunk2.png){fig-alt="An R code chunk containing library(dplyr) and library(ggplot2)"}
+![A chunk that loads two packages.](images/Chunk2.png){#fig-notebook-chunk-packages fig-alt="An R code chunk containing library(dplyr) and library(ggplot2)"}
 
 ::: {.callout-warning}
 ## Keep the chunk markers
@@ -79,9 +79,9 @@ To run all the code in a chunk, click the little green arrow at the top right of
 
 Use the chunks to organise your workflow, grouping code that does a particular task within a chunk and preceding these by plain text that explains what each chunk will do. Avoid putting every single line of code in a separate chunk and avoid having very many lines of code that do different things within the same chunk.
 
-By default, output from your code appears directly below the chunk rather than in the console or the plots pane. For example, a plot of plant height vs temperature from the data set used in our [linear regression tutorial](../statistical-methods/linear-regression.qmd):
+By default, output from your code appears directly below the chunk rather than in the console or the plots pane. For example, a plot of plant height vs temperature from the data set used in our [linear regression tutorial](../statistical-methods/linear-regression.qmd) (@fig-notebook-chunk-plot):
 
-![](images/Chunk3.png){fig-alt="An R chunk that reads Plant_height.csv and plots it with ggplot, with the resulting scatterplot of log height against temperature, coloured by growth form, shown directly below the chunk"}
+![A chunk that reads data and draws a plot, with the plot shown below it.](images/Chunk3.png){#fig-notebook-chunk-plot fig-alt="An R chunk that reads Plant_height.csv and plots it with ggplot, with the resulting scatterplot of log height against temperature, coloured by growth form, shown directly below the chunk"}
 
 If you prefer output in the console and plots pane, click the cog symbol next to **Render** and choose **Chunk Output in Console**.
 
@@ -176,8 +176,11 @@ ggplot(Plant_height, aes(temp, loght)) +
   geom_point()
 ```
 
+The result is shown in @fig-notebook-wide.
+
 ```{r}
-#| label: rstudio-notebooks-4
+#| label: fig-notebook-wide
+#| fig-cap: "A wide, short plot made by setting `fig-height: 3` and `fig-width: 10`."
 #| echo: false
 #| fig-alt: "A wide, short scatterplot of log plant height against temperature, showing the effect of setting fig-height to 3 and fig-width to 10"
 #| fig-height: 3

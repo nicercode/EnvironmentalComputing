@@ -6,6 +6,12 @@ This page contains the datasets or files that are used throughout the tutorials 
 
 ## A
 
+[agcd_v1_precip_total_r005_monthly_cropped_2023.nc](../datasets/agcd_v1_precip_total_r005_monthly_cropped_2023.nc)
+
+[agcd_v1_precip_total_r005_monthly_cropped_2024.nc](../datasets/agcd_v1_precip_total_r005_monthly_cropped_2024.nc)
+
+[agcd_v1_precip_total_r005_monthly_cropped_2025.nc](../datasets/agcd_v1_precip_total_r005_monthly_cropped_2025.nc)
+
 [Algal_traits.csv](../datasets/Algal_traits.csv)
 
 ## B
@@ -42,6 +48,8 @@ This page contains the datasets or files that are used throughout the tutorials 
 
 ## I
 
+[IBRA_bioregions_NSW_ACT.zip](../datasets/IBRA_bioregions_NSW_ACT.zip)
+
 [Interaction_plots.csv](../datasets/Interaction_plots.csv)
 
 ## L
@@ -68,6 +76,8 @@ This page contains the datasets or files that are used throughout the tutorials 
 
 ## R
 
+[raster_exercise.zip](../datasets/raster_exercise.zip)
+
 [ReefFish.csv](../datasets/ReefFish.csv)
 
 [Revegetation.csv](../datasets/Revegetation.csv)
@@ -75,6 +85,8 @@ This page contains the datasets or files that are used throughout the tutorials 
 [River_pH.csv](../datasets/River_pH.csv)
 
 ## S
+
+[sand_005_015_trimmed.tif](../datasets/sand_005_015_trimmed.tif)
 
 [Sessile.csv](../datasets/Sessile.csv)
 
